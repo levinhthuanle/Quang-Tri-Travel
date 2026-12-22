@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "Account profile"
+  },
+  "page": {
+    "eyebrow": "Account profile",
+    "title": "Manage your {brand} account",
+    "description": "Update your display name, email, avatar and password."
+  },
+  "form": {
+    "photo": "Profile photo",
+    "photoHint": "Upload an image, then drag and zoom the circle crop before saving it as your avatar.",
+    "openEditor": "Open avatar editor",
+    "upload": "Upload avatar",
+    "editCrop": "Edit crop",
+    "useDefault": "Use default",
+    "fullName": "Full name",
+    "email": "Email",
+    "saveProfile": "Save profile",
+    "savingProfile": "Saving profile",
+    "security": "Security",
+    "changePassword": "Change password",
+    "changingPassword": "Changing password",
+    "currentPassword": "Current password",
+    "newPassword": "New password",
+    "confirmPassword": "Confirm new password"
+  },
+  "status": {
+    "ready": "Profile ready.",
+    "savingProfile": "Saving profile…",
+    "profileUpdated": "Profile updated.",
+    "saveProfileFailed": "Cannot save profile.",
+    "saveProfileNetwork": "Network error while saving profile.",
+    "passwordMismatch": "New password confirmation does not match.",
+    "changingPassword": "Changing password…",
+    "passwordChanged": "Password changed.",
+    "changePasswordFailed": "Cannot change password.",
+    "changePasswordNetwork": "Network error while changing password.",
+    "openingEditor": "Opening avatar editor…",
+    "adjustCrop": "Adjust the circle crop, then apply it.",
+    "processFailed": "Cannot process avatar.",
+    "openFailed": "Cannot open this avatar image.",
+    "cropReady": "Avatar crop is ready. Save profile to apply it.",
+    "cropFailed": "Cannot crop avatar."
+  },
+  "crop": {
+    "title": "Adjust visible area",
+    "close": "Close avatar editor",
+    "sourceAlt": "Avatar crop source",
+    "zoom": "Avatar zoom",
+    "up": "Up",
+    "down": "Down",
+    "left": "Left",
+    "right": "Right",
+    "chooseAnother": "Choose another",
+    "apply": "Apply crop"
+  },
+  "avatarError": {
+    "invalidType": "Please choose a JPG, PNG or WebP image file.",
+    "tooLarge": "Avatar file is too large. Please choose an image under 4 MB.",
+    "browserUnsupported": "Cannot process this avatar in the browser.",
+    "sourceTooLarge": "Avatar source is too large after compression. Please choose a smaller image.",
+    "readFailed": "Cannot read this image file.",
+    "croppedTooLarge": "Avatar is still too large after compression. Please choose a smaller image."
+  },
+  "guest": {
+    "eyebrow": "Guest mode",
+    "title": "You're using {brand} without an account",
+    "body": "Favorites, reviews and tours you save are kept in this browser. Create an account so you don't lose them and can use them on any device — everything you saved moves to the account.",
+    "register": "Create account",
+    "login": "Sign in"
+  },
+  "account": {
+    "logoutHint": "Sign out on this device. You can keep browsing as a guest."
+  }
+}

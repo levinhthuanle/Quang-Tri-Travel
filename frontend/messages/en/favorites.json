@@ -1,0 +1,25 @@
+{
+  "page": {
+    "metaTitle": "Favorites",
+    "eyebrow": "Favorites",
+    "title": "Saved food places",
+    "intro": "Your shortlist for quick planning across Quảng Trị.",
+    "browse": "Browse restaurants",
+    "viewDetails": "View details"
+  },
+  "stats": {
+    "saved": "Saved places",
+    "areas": "Areas covered",
+    "averageRating": "Average rating"
+  },
+  "empty": {
+    "title": "No favorites yet",
+    "body": "Save restaurants from the detail page, then use this list as a compact planning board.",
+    "cta": "Explore restaurants"
+  },
+  "button": {
+    "add": "Favorite",
+    "added": "Favorited",
+    "failed": "Could not update favorite."
+  }
+}

@@ -1,0 +1,152 @@
+{
+  "nav": {
+    "label": "Homepage contents",
+    "home": "Về Quảng Trị, home",
+    "chapters": {
+      "land": "The land",
+      "destinations": "Eight regions",
+      "history": "Memory",
+      "culture": "People",
+      "atlas": "Map",
+      "journey": "Set out"
+    },
+    "places": "Places to eat",
+    "plan": "Plan a trip",
+    "profile": "Your profile",
+    "menu": "Open contents",
+    "progress": "Reading progress"
+  },
+  "hero": {
+    "prefix": "Về",
+    "searchLabel": "Find places to eat",
+    "searchPlaceholder": "Noodles, bánh bột lọc, seafood…",
+    "searchButton": "Search",
+    "areasLabel": "Or go straight to a region",
+    "scroll": "Scroll to begin the journey",
+    "photo": "Today's cover: {area}"
+  },
+  "land": {
+    "title": "A narrow land, from the mountains to the sea",
+    "lead": "From the Trường Sơn range in the west to the sand of the east coast, Quảng Trị is only a few dozen kilometres wide. One morning takes you through forest, caves, dunes and sea.",
+    "body": "In the north are the Ngang Pass and the limestone of Phong Nha – Kẻ Bàng. In the middle, the Bến Hải river runs out to Cửa Tùng. In the south lie the Ancient Citadel, La Vang and the sand country of Hải Lăng. Offshore is Cồn Cỏ island.",
+    "riverCaption": "The Bến Hải river and Hiền Lương bridge.",
+    "caveCaption": "Phong Nha cave, where the Son river flows into the mountain."
+  },
+  "destinations": {
+    "title": "Eight regions on one folding screen",
+    "intro": "Each panel is a region. Scroll to open the screen.",
+    "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}",
+    "explore": "See places to eat in {area}"
+  },
+  "history": {
+    "title": "Where the country was once divided",
+    "intro": "Quảng Trị holds the heaviest traces of the war. People come here to understand, and to remember.",
+    "respect": "At memorials and cemeteries, please dress modestly and keep quiet.",
+    "chapters": {
+      "hienLuong": {
+        "title": "Hiền Lương bridge, the Bến Hải river",
+        "body": "The 1954 Geneva Accords made the Bến Hải river, near the 17th parallel, a provisional military demarcation line. Hiền Lương bridge became the line between north and south for more than twenty years. Today its two halves still carry two colours of paint, as they did then.",
+        "caption": "Hiền Lương bridge, its two halves in two colours."
+      },
+      "vinhMoc": {
+        "title": "The village under the ground at Vịnh Mốc",
+        "body": "From 1965, the villagers of Vịnh Mốc dug almost two kilometres of tunnels into the red coastal earth to live through the bombing. Underground there were wells and a maternity room, and seventeen babies were born there.",
+        "caption": "The Vĩnh Linh coast, home of the Vịnh Mốc tunnels. No free photo of the tunnels yet."
+      },
+      "citadel": {
+        "title": "Eighty-one days and nights at the Citadel",
+        "body": "In the summer of 1972, the Quảng Trị Citadel was a battlefield for 81 days and nights. Thousands of soldiers never left. The old citadel is now grass and a memorial; many people float lanterns on the Thạch Hãn river.",
+        "caption": "The gate and moat of the Quảng Trị Ancient Citadel."
+      }
+    }
+  },
+  "culture": {
+    "title": "The people who keep the craft, the faith and the kitchen",
+    "boats": "In the fishing villages of Cửa Tùng and Cửa Việt, basket boats still go out on the river and the sea every morning. The catch is in before the morning market opens.",
+    "boatsCaption": "Basket boats on the Cửa Tùng river at Cát Sơn.",
+    "laVang": "The La Vang sanctuary in Hải Lăng welcomes pilgrims all year. The old bell tower still bears bullet marks from 1972.",
+    "laVangCaption": "The bell tower at La Vang.",
+    "highlands": "In the Hướng Hóa and Đakrông highlands, the Vân Kiều and Pa Kô peoples keep their languages, songs and brocade weaving.",
+    "foodTitle": "What to eat in this land",
+    "foodIntro": "Home cooking here is plain and deep in flavour. A few dishes worth trying at least once.",
+    "dishes": {
+      "chaoBot": {
+        "name": "Cháo bột",
+        "place": "Hải Lăng",
+        "line": "Thick rice-flour noodles cooked with snakehead fish or field crab, eaten hot in the morning."
+      },
+      "botLoc": {
+        "name": "Bánh bột lọc",
+        "place": "Mỹ Chánh",
+        "line": "Clear tapioca dumplings filled with shrimp and pork, wrapped in banana leaf."
+      },
+      "hoTieu": {
+        "name": "Cùa pepper",
+        "place": "Cam Lộ",
+        "line": "Pepper grown on red basalt soil, hotter and more fragrant than most."
+      },
+      "chaoCanh": {
+        "name": "Cháo canh",
+        "place": "Đồng Hới",
+        "line": "Rice noodles cooked with fish or shrimp, Đồng Hới's breakfast."
+      },
+      "khoaiDeo": {
+        "name": "Khoai deo",
+        "place": "Quảng Bình",
+        "line": "Sweet potato boiled, then dried by fire or the winter wind until chewy and sweet."
+      }
+    },
+    "placesTitle": "Places travellers rate highly",
+    "allPlaces": "See all places to eat"
+  },
+  "atlas": {
+    "title": "Choose what you want to see",
+    "intro": "Illustrative map, not to scale. Pick a theme, then a region.",
+    "filtersLabel": "Filter by theme",
+    "all": "All",
+    "themes": {
+      "history": "History",
+      "nature": "Nature",
+      "beach": "Beaches",
+      "culture": "Culture",
+      "food": "Food"
+    },
+    "mapLabel": "Illustrative map of Quảng Trị province with its eight travel regions",
+    "open": "Open the full map",
+    "explore": "See places to eat in {area}",
+    "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}"
+  },
+  "journey": {
+    "title": "Ready to set out",
+    "lead": "No account needed. The places you save and the trips you plan are kept in this browser.",
+    "plan": {
+      "title": "Plan a trip",
+      "body": "Choose a region, a budget and how many hours you have. The planner suggests stops in the order you will walk them.",
+      "cta": "Start planning"
+    },
+    "eat": {
+      "title": "Find places to eat",
+      "body": "Filter by region, type of place, price, vegetarian or spicy.",
+      "cta": "See places to eat"
+    },
+    "map": {
+      "title": "Use the map",
+      "body": "Every place on one map, with your position if you allow it.",
+      "cta": "Open the map"
+    },
+    "gettingThere": "Getting to Quảng Trị",
+    "air": "By air: Đồng Hới airport, close to Phong Nha and Nhật Lệ beach.",
+    "rail": "By rail: the Reunification Express stops at Đồng Hới and Đông Hà.",
+    "road": "By road: National Route 1 and the Hồ Chí Minh road run through the province from north to south.",
+    "yours": "Yours",
+    "latestTour": "Latest trip: {title}",
+    "favorites": "{count, plural, one {# saved place} other {# saved places}}",
+    "tours": "{count, plural, one {# saved trip} other {# saved trips}}"
+  },
+  "colophon": {
+    "slogan": "Travel to remember, return to cherish",
+    "credits": "Photos on this page",
+    "creditsNote": "Temporary photos from Wikimedia Commons, downscaled. Region covers carry their credit on the photo.",
+    "backToTop": "Back to top"
+  }
+}

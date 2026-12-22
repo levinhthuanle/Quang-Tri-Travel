@@ -1,0 +1,43 @@
+import { defineRouting } from "next-intl/routing";
+
+/**
+ * i18n routing (specs/001-platform-foundation/research.md R1, plan.md "Bảng route").
+ * - Vietnamese is the default and has no URL prefix; English lives under /en.
+ * - Accept-Language is never used (localeDetection: false). The saved preference cookie is applied
+ *   by our own rule in src/proxy.ts (R1a), so next-intl's cookie is disabled.
+ * - Keys are internal pathnames (= folder names under src/app/[locale]); values are public URLs.
+ */
+export const routing = defineRouting({
+  locales: ["vi", "en"],
+  defaultLocale: "vi",
+  localePrefix: "as-needed",
+  localeDetection: false,
+  localeCookie: false,
+  pathnames: {
+    "/": "/",
+    "/restaurants": { vi: "/quan-an", en: "/restaurants" },
+    "/restaurants/[slug]": { vi: "/quan-an/[slug]", en: "/restaurants/[slug]" },
+    "/map": { vi: "/ban-do", en: "/map" },
+    "/login": { vi: "/dang-nhap", en: "/login" },
+    "/register": { vi: "/dang-ky", en: "/register" },
+    "/tours": { vi: "/chuyen-di", en: "/trips" },
+    "/tours/[id]": { vi: "/chuyen-di/[id]", en: "/trips/[id]" },
+    "/tour-generator": { vi: "/tao-tour", en: "/tour-generator" },
+    "/favorites": { vi: "/yeu-thich", en: "/favorites" },
+    "/profile": { vi: "/ho-so", en: "/profile" },
+    "/admin": "/admin"
+  }
+});
+
+export type AppLocale = (typeof routing.locales)[number];
+export type AppPathname = keyof typeof routing.pathnames;
+/** Routes without dynamic segments: usable directly as a Link `href` string. */
+export type StaticPathname = Exclude<AppPathname, `${string}[${string}`>;
+
+/** Cookie holding the visitor's explicit language choice (set by the language switcher and on sign-in). */
+export const LOCALE_COOKIE = "NEXT_LOCALE";
+export const LOCALE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
+
+export function isAppLocale(value: unknown): value is AppLocale {
+  return typeof value === "string" && (routing.locales as readonly string[]).includes(value);
+}

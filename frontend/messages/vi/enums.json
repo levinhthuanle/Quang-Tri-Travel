@@ -1,0 +1,54 @@
+{
+  "userRole": { "USER": "Du khách", "PARTNER": "Đối tác", "MODERATOR": "Kiểm duyệt viên", "ADMIN": "Quản trị viên" },
+  "priceRange": { "BUDGET": "Bình dân", "MODERATE": "Vừa phải", "PREMIUM": "Cao cấp" },
+  "transportMode": {
+    "WALKING": "Đi bộ",
+    "BICYCLE": "Xe đạp",
+    "MOTORBIKE": "Xe máy",
+    "CAR": "Ô tô",
+    "PUBLIC_TRANSIT": "Phương tiện công cộng"
+  },
+  "restaurantType": {
+    "STREET_FOOD": "Món vỉa hè",
+    "LOCAL_EATERY": "Quán địa phương",
+    "RESTAURANT": "Nhà hàng",
+    "CAFE": "Cà phê",
+    "MARKET_STALL": "Hàng chợ",
+    "DESSERT_SHOP": "Quán chè, tráng miệng"
+  },
+  "mealType": {
+    "BREAKFAST": "Bữa sáng",
+    "LUNCH": "Bữa trưa",
+    "SNACK": "Ăn vặt",
+    "DINNER": "Bữa tối",
+    "COFFEE": "Cà phê",
+    "NIGHT": "Ăn khuya"
+  },
+  "reviewStatus": { "PENDING": "Chờ duyệt", "PUBLISHED": "Đã đăng", "HIDDEN": "Đã ẩn", "FLAGGED": "Bị báo cáo" },
+  "tourStatus": { "DRAFT": "Bản nháp", "SAVED": "Đã lưu", "COMPLETED": "Đã hoàn thành", "ARCHIVED": "Đã lưu trữ" },
+  "moderationAction": {
+    "PUBLISH_REVIEW": "Đăng đánh giá",
+    "HIDE_REVIEW": "Ẩn đánh giá",
+    "FLAG_REVIEW": "Gắn cờ đánh giá",
+    "RESTORE_REVIEW": "Khôi phục đánh giá"
+  },
+  "weekday": { "0": "Chủ nhật", "1": "Thứ hai", "2": "Thứ ba", "3": "Thứ tư", "4": "Thứ năm", "5": "Thứ sáu", "6": "Thứ bảy" },
+  "tag": {
+    "local-food": "Món địa phương",
+    "street-food": "Món vỉa hè",
+    "seafood": "Hải sản",
+    "vegetarian": "Món chay",
+    "spicy": "Cay",
+    "breakfast": "Bữa sáng",
+    "lunch": "Bữa trưa",
+    "dinner": "Bữa tối",
+    "coffee": "Cà phê",
+    "dessert": "Tráng miệng",
+    "market": "Chợ",
+    "family-friendly": "Hợp gia đình",
+    "heritage": "Di sản",
+    "budget": "Giá rẻ",
+    "noodle": "Món nước",
+    "snack": "Ăn vặt"
+  }
+}

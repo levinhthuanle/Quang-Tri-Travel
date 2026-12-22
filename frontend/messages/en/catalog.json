@@ -1,0 +1,52 @@
+{
+  "list": {
+    "metaTitle": "Restaurants",
+    "eyebrow": "Restaurant explorer",
+    "title": "Explore food places",
+    "intro": "Search demo restaurants across the tourism areas of Quảng Trị and open details from cards or the map.",
+    "dashboardLink": "Home",
+    "summary": "Showing {shown} of {total} restaurants. Page {page} of {totalPages}.",
+    "emptyTitle": "No restaurants found",
+    "emptyBody": "Try clearing filters or choosing another area.",
+    "paginationLabel": "Restaurant pages",
+    "pageOf": "Page {page} of {totalPages}"
+  },
+  "filters": {
+    "search": "Search",
+    "searchPlaceholder": "Bánh bột lọc, seafood, coffee…",
+    "area": "Area",
+    "allAreas": "All areas",
+    "type": "Type",
+    "allTypes": "All types",
+    "price": "Price",
+    "allPrices": "All prices",
+    "rating": "Rating",
+    "anyRating": "Any",
+    "minRating": "{value}+",
+    "apply": "Apply",
+    "clear": "Clear filters"
+  },
+  "badge": {
+    "vegetarian": "Vegetarian",
+    "spicy": "Spicy"
+  },
+  "detail": {
+    "notFoundTitle": "Restaurant not found",
+    "back": "Back to restaurants",
+    "rating": "Rating",
+    "mealTime": "Meal time",
+    "menu": "Menu",
+    "reviews": "Reviews",
+    "noReviews": "No published reviews yet.",
+    "details": "Details",
+    "area": "Area",
+    "type": "Type",
+    "price": "Price",
+    "coordinates": "Coordinates",
+    "openingHours": "Opening hours",
+    "closed": "Closed",
+    "hours": "{open} - {close}",
+    "break": ", break {start}-{end}",
+    "culturalNote": "Cultural note"
+  }
+}

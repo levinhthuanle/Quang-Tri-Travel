@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Về Quảng Trị">
+  <!-- Temporary mark: map pin + citadel gate + sea waves. Replace with the official logo when available. -->
+  <rect width="64" height="64" rx="15" fill="#FBF3E4"/>
+  <path d="M32 7c-9.4 0-17 7.4-17 16.6C15 35.8 32 49 32 49s17-13.2 17-25.4C49 14.4 41.4 7 32 7z" fill="#B4531F"/>
+  <g fill="#FBF3E4">
+    <rect x="22.5" y="17" width="19" height="2.6" rx="1"/>
+    <path d="M24.5 20.5h15v11.5h-4.6v-5.2a2.9 2.9 0 0 0-5.8 0V32h-4.6z"/>
+    <rect x="27.5" y="13.6" width="9" height="2.6" rx="1"/>
+  </g>
+  <path d="M10 52.5c3.6 0 3.6-2.6 7.2-2.6s3.6 2.6 7.2 2.6 3.6-2.6 7.2-2.6 3.6 2.6 7.2 2.6 3.6-2.6 7.2-2.6 3.6 2.6 7.2 2.6" fill="none" stroke="#2C7A86" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M16 58c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2" fill="none" stroke="#2C7A86" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

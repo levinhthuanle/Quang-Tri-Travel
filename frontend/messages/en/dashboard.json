@@ -1,0 +1,30 @@
+{
+  "metaTitle": "Dashboard",
+  "eyebrow": "{brand} dashboard",
+  "explorePlaces": "Explore places",
+  "itinerary": {
+    "saved": "Saved itinerary",
+    "starter": "Starter itinerary",
+    "title": "Latest saved route",
+    "badgeSaved": "Saved",
+    "badgePreview": "Preview",
+    "stop": "Stop {number}",
+    "stopFallback": "Stop",
+    "photoAlt": "Food photo at {name}",
+    "emptyTitle": "No route yet",
+    "emptyBody": "Create a tour to see your timeline here."
+  },
+  "summary": {
+    "cost": "Estimated cost",
+    "time": "Travel + dining",
+    "distance": "Distance",
+    "stops": "Stops"
+  },
+  "preview": {
+    "eyebrow": "Map preview",
+    "title": "Food route",
+    "fullMap": "Full map",
+    "loading": "Loading map preview…",
+    "yourLocation": "Your current location"
+  }
+}

@@ -1,0 +1,58 @@
+import { cache } from "react";
+import { apiGet, apiGetOrNull } from "./server";
+import { withFoodTourUiMetadata, withRestaurantUiMetadata } from "./ui-metadata";
+import type {
+  ActiveArea,
+  FavoriteEntry,
+  HomePayload,
+  Paginated,
+  RestaurantCard,
+  RestaurantDetail,
+  SafeUser,
+  TourDetail,
+  TourListItem
+} from "./types";
+
+/**
+ * Typed calls to the backend for Server Components. Each is memoized per request (React cache), so a page and its
+ * generateMetadata share one HTTP call. Restaurants and tours gain the same UI metadata the old services added
+ * (display name, resolved image, normalized tour summary).
+ */
+export type RestaurantListParams = Partial<
+  Record<"q" | "area" | "type" | "priceRange" | "vegetarian" | "spicy" | "minRating" | "page" | "limit", string | number>
+>;
+
+export const backend = {
+  me: cache(async () => (await apiGet<{ user: SafeUser }>("/auth/me")).user),
+  home: cache(() => apiGet<HomePayload>("/home")),
+  areas: cache(() => apiGet<ActiveArea[]>("/areas")),
+  restaurants: {
+    list: async (params: RestaurantListParams) => {
+      const page = await apiGet<Paginated<RestaurantCard>>("/restaurants", params);
+      return { ...page, items: page.items.map(withRestaurantUiMetadata) };
+    },
+    map: cache(async (limit: number = 80) =>
+      (await apiGet<RestaurantCard[]>("/restaurants/map", { limit })).map(withRestaurantUiMetadata)
+    ),
+    get: cache(async (slug: string) => {
+      const restaurant = await apiGetOrNull<RestaurantDetail>(`/restaurants/${encodeURIComponent(slug)}`);
+      return restaurant ? withRestaurantUiMetadata(restaurant) : null;
+    })
+  },
+  favorites: cache(() => apiGet<FavoriteEntry[]>("/favorites")),
+  tours: {
+    list: cache(async () => (await apiGet<TourListItem[]>("/food-tours")).map(withFoodTourUiMetadata)),
+    get: cache(async (id: string) => {
+      const tour = await apiGetOrNull<TourDetail>(`/food-tours/${encodeURIComponent(id)}`);
+      return tour ? withFoodTourUiMetadata(tour) : null;
+    })
+  },
+  admin: {
+    dashboard: () => apiGet<unknown>("/admin/dashboard"),
+    restaurants: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/restaurants", params),
+    users: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/users", params),
+    reviews: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/reviews", params),
+    areas: () => apiGet<unknown>("/admin/areas"),
+    enums: () => apiGet<unknown>("/admin/enums")
+  }
+};

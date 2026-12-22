@@ -1,0 +1,31 @@
+{
+  "metaTitle": "Bản đồ quán ăn",
+  "eyebrow": "Bản đồ ẩm thực",
+  "title": "Quán ăn trên bản đồ",
+  "subtitle": "Lọc quán ăn, chọn điểm trên bản đồ và mở thông tin chi tiết từng quán.",
+  "restaurantList": "Danh sách quán",
+  "loading": "Đang tải bản đồ…",
+  "panel": {
+    "title": "Tìm quán ăn",
+    "locate": "Dùng vị trí hiện tại",
+    "searchPlaceholder": "Tìm quán, khu vực hoặc thẻ…",
+    "allAreas": "Tất cả khu vực",
+    "allTypes": "Tất cả loại hình",
+    "count": "{count, plural, other {# địa điểm}}",
+    "synced": "Đồng bộ với bản đồ",
+    "empty": "Không có địa điểm nào khớp với bộ lọc hiện tại."
+  },
+  "errors": {
+    "geolocationUnsupported": "Trình duyệt của bạn không hỗ trợ định vị.",
+    "locationDenied": "Không lấy được vị trí của bạn. Vui lòng cho phép truy cập vị trí."
+  },
+  "popup": {
+    "viewDetail": "Xem chi tiết",
+    "yourLocation": "Vị trí hiện tại của bạn"
+  },
+  "stats": {
+    "visible": "Địa điểm đang hiển thị",
+    "selected": "Địa điểm đang chọn",
+    "none": "Chưa chọn"
+  }
+}

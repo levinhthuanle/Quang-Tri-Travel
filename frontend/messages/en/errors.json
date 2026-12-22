@@ -1,0 +1,34 @@
+{
+  "notFound": {
+    "title": "This page is not on the route",
+    "body": "The page may have moved, or this place is no longer active.",
+    "home": "Back to home",
+    "map": "Open map"
+  },
+  "runtime": {
+    "eyebrow": "Something went wrong",
+    "title": "This screen could not load",
+    "body": "The app hit an unexpected problem while rendering this page. Please try again."
+  },
+  "network": "Network error. Please check your connection and try again.",
+  "api": {
+    "UNAUTHENTICATED": "Your session has expired. Reload the page and try again.",
+    "ACCOUNT_REQUIRED": "This feature needs an account. Sign in or create one to continue.",
+    "FORBIDDEN": "You don't have permission to do this.",
+    "NOT_FOUND": "Not found. It may have been deleted.",
+    "AREA_NOT_FOUND": "This area could not be found.",
+    "VALIDATION_FAILED": "Some fields are invalid. Please check them.",
+    "INVALID_CREDENTIALS": "Incorrect email or password.",
+    "USER_LOCKED": "This account is locked. Please contact an administrator.",
+    "EMAIL_TAKEN": "This email is already used by another account.",
+    "WRONG_CURRENT_PASSWORD": "Your current password is incorrect.",
+    "PASSWORD_NOT_SET": "This account has no password yet.",
+    "INVALID_FULL_NAME": "Please enter a valid full name.",
+    "NO_MATCHING_RESTAURANTS": "No places match these constraints. Try a larger budget, distance or more meal types.",
+    "INVALID_TOUR_RESTAURANT": "A place in this plan is inactive or outside the tour's area.",
+    "MIN_PRICE_GT_MAX_PRICE": "Minimum price cannot be greater than maximum price.",
+    "CANNOT_LOCK_SELF": "You cannot lock your own account.",
+    "CANNOT_DEMOTE_SELF": "You cannot remove your own admin role.",
+    "INTERNAL": "The server ran into a problem. Please try again in a few minutes."
+  }
+}

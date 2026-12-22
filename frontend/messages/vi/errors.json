@@ -1,0 +1,34 @@
+{
+  "notFound": {
+    "title": "Không tìm thấy trang này",
+    "body": "Trang có thể đã được chuyển đi, hoặc địa điểm này không còn hoạt động.",
+    "home": "Về trang chủ",
+    "map": "Mở bản đồ"
+  },
+  "runtime": {
+    "eyebrow": "Đã xảy ra lỗi",
+    "title": "Không tải được trang này",
+    "body": "Ứng dụng gặp sự cố khi hiển thị trang. Bạn thử tải lại nhé."
+  },
+  "network": "Lỗi mạng. Vui lòng kiểm tra kết nối và thử lại.",
+  "api": {
+    "UNAUTHENTICATED": "Phiên làm việc đã hết hạn. Bạn tải lại trang rồi thử lại nhé.",
+    "ACCOUNT_REQUIRED": "Tính năng này cần tài khoản. Bạn đăng nhập hoặc tạo tài khoản để tiếp tục.",
+    "FORBIDDEN": "Bạn không có quyền thực hiện thao tác này.",
+    "NOT_FOUND": "Không tìm thấy dữ liệu, có thể nó đã bị xoá.",
+    "AREA_NOT_FOUND": "Không tìm thấy khu vực này.",
+    "VALIDATION_FAILED": "Thông tin chưa hợp lệ. Bạn kiểm tra lại các trường nhé.",
+    "INVALID_CREDENTIALS": "Email hoặc mật khẩu chưa đúng.",
+    "USER_LOCKED": "Tài khoản này đang bị khoá. Vui lòng liên hệ quản trị viên.",
+    "EMAIL_TAKEN": "Email này đã được dùng cho một tài khoản khác.",
+    "WRONG_CURRENT_PASSWORD": "Mật khẩu hiện tại chưa đúng.",
+    "PASSWORD_NOT_SET": "Tài khoản này chưa có mật khẩu.",
+    "INVALID_FULL_NAME": "Họ tên chưa hợp lệ.",
+    "NO_MATCHING_RESTAURANTS": "Không có quán nào phù hợp với các tiêu chí. Bạn thử nới ngân sách, khoảng cách hoặc bữa ăn nhé.",
+    "INVALID_TOUR_RESTAURANT": "Có quán trong lịch trình không còn hoạt động hoặc không thuộc khu vực của tour.",
+    "MIN_PRICE_GT_MAX_PRICE": "Giá thấp nhất không được lớn hơn giá cao nhất.",
+    "CANNOT_LOCK_SELF": "Bạn không thể tự khoá tài khoản của mình.",
+    "CANNOT_DEMOTE_SELF": "Bạn không thể tự hạ quyền quản trị của mình.",
+    "INTERNAL": "Máy chủ gặp sự cố. Bạn thử lại sau ít phút nhé."
+  }
+}

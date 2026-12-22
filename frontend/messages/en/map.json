@@ -1,0 +1,31 @@
+{
+  "metaTitle": "Restaurant map",
+  "eyebrow": "Food map",
+  "title": "Restaurants on the map",
+  "subtitle": "Filter restaurants, select markers and open each place's details.",
+  "restaurantList": "Restaurant list",
+  "loading": "Loading map…",
+  "panel": {
+    "title": "Find food places",
+    "locate": "Use current location",
+    "searchPlaceholder": "Search restaurant, area or tag…",
+    "allAreas": "All areas",
+    "allTypes": "All types",
+    "count": "{count, plural, one {# place} other {# places}}",
+    "synced": "Synced with markers",
+    "empty": "No places match the current filters."
+  },
+  "errors": {
+    "geolocationUnsupported": "Geolocation is not supported by this browser.",
+    "locationDenied": "Could not access your location. Please allow location permission."
+  },
+  "popup": {
+    "viewDetail": "View details",
+    "yourLocation": "Your current location"
+  },
+  "stats": {
+    "visible": "Visible places",
+    "selected": "Selected place",
+    "none": "None"
+  }
+}

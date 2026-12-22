@@ -1,0 +1,22 @@
+{
+  "dashboard": "Dashboard",
+  "planTour": "Plan tour",
+  "restaurants": "Restaurants",
+  "map": "Map",
+  "tours": "Trips",
+  "savedTours": "Saved trips",
+  "favorites": "Favorites",
+  "adminPanel": "Admin panel",
+  "moderation": "Moderation",
+  "explore": "Explore",
+  "create": "Create",
+  "profile": "Profile",
+  "login": "Sign in",
+  "mainNavigation": "Main navigation",
+  "mobileNavigation": "Mobile navigation",
+  "allMobileNavigation": "All navigation",
+  "openMenu": "Open navigation menu",
+  "openProfile": "Open profile",
+  "skipToContent": "Skip to content",
+  "home": "Home"
+}

@@ -1,0 +1,25 @@
+{
+  "page": {
+    "metaTitle": "Yêu thích",
+    "eyebrow": "Yêu thích",
+    "title": "Quán ăn đã lưu",
+    "intro": "Danh sách quán bạn chọn sẵn để lên kế hoạch nhanh khắp Quảng Trị.",
+    "browse": "Xem các quán ăn",
+    "viewDetails": "Xem chi tiết"
+  },
+  "stats": {
+    "saved": "Quán đã lưu",
+    "areas": "Khu vực",
+    "averageRating": "Điểm trung bình"
+  },
+  "empty": {
+    "title": "Chưa có quán yêu thích",
+    "body": "Lưu quán từ trang chi tiết, rồi dùng danh sách này như một bảng lên kế hoạch gọn gàng.",
+    "cta": "Khám phá quán ăn"
+  },
+  "button": {
+    "add": "Yêu thích",
+    "added": "Đã yêu thích",
+    "failed": "Không cập nhật được mục yêu thích."
+  }
+}

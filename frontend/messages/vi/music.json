@@ -1,0 +1,26 @@
+{
+  "playerLabel": "Trình phát nhạc nền",
+  "defaultTitle": "Nhạc nền {brand}",
+  "turnOn": "Bật nhạc nền",
+  "turnOff": "Tắt nhạc nền",
+  "expandControls": "Mở rộng điều khiển nhạc",
+  "collapseControls": "Thu gọn điều khiển nhạc",
+  "expand": "Mở rộng",
+  "collapse": "Thu gọn",
+  "previousTrack": "Bài nhạc nền trước",
+  "nextTrack": "Bài nhạc nền tiếp theo",
+  "chooseTrack": "Chọn bài nhạc nền",
+  "noTracks": "Chưa có bài nhạc",
+  "volume": "Âm lượng",
+  "volumeLabel": "Âm lượng nhạc nền",
+  "status": {
+    "muted": "Đã tắt tiếng",
+    "tapToStart": "Chạm để bắt đầu phát",
+    "playing": "Đang phát",
+    "ready": "Sẵn sàng",
+    "noFiles": "Chưa có tệp nhạc",
+    "unavailable": "Không tải được nhạc",
+    "noPlayable": "Không có bài nào phát được",
+    "skippedBroken": "Đã bỏ qua bài bị lỗi"
+  }
+}

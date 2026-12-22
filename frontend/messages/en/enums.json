@@ -1,0 +1,54 @@
+{
+  "userRole": { "USER": "Traveler", "PARTNER": "Partner", "MODERATOR": "Moderator", "ADMIN": "Administrator" },
+  "priceRange": { "BUDGET": "Budget", "MODERATE": "Moderate", "PREMIUM": "Premium" },
+  "transportMode": {
+    "WALKING": "Walking",
+    "BICYCLE": "Bicycle",
+    "MOTORBIKE": "Motorbike",
+    "CAR": "Car",
+    "PUBLIC_TRANSIT": "Public transport"
+  },
+  "restaurantType": {
+    "STREET_FOOD": "Street food",
+    "LOCAL_EATERY": "Local eatery",
+    "RESTAURANT": "Restaurant",
+    "CAFE": "Café",
+    "MARKET_STALL": "Market stall",
+    "DESSERT_SHOP": "Dessert shop"
+  },
+  "mealType": {
+    "BREAKFAST": "Breakfast",
+    "LUNCH": "Lunch",
+    "SNACK": "Snack",
+    "DINNER": "Dinner",
+    "COFFEE": "Coffee",
+    "NIGHT": "Late night"
+  },
+  "reviewStatus": { "PENDING": "Pending", "PUBLISHED": "Published", "HIDDEN": "Hidden", "FLAGGED": "Flagged" },
+  "tourStatus": { "DRAFT": "Draft", "SAVED": "Saved", "COMPLETED": "Completed", "ARCHIVED": "Archived" },
+  "moderationAction": {
+    "PUBLISH_REVIEW": "Publish review",
+    "HIDE_REVIEW": "Hide review",
+    "FLAG_REVIEW": "Flag review",
+    "RESTORE_REVIEW": "Restore review"
+  },
+  "weekday": { "0": "Sunday", "1": "Monday", "2": "Tuesday", "3": "Wednesday", "4": "Thursday", "5": "Friday", "6": "Saturday" },
+  "tag": {
+    "local-food": "Local food",
+    "street-food": "Street food",
+    "seafood": "Seafood",
+    "vegetarian": "Vegetarian",
+    "spicy": "Spicy",
+    "breakfast": "Breakfast",
+    "lunch": "Lunch",
+    "dinner": "Dinner",
+    "coffee": "Coffee",
+    "dessert": "Dessert",
+    "market": "Market",
+    "family-friendly": "Family friendly",
+    "heritage": "Heritage",
+    "budget": "Budget",
+    "noodle": "Noodles",
+    "snack": "Snack"
+  }
+}

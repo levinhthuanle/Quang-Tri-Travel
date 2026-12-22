@@ -1,0 +1,52 @@
+{
+  "list": {
+    "metaTitle": "Quán ăn",
+    "eyebrow": "Khám phá quán ăn",
+    "title": "Tìm quán ngon Quảng Trị",
+    "intro": "Tìm các quán ăn mẫu ở những vùng du lịch của Quảng Trị, mở chi tiết từ thẻ quán hoặc bản đồ.",
+    "dashboardLink": "Trang chủ",
+    "summary": "Hiển thị {shown} trên {total} quán. Trang {page}/{totalPages}.",
+    "emptyTitle": "Không tìm thấy quán nào",
+    "emptyBody": "Bạn thử bỏ bớt bộ lọc hoặc chọn khu vực khác nhé.",
+    "paginationLabel": "Phân trang danh sách quán",
+    "pageOf": "Trang {page}/{totalPages}"
+  },
+  "filters": {
+    "search": "Tìm kiếm",
+    "searchPlaceholder": "Bánh bột lọc, hải sản, cà phê…",
+    "area": "Khu vực",
+    "allAreas": "Tất cả khu vực",
+    "type": "Loại quán",
+    "allTypes": "Tất cả loại",
+    "price": "Mức giá",
+    "allPrices": "Mọi mức giá",
+    "rating": "Đánh giá",
+    "anyRating": "Bất kỳ",
+    "minRating": "Từ {value} sao",
+    "apply": "Áp dụng",
+    "clear": "Xóa bộ lọc"
+  },
+  "badge": {
+    "vegetarian": "Có món chay",
+    "spicy": "Cay"
+  },
+  "detail": {
+    "notFoundTitle": "Không tìm thấy quán",
+    "back": "Quay lại danh sách quán",
+    "rating": "Đánh giá",
+    "mealTime": "Thời gian ăn",
+    "menu": "Thực đơn",
+    "reviews": "Đánh giá",
+    "noReviews": "Chưa có đánh giá nào được đăng.",
+    "details": "Thông tin",
+    "area": "Khu vực",
+    "type": "Loại quán",
+    "price": "Mức giá",
+    "coordinates": "Tọa độ",
+    "openingHours": "Giờ mở cửa",
+    "closed": "Nghỉ",
+    "hours": "{open} - {close}",
+    "break": ", nghỉ trưa {start}-{end}",
+    "culturalNote": "Câu chuyện ẩm thực"
+  }
+}

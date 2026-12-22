@@ -1,0 +1,26 @@
+{
+  "playerLabel": "Background music player",
+  "defaultTitle": "{brand} music",
+  "turnOn": "Turn background music on",
+  "turnOff": "Turn background music off",
+  "expandControls": "Expand music controls",
+  "collapseControls": "Collapse music controls",
+  "expand": "Expand",
+  "collapse": "Collapse",
+  "previousTrack": "Previous background music track",
+  "nextTrack": "Next background music track",
+  "chooseTrack": "Choose background music track",
+  "noTracks": "No tracks",
+  "volume": "Volume",
+  "volumeLabel": "Background music volume",
+  "status": {
+    "muted": "Muted",
+    "tapToStart": "Tap to start",
+    "playing": "Playing",
+    "ready": "Ready",
+    "noFiles": "No music files",
+    "unavailable": "Music unavailable",
+    "noPlayable": "No playable tracks",
+    "skippedBroken": "Skipped broken track"
+  }
+}

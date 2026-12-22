@@ -1,0 +1,17 @@
+{
+  "form": {
+    "eyebrow": "Đánh giá của bạn",
+    "editTitle": "Sửa đánh giá",
+    "writeTitle": "Viết đánh giá",
+    "rating": "Số sao",
+    "stars": "{count, plural, other {# sao}}",
+    "comment": "Nhận xét",
+    "placeholder": "Chia sẻ điều bạn thấy ấn tượng nhất.",
+    "saving": "Đang lưu…",
+    "saveChanges": "Lưu thay đổi",
+    "post": "Đăng đánh giá",
+    "confirmDelete": "Bạn muốn xóa đánh giá này?",
+    "saveFailed": "Không lưu được đánh giá.",
+    "deleteFailed": "Không xóa được đánh giá."
+  }
+}

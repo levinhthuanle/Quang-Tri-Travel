@@ -1,0 +1,160 @@
+"""Backend command line: `uv run python -m app.cli migrate|seed|preflight|prune-guests`."""
+
+import argparse
+import sys
+from pathlib import Path
+
+from sqlalchemy import inspect, text
+
+from app.core.config import get_settings
+from app.core.db import SessionLocal, engine
+
+DEV_SECRET = "change-this-development-secret"
+
+
+ALEMBIC_INI = Path(__file__).resolve().parent.parent / "alembic.ini"
+BASELINE_REVISION = "0001_baseline"
+
+
+def prisma_migrations_covered_by_baseline() -> list[str]:
+    """Prisma migration names the Alembic baseline replays (alembic/prisma_sql/*.sql)."""
+    sql_dir = ALEMBIC_INI.parent / "alembic" / "prisma_sql"
+    return sorted(p.stem for p in sql_dir.glob("*.sql"))
+
+
+def cmd_migrate() -> int:
+    """`alembic upgrade head`, adopting a database previously migrated by Prisma (spec 008 FR-004).
+
+    A Prisma-migrated database already has the baseline schema; it is stamped at the baseline (only when every
+    Prisma migration the baseline replays finished successfully) and then upgraded normally.
+    """
+    from alembic.config import Config
+
+    from alembic import command
+
+    config = Config(str(ALEMBIC_INI))
+    with engine.connect() as conn:
+        tables = set(inspect(conn).get_table_names())
+        if "alembic_version" not in tables and "_prisma_migrations" in tables:
+            applied = set(
+                conn.scalars(
+                    text(
+                        "SELECT migration_name FROM _prisma_migrations "
+                        "WHERE finished_at IS NOT NULL AND rolled_back_at IS NULL"
+                    )
+                )
+            )
+            missing = [name for name in prisma_migrations_covered_by_baseline() if name not in applied]
+            if missing:
+                print(f"Refusing to adopt the Prisma database: migrations not applied: {', '.join(missing)}")
+                return 1
+            print(f"Prisma-migrated database detected: stamping {BASELINE_REVISION}.")
+            command.stamp(config, BASELINE_REVISION)
+    command.upgrade(config, "head")
+    print("Migrations up to date.")
+    return 0
+
+
+def cmd_seed() -> int:
+    from app.seed.seed import assert_seed_allowed, run_seed
+
+    assert_seed_allowed()
+    with SessionLocal() as db:
+        summary = run_seed(db)
+    for key, value in summary.items():
+        print(f"{key:14s} {value}")
+    print("Seed complete.")
+    return 0
+
+
+def cmd_prune_guests(days: int) -> int:
+    """Delete guest rows older than `days` that never saved anything (spec 008: guest rows can pile up from bots)."""
+    from datetime import timedelta
+
+    from sqlalchemy import delete, exists, select
+
+    from app.models import Favorite, FoodTour, Review, User
+    from app.models.entities import utcnow
+
+    cutoff = utcnow() - timedelta(days=days)
+    empty_guest = (
+        select(User.id)
+        .where(User.is_guest.is_(True), User.created_at < cutoff)
+        .where(~exists().where(Favorite.user_id == User.id))
+        .where(~exists().where(FoodTour.user_id == User.id))
+        .where(~exists().where(Review.user_id == User.id))
+    )
+    with SessionLocal() as db:
+        result = db.execute(delete(User).where(User.id.in_(empty_guest)))
+        db.commit()
+    print(f"Deleted {result.rowcount} empty guest row(s) older than {days} day(s).")
+    return 0
+
+
+def cmd_preflight() -> int:
+    """Deployment readiness checks (port of frontend/scripts/preflight.ts, adapted to Alembic)."""
+    settings = get_settings()
+    checks: list[tuple[str, bool, str, str]] = []  # (name, ok, detail, severity)
+
+    def add(name: str, ok: bool, detail: str, severity: str = "error") -> None:
+        checks.append((name, ok, detail, severity))
+
+    add("DATABASE_URL", bool(settings.database_url), "configured" if settings.database_url else "missing")
+    secret_ok = len(settings.auth_secret) >= 32 if settings.is_production else bool(settings.auth_secret)
+    add(
+        "AUTH_SECRET", secret_ok, "use at least 32 characters in production" if settings.is_production else "configured"
+    )
+    if settings.auth_secret == DEV_SECRET:
+        add("AUTH_SECRET safety", False, "the development secret is still configured", "warning")
+
+    try:
+        with engine.connect() as conn:
+            conn.execute(text("SELECT 1"))
+            add("Database connection", True, "PostgreSQL is reachable")
+            tables = set(inspect(conn).get_table_names())
+            if "alembic_version" not in tables and "_prisma_migrations" in tables:
+                add(
+                    "Migrations",
+                    False,
+                    "database was migrated by Prisma: run `uv run python -m app.cli migrate` (see backend/README.md)",
+                )
+            elif "alembic_version" in tables:
+                version = conn.scalar(text("SELECT version_num FROM alembic_version"))
+                add("Migrations", True, f"alembic at {version}")
+            else:
+                add("Migrations", False, "empty database: run `uv run python -m app.cli migrate`")
+            if "Area" in tables:
+                areas = conn.scalar(text('SELECT count(*) FROM "Area" WHERE "isActive"'))
+                restaurants = conn.scalar(text('SELECT count(*) FROM "Restaurant" WHERE "deletedAt" IS NULL'))
+                add("Tourism areas", areas >= 8, f"{areas}/8 active areas")
+                add("Restaurants", restaurants >= 20, f"{restaurants}/20 restaurants", "warning")
+    except Exception as exc:  # noqa: BLE001
+        add("Database connection", False, str(exc).strip().splitlines()[-1] if str(exc).strip() else "unreachable")
+
+    music_dir = Path(__file__).resolve().parent.parent / settings.music_dir
+    tracks = [
+        p for p in music_dir.glob("*") if p.suffix.lower() in {".aac", ".flac", ".m4a", ".mp3", ".ogg", ".wav", ".webm"}
+    ]
+    add("Background music", bool(tracks), f"{len(tracks)} file(s) in {music_dir.name}/", "warning")
+
+    failed = 0
+    for name, ok, detail, severity in checks:
+        marker = "PASS" if ok else ("WARN" if severity == "warning" else "FAIL")
+        failed += int(not ok and severity != "warning")
+        print(f"{marker} {name}: {detail}")
+    print("Preflight checks passed." if failed == 0 else f"{failed} required check(s) failed.")
+    return 1 if failed else 0
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(prog="python -m app.cli")
+    parser.add_argument("command", choices=["migrate", "seed", "preflight", "prune-guests"])
+    parser.add_argument("--days", type=int, default=30, help="prune-guests: minimum age in days (default 30)")
+    args = parser.parse_args(argv)
+    if args.command == "prune-guests":
+        return cmd_prune_guests(args.days)
+    return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "historyTitle": "Chuyến đi đã lưu",
+    "generatorTitle": "Lập lịch trình chuyến đi"
+  },
+  "stats": {
+    "cost": "Chi phí",
+    "totalCost": "Tổng chi phí",
+    "travelTime": "Thời gian di chuyển",
+    "distance": "Quãng đường",
+    "approxKm": "~ {value} km",
+    "stops": "Điểm dừng"
+  },
+  "history": {
+    "eyebrow": "Chuyến đi đã lưu",
+    "title": "Lịch sử chuyến đi",
+    "description": "Xem lại, nhân bản và bắt đầu lại các lộ trình ẩm thực bạn đã tạo.",
+    "createNew": "Tạo chuyến đi mới",
+    "savedTours": "Chuyến đi đã lưu",
+    "areas": "Khu vực",
+    "totalStops": "Tổng điểm dừng",
+    "travelMinutes": "{count} phút di chuyển",
+    "viewRoute": "Xem lộ trình",
+    "empty": {
+      "title": "Bạn chưa lưu chuyến đi nào",
+      "body": "Hãy tạo một lộ trình, lưu lại rồi quay về đây để xem lại hoặc nhân bản.",
+      "cta": "Tạo chuyến đi đầu tiên"
+    }
+  },
+  "detail": {
+    "backToHistory": "Quay lại lịch sử",
+    "startsAt": "Xuất phát tại {address}. Quãng đường chỉ là ước tính cho bản demo.",
+    "itinerary": "Lịch trình",
+    "timeline": "Dòng thời gian",
+    "orderedByArrival": "Sắp xếp theo giờ đến dự kiến",
+    "eatMinutes": "Ăn {count} phút",
+    "fromPreviousKm": "Cách điểm trước {value} km",
+    "details": "Chi tiết"
+  },
+  "generator": {
+    "eyebrow": "Lập lịch trình",
+    "title": "Lên kế hoạch chuyến đi",
+    "description": "Chọn khu vực, ngân sách, số người và sở thích ẩm thực để tạo và lưu một lộ trình.",
+    "history": "Lịch sử chuyến đi",
+    "form": {
+      "eyebrow": "Tạo lộ trình",
+      "title": "Tạo chuyến đi ẩm thực",
+      "routeBasics": "Thông tin cơ bản",
+      "titleLabel": "Tên chuyến đi",
+      "defaultTitle": "Chuyến đi ẩm thực {area}",
+      "area": "Khu vực",
+      "startAddress": "Điểm xuất phát",
+      "defaultStartAddress": "Điểm xuất phát (demo) tại {area}",
+      "fallbackStartAddress": "Điểm xuất phát (demo)",
+      "startTime": "Giờ xuất phát",
+      "transport": "Phương tiện",
+      "budgetAndGroup": "Ngân sách và nhóm",
+      "budget": "Ngân sách",
+      "people": "Số người",
+      "taste": "Khẩu vị",
+      "vegetarian": "Phù hợp người ăn chay",
+      "allergies": "Dị ứng",
+      "allergiesPlaceholder": "hải sản, đậu phộng",
+      "advanced": "Cài đặt nâng cao",
+      "stops": "Điểm dừng",
+      "hours": "Số giờ",
+      "maxKm": "Tối đa (km)",
+      "mealPeriods": "Các bữa trong ngày",
+      "submit": "Tạo và lưu",
+      "submitting": "Đang tạo…",
+      "failed": "Không tạo được chuyến đi với các điều kiện hiện tại.",
+      "unavailable": "Công cụ lập lịch trình đang tạm thời không khả dụng. Bạn thử lại nhé."
+    },
+    "result": {
+      "saved": "Đã lưu",
+      "viewTour": "Xem chuyến đi",
+      "generatingTitle": "Đang tạo lộ trình",
+      "steps": {
+        "filter": "Đang lọc quán ăn",
+        "score": "Đang chấm điểm theo sở thích",
+        "estimate": "Đang ước tính lộ trình"
+      },
+      "emptyTitle": "Chuyến đi sẽ hiện ở đây",
+      "emptyBody": "Sau khi tạo, lộ trình đã lưu sẽ hiển thị các điểm dừng, chi phí và quãng đường."
+    }
+  },
+  "editor": {
+    "eyebrow": "Tự lên kế hoạch",
+    "title": "Chỉnh sửa chuyến đi",
+    "description": "Điều chỉnh điểm dừng, thứ tự và giờ giấc sau khi đã có gợi ý.",
+    "open": "Sửa lịch trình",
+    "close": "Đóng trình chỉnh sửa",
+    "tourTitle": "Tên chuyến đi",
+    "stop": "Điểm dừng",
+    "restaurantFallback": "Quán ăn",
+    "moveUp": "Đưa điểm dừng lên trên",
+    "moveDown": "Đưa điểm dừng xuống dưới",
+    "up": "Lên",
+    "down": "Xuống",
+    "remove": "Bỏ",
+    "restaurant": "Quán ăn",
+    "reason": "Lý do / ghi chú",
+    "meal": "Bữa",
+    "arrival": "Giờ đến",
+    "mealMinutes": "Thời gian ăn (phút)",
+    "cost": "Chi phí",
+    "addStop": "Thêm điểm dừng",
+    "save": "Lưu lịch trình đã sửa",
+    "saving": "Đang lưu lịch trình",
+    "manualReason": "Bạn tự thêm vào.",
+    "needsOneStop": "Chuyến đi cần ít nhất một điểm dừng.",
+    "noMoreRestaurants": "Không còn quán ăn nào khác trong khu vực của chuyến đi này.",
+    "saveFailed": "Không lưu được chuyến đi đã sửa.",
+    "saveNetwork": "Lỗi mạng khi lưu chuyến đi đã sửa."
+  },
+  "actions": {
+    "working": "Đang xử lý",
+    "clone": "Nhân bản",
+    "confirmDelete": "Xóa chuyến đi đã lưu này?",
+    "cloneFailed": "Không nhân bản được chuyến đi này.",
+    "cloneNetwork": "Lỗi mạng khi nhân bản chuyến đi này.",
+    "deleteFailed": "Không xóa được chuyến đi này.",
+    "deleteNetwork": "Lỗi mạng khi xóa chuyến đi này."
+  }
+}

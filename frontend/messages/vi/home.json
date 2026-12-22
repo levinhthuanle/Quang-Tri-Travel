@@ -1,0 +1,152 @@
+{
+  "nav": {
+    "label": "Mục lục trang chủ",
+    "home": "Về Quảng Trị, trang chủ",
+    "chapters": {
+      "land": "Dải đất",
+      "destinations": "Tám vùng",
+      "history": "Ký ức",
+      "culture": "Con người",
+      "atlas": "Bản đồ",
+      "journey": "Lên đường"
+    },
+    "places": "Quán ăn",
+    "plan": "Lập lịch trình",
+    "profile": "Hồ sơ của bạn",
+    "menu": "Mở mục lục",
+    "progress": "Tiến độ đọc trang"
+  },
+  "hero": {
+    "prefix": "Về",
+    "searchLabel": "Tìm quán ăn, món ngon",
+    "searchPlaceholder": "Bún, bánh bột lọc, hải sản…",
+    "searchButton": "Tìm",
+    "areasLabel": "Hoặc đi thẳng tới một vùng",
+    "scroll": "Cuộn xuống để bắt đầu hành trình",
+    "photo": "Ảnh bìa hôm nay: {area}"
+  },
+  "land": {
+    "title": "Một dải đất hẹp, từ núi xuống biển",
+    "lead": "Từ dãy Trường Sơn phía tây đến bờ cát phía đông, Quảng Trị chỉ rộng vài chục cây số. Một buổi sáng là đi qua đủ rừng, hang động, đồi cát và biển.",
+    "body": "Phía bắc là đèo Ngang và núi đá vôi Phong Nha – Kẻ Bàng. Ở giữa, sông Bến Hải chảy ra Cửa Tùng. Phía nam là Thành cổ, La Vang và vùng cát Hải Lăng. Ngoài khơi là đảo Cồn Cỏ.",
+    "riverCaption": "Sông Bến Hải và cầu Hiền Lương.",
+    "caveCaption": "Hang Phong Nha, nơi sông Son chảy vào lòng núi."
+  },
+  "destinations": {
+    "title": "Tám vùng đất trên một bức bình phong",
+    "intro": "Mỗi tấm là một vùng. Cuộn để mở dần bức bình phong.",
+    "places": "{count, plural, =0 {Chưa có quán ăn} other {# quán ăn}}",
+    "explore": "Xem quán ăn ở {area}"
+  },
+  "history": {
+    "title": "Nơi đất nước từng chia đôi",
+    "intro": "Quảng Trị giữ những dấu tích nặng nề nhất của chiến tranh. Người ta đến đây để hiểu, và để tưởng nhớ.",
+    "respect": "Khi đến các di tích và nghĩa trang, xin ăn mặc kín đáo và giữ yên lặng.",
+    "chapters": {
+      "hienLuong": {
+        "title": "Cầu Hiền Lương, sông Bến Hải",
+        "body": "Hiệp định Genève năm 1954 lấy sông Bến Hải, gần vĩ tuyến 17, làm giới tuyến quân sự tạm thời. Cây cầu Hiền Lương trở thành đường chia cắt hai miền suốt hơn hai mươi năm. Ngày nay hai nửa cầu vẫn mang hai màu sơn như thời ấy.",
+        "caption": "Cầu Hiền Lương với hai nửa sơn hai màu."
+      },
+      "vinhMoc": {
+        "title": "Làng trong lòng đất Vịnh Mốc",
+        "body": "Từ năm 1965, dân làng Vịnh Mốc đào gần hai cây số địa đạo trong đất đỏ ven biển để sống qua những năm bom đạn. Dưới lòng đất có giếng nước, phòng hộ sinh, và mười bảy em bé đã chào đời ở đó.",
+        "caption": "Bờ biển Vĩnh Linh, nơi có địa đạo Vịnh Mốc. Chưa có ảnh tự do của địa đạo."
+      },
+      "citadel": {
+        "title": "Tám mươi mốt ngày đêm ở Thành cổ",
+        "body": "Mùa hè năm 1972, Thành cổ Quảng Trị là chiến trường suốt 81 ngày đêm. Hàng nghìn người lính đã nằm lại. Trên nền thành cũ nay là cỏ xanh và đài tưởng niệm; nhiều người thả hoa đăng trên sông Thạch Hãn.",
+        "caption": "Cổng và hào nước Thành cổ Quảng Trị."
+      }
+    }
+  },
+  "culture": {
+    "title": "Những người giữ nghề, giữ đạo, giữ bếp",
+    "boats": "Ở các làng chài Cửa Tùng, Cửa Việt, thuyền thúng vẫn ra sông, ra biển mỗi sáng. Cá về bến trước khi chợ sáng họp.",
+    "boatsCaption": "Thuyền thúng trên sông Cửa Tùng ở Cát Sơn.",
+    "laVang": "Thánh địa La Vang ở Hải Lăng đón khách hành hương quanh năm. Tháp chuông cũ vẫn còn vết đạn từ năm 1972.",
+    "laVangCaption": "Tháp chuông ở La Vang.",
+    "highlands": "Trên miền núi Hướng Hóa và Đakrông, người Vân Kiều và Pa Kô giữ tiếng nói, điệu hát và nghề dệt thổ cẩm.",
+    "foodTitle": "Ăn gì ở dải đất này",
+    "foodIntro": "Món quê ở đây mộc và đậm. Đây là vài món nên thử ít nhất một lần.",
+    "dishes": {
+      "chaoBot": {
+        "name": "Cháo bột",
+        "place": "Hải Lăng",
+        "line": "Sợi bột gạo dày, nấu với cá lóc hoặc cua đồng, ăn nóng buổi sáng."
+      },
+      "botLoc": {
+        "name": "Bánh bột lọc",
+        "place": "Mỹ Chánh",
+        "line": "Vỏ trong, nhân tôm thịt, gói lá chuối."
+      },
+      "hoTieu": {
+        "name": "Hồ tiêu Cùa",
+        "place": "Cam Lộ",
+        "line": "Tiêu trồng trên đất đỏ bazan, cay và thơm hơn tiêu thường."
+      },
+      "chaoCanh": {
+        "name": "Cháo canh",
+        "place": "Đồng Hới",
+        "line": "Sợi bánh canh bột gạo nấu với cá hoặc tôm, món sáng của người Đồng Hới."
+      },
+      "khoaiDeo": {
+        "name": "Khoai deo",
+        "place": "Quảng Bình",
+        "line": "Khoai lang luộc rồi sấy hoặc phơi gió mùa đông cho dẻo và ngọt."
+      }
+    },
+    "placesTitle": "Quán được du khách đánh giá cao",
+    "allPlaces": "Xem tất cả quán ăn"
+  },
+  "atlas": {
+    "title": "Chọn điều bạn muốn thấy",
+    "intro": "Bản đồ minh họa, không theo tỉ lệ. Chọn một chủ đề, rồi chọn một vùng.",
+    "filtersLabel": "Lọc theo chủ đề",
+    "all": "Tất cả",
+    "themes": {
+      "history": "Lịch sử",
+      "nature": "Thiên nhiên",
+      "beach": "Biển",
+      "culture": "Văn hoá",
+      "food": "Ẩm thực"
+    },
+    "mapLabel": "Bản đồ minh họa tỉnh Quảng Trị với tám vùng du lịch",
+    "open": "Mở bản đồ đầy đủ",
+    "explore": "Xem quán ăn ở {area}",
+    "places": "{count, plural, =0 {Chưa có quán ăn} other {# quán ăn}}"
+  },
+  "journey": {
+    "title": "Sẵn sàng lên đường",
+    "lead": "Không cần tài khoản. Quán bạn lưu và lịch trình bạn lập được giữ trên trình duyệt này.",
+    "plan": {
+      "title": "Lập lịch trình",
+      "body": "Chọn vùng, ngân sách và số giờ. Ứng dụng gợi ý các điểm dừng theo thứ tự đi.",
+      "cta": "Bắt đầu lập lịch trình"
+    },
+    "eat": {
+      "title": "Tìm quán ăn",
+      "body": "Lọc theo vùng, loại quán, mức giá, món chay hay món cay.",
+      "cta": "Xem quán ăn"
+    },
+    "map": {
+      "title": "Xem bản đồ",
+      "body": "Tất cả quán trên bản đồ, kèm vị trí của bạn nếu bạn cho phép.",
+      "cta": "Mở bản đồ"
+    },
+    "gettingThere": "Đường tới Quảng Trị",
+    "air": "Máy bay: sân bay Đồng Hới, gần Phong Nha và biển Nhật Lệ.",
+    "rail": "Tàu hoả: tàu Thống Nhất dừng ở ga Đồng Hới và ga Đông Hà.",
+    "road": "Đường bộ: quốc lộ 1 và đường Hồ Chí Minh chạy dọc tỉnh từ bắc vào nam.",
+    "yours": "Của bạn",
+    "latestTour": "Chuyến đi gần nhất: {title}",
+    "favorites": "{count, plural, other {# quán yêu thích}}",
+    "tours": "{count, plural, other {# lịch trình đã lưu}}"
+  },
+  "colophon": {
+    "slogan": "Đi để nhớ, về để thương",
+    "credits": "Ảnh trên trang này",
+    "creditsNote": "Ảnh tạm thời từ Wikimedia Commons, đã thu nhỏ. Bìa các vùng ghi nguồn ngay trên ảnh.",
+    "backToTop": "Về đầu trang"
+  }
+}

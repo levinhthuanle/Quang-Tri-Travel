@@ -1,0 +1,17 @@
+{
+  "form": {
+    "eyebrow": "Your review",
+    "editTitle": "Edit review",
+    "writeTitle": "Write a review",
+    "rating": "Rating",
+    "stars": "{count, plural, one {# star} other {# stars}}",
+    "comment": "Comment",
+    "placeholder": "Share what stood out.",
+    "saving": "Saving…",
+    "saveChanges": "Save changes",
+    "post": "Post review",
+    "confirmDelete": "Delete your review?",
+    "saveFailed": "Could not save review.",
+    "deleteFailed": "Could not delete review."
+  }
+}

@@ -1,0 +1,38 @@
+[project]
+name = "vequangtri-api"
+version = "0.1.0"
+description = "Về Quảng Trị backend (FastAPI)"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.32",
+  "sqlalchemy>=2.0.36",
+  "psycopg[binary]>=3.2",
+  "alembic>=1.14",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "email-validator>=2.2",
+  "pyjwt>=2.10",
+  "bcrypt>=4.2",
+  "cachetools>=5.5",
+  "cuid2>=2.0",
+  "httpx>=0.28",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "ruff>=0.8"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM", "N"]
+ignore = ["B008"]  # FastAPI Depends() in defaults
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = ["pydantic.field_validator", "pydantic.model_validator"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

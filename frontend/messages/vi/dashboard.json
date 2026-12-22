@@ -1,0 +1,30 @@
+{
+  "metaTitle": "Bảng điều khiển",
+  "eyebrow": "Bảng điều khiển {brand}",
+  "explorePlaces": "Khám phá địa điểm",
+  "itinerary": {
+    "saved": "Lịch trình đã lưu",
+    "starter": "Lịch trình gợi ý",
+    "title": "Lộ trình lưu gần nhất",
+    "badgeSaved": "Đã lưu",
+    "badgePreview": "Xem trước",
+    "stop": "Điểm dừng {number}",
+    "stopFallback": "Điểm dừng",
+    "photoAlt": "Ảnh món ăn tại {name}",
+    "emptyTitle": "Chưa có lộ trình nào",
+    "emptyBody": "Hãy tạo một tour để xem lịch trình của bạn tại đây."
+  },
+  "summary": {
+    "cost": "Chi phí ước tính",
+    "time": "Di chuyển + ăn uống",
+    "distance": "Quãng đường",
+    "stops": "Số điểm dừng"
+  },
+  "preview": {
+    "eyebrow": "Xem trước bản đồ",
+    "title": "Lộ trình ẩm thực",
+    "fullMap": "Xem bản đồ đầy đủ",
+    "loading": "Đang tải bản đồ…",
+    "yourLocation": "Vị trí hiện tại của bạn"
+  }
+}

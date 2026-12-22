@@ -1,0 +1,33 @@
+{
+  "brandTagline": "Đi để nhớ, về để thương",
+  "demoDataBanner": "Dữ liệu minh họa: các quán ăn và lịch trình hiện là dữ liệu demo.",
+  "vietnameseOnly": "Chỉ có tiếng Việt",
+  "new": "Mới",
+  "loading": "Đang tải…",
+  "save": "Lưu",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "edit": "Sửa",
+  "close": "Đóng",
+  "retry": "Thử lại",
+  "back": "Quay lại",
+  "search": "Tìm kiếm",
+  "all": "Tất cả",
+  "yes": "Có",
+  "no": "Không",
+  "previous": "Trang trước",
+  "next": "Trang sau",
+  "page": "Trang {page}",
+  "minutes": "{count} phút",
+  "km": "{value} km",
+  "people": "{count, plural, other {# người}}",
+  "perPerson": "/người",
+  "estimated": "ước tính",
+  "photoCredit": "Ảnh: {credit} (đã thu nhỏ)",
+  "language": {
+    "label": "Ngôn ngữ",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "switchTo": "Chuyển sang {language}"
+  }
+}

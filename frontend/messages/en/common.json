@@ -1,0 +1,33 @@
+{
+  "brandTagline": "Travel to remember, return to cherish",
+  "demoDataBanner": "Sample data: restaurants and itineraries are demo content for now.",
+  "vietnameseOnly": "Vietnamese only",
+  "new": "New",
+  "loading": "Loading…",
+  "save": "Save",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "edit": "Edit",
+  "close": "Close",
+  "retry": "Retry",
+  "back": "Back",
+  "search": "Search",
+  "all": "All",
+  "yes": "Yes",
+  "no": "No",
+  "previous": "Previous page",
+  "next": "Next page",
+  "page": "Page {page}",
+  "minutes": "{count} min",
+  "km": "{value} km",
+  "people": "{count, plural, one {# person} other {# people}}",
+  "perPerson": "/person",
+  "estimated": "estimated",
+  "photoCredit": "Photo: {credit} (resized)",
+  "language": {
+    "label": "Language",
+    "vi": "Tiếng Việt",
+    "en": "English",
+    "switchTo": "Switch to {language}"
+  }
+}

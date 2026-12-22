@@ -1,0 +1,76 @@
+{
+  "meta": {
+    "title": "Hồ sơ tài khoản"
+  },
+  "page": {
+    "eyebrow": "Hồ sơ tài khoản",
+    "title": "Quản lý tài khoản {brand} của bạn",
+    "description": "Cập nhật tên hiển thị, email, ảnh đại diện và mật khẩu."
+  },
+  "form": {
+    "photo": "Ảnh đại diện",
+    "photoHint": "Tải ảnh lên, sau đó kéo và phóng to khung tròn trước khi lưu làm ảnh đại diện.",
+    "openEditor": "Mở trình chỉnh ảnh đại diện",
+    "upload": "Tải ảnh lên",
+    "editCrop": "Chỉnh khung ảnh",
+    "useDefault": "Dùng ảnh mặc định",
+    "fullName": "Họ và tên",
+    "email": "Email",
+    "saveProfile": "Lưu hồ sơ",
+    "savingProfile": "Đang lưu hồ sơ",
+    "security": "Bảo mật",
+    "changePassword": "Đổi mật khẩu",
+    "changingPassword": "Đang đổi mật khẩu",
+    "currentPassword": "Mật khẩu hiện tại",
+    "newPassword": "Mật khẩu mới",
+    "confirmPassword": "Xác nhận mật khẩu mới"
+  },
+  "status": {
+    "ready": "Hồ sơ đã sẵn sàng.",
+    "savingProfile": "Đang lưu hồ sơ…",
+    "profileUpdated": "Đã cập nhật hồ sơ.",
+    "saveProfileFailed": "Không lưu được hồ sơ.",
+    "saveProfileNetwork": "Lỗi mạng khi lưu hồ sơ.",
+    "passwordMismatch": "Mật khẩu xác nhận không khớp.",
+    "changingPassword": "Đang đổi mật khẩu…",
+    "passwordChanged": "Đã đổi mật khẩu.",
+    "changePasswordFailed": "Không đổi được mật khẩu.",
+    "changePasswordNetwork": "Lỗi mạng khi đổi mật khẩu.",
+    "openingEditor": "Đang mở trình chỉnh ảnh…",
+    "adjustCrop": "Căn chỉnh khung tròn rồi bấm áp dụng.",
+    "processFailed": "Không xử lý được ảnh đại diện.",
+    "openFailed": "Không mở được ảnh đại diện này.",
+    "cropReady": "Ảnh đã được cắt. Bấm lưu hồ sơ để áp dụng.",
+    "cropFailed": "Không cắt được ảnh đại diện."
+  },
+  "crop": {
+    "title": "Chỉnh vùng hiển thị",
+    "close": "Đóng trình chỉnh ảnh",
+    "sourceAlt": "Ảnh gốc để cắt làm ảnh đại diện",
+    "zoom": "Phóng to ảnh đại diện",
+    "up": "Lên",
+    "down": "Xuống",
+    "left": "Trái",
+    "right": "Phải",
+    "chooseAnother": "Chọn ảnh khác",
+    "apply": "Áp dụng"
+  },
+  "avatarError": {
+    "invalidType": "Vui lòng chọn ảnh JPG, PNG hoặc WebP.",
+    "tooLarge": "Ảnh quá lớn. Vui lòng chọn ảnh dưới 4 MB.",
+    "browserUnsupported": "Trình duyệt không xử lý được ảnh đại diện này.",
+    "sourceTooLarge": "Ảnh vẫn quá lớn sau khi nén. Vui lòng chọn ảnh nhỏ hơn.",
+    "readFailed": "Không đọc được tệp ảnh này.",
+    "croppedTooLarge": "Ảnh đại diện vẫn quá lớn sau khi nén. Vui lòng chọn ảnh nhỏ hơn."
+  },
+  "guest": {
+    "eyebrow": "Chế độ khách",
+    "title": "Bạn đang dùng {brand} không cần tài khoản",
+    "body": "Quán yêu thích, đánh giá và lịch trình bạn lưu được giữ trên trình duyệt này. Tạo tài khoản để không bị mất và dùng được trên nhiều thiết bị — mọi thứ đã lưu sẽ được chuyển sang tài khoản.",
+    "register": "Tạo tài khoản",
+    "login": "Đăng nhập"
+  },
+  "account": {
+    "logoutHint": "Đăng xuất khỏi thiết bị này. Bạn vẫn dùng tiếp được ở chế độ khách."
+  }
+}

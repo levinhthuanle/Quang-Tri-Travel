@@ -1,0 +1,22 @@
+{
+  "dashboard": "Bảng điều khiển",
+  "planTour": "Lập tour",
+  "restaurants": "Quán ăn",
+  "map": "Bản đồ",
+  "tours": "Chuyến đi",
+  "savedTours": "Chuyến đi đã lưu",
+  "favorites": "Yêu thích",
+  "adminPanel": "Quản trị",
+  "moderation": "Kiểm duyệt",
+  "explore": "Khám phá",
+  "create": "Tạo tour",
+  "profile": "Hồ sơ",
+  "login": "Đăng nhập",
+  "mainNavigation": "Điều hướng chính",
+  "mobileNavigation": "Điều hướng trên di động",
+  "allMobileNavigation": "Tất cả mục điều hướng",
+  "openMenu": "Mở menu điều hướng",
+  "openProfile": "Mở hồ sơ",
+  "skipToContent": "Bỏ qua, tới nội dung chính",
+  "home": "Trang chủ"
+}

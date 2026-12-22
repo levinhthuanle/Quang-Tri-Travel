@@ -1,0 +1,125 @@
+{
+  "meta": {
+    "historyTitle": "Saved trips",
+    "generatorTitle": "Trip planner"
+  },
+  "stats": {
+    "cost": "Cost",
+    "totalCost": "Total cost",
+    "travelTime": "Travel time",
+    "distance": "Distance",
+    "approxKm": "~ {value} km",
+    "stops": "Stops"
+  },
+  "history": {
+    "eyebrow": "Saved trips",
+    "title": "Trip history",
+    "description": "Review, clone and restart the food routes you have generated.",
+    "createNew": "Create new trip",
+    "savedTours": "Saved trips",
+    "areas": "Areas",
+    "totalStops": "Total stops",
+    "travelMinutes": "{count} min travel",
+    "viewRoute": "View route",
+    "empty": {
+      "title": "No saved trips yet",
+      "body": "Generate a route, save it, then come back here to review or clone it.",
+      "cta": "Create your first trip"
+    }
+  },
+  "detail": {
+    "backToHistory": "Back to history",
+    "startsAt": "Starts at {address}. Route distance is an estimate for the demo.",
+    "itinerary": "Itinerary",
+    "timeline": "Timeline",
+    "orderedByArrival": "Ordered by planned arrival",
+    "eatMinutes": "Eat {count} min",
+    "fromPreviousKm": "{value} km from previous",
+    "details": "Details"
+  },
+  "generator": {
+    "eyebrow": "Trip planner",
+    "title": "Plan your trip",
+    "description": "Choose an area, budget, group size and food preferences to generate a saved route.",
+    "history": "Trip history",
+    "form": {
+      "eyebrow": "Generator",
+      "title": "Create a food trip",
+      "routeBasics": "Route basics",
+      "titleLabel": "Title",
+      "defaultTitle": "{area} food trip",
+      "area": "Area",
+      "startAddress": "Start address",
+      "defaultStartAddress": "{area} demo start",
+      "fallbackStartAddress": "Demo start",
+      "startTime": "Start time",
+      "transport": "Transport",
+      "budgetAndGroup": "Budget and group",
+      "budget": "Budget",
+      "people": "People",
+      "taste": "Taste",
+      "vegetarian": "Vegetarian friendly",
+      "allergies": "Allergies",
+      "allergiesPlaceholder": "seafood, peanut",
+      "advanced": "Advanced settings",
+      "stops": "Stops",
+      "hours": "Hours",
+      "maxKm": "Max km",
+      "mealPeriods": "Meal periods",
+      "submit": "Generate and save",
+      "submitting": "Generating…",
+      "failed": "Could not generate a trip with the current constraints.",
+      "unavailable": "The trip planner is unavailable. Please try again."
+    },
+    "result": {
+      "saved": "Saved",
+      "viewTour": "View trip",
+      "generatingTitle": "Generating route",
+      "steps": {
+        "filter": "Filtering restaurants",
+        "score": "Scoring preferences",
+        "estimate": "Estimating route"
+      },
+      "emptyTitle": "Your generated trip appears here",
+      "emptyBody": "After generation, the saved route shows its stops, cost and distance."
+    }
+  },
+  "editor": {
+    "eyebrow": "Manual planning",
+    "title": "Edit this trip",
+    "description": "Adjust stops, order and times after the recommendation has been generated.",
+    "open": "Edit plan",
+    "close": "Close editor",
+    "tourTitle": "Trip title",
+    "stop": "Stop",
+    "restaurantFallback": "Restaurant",
+    "moveUp": "Move stop up",
+    "moveDown": "Move stop down",
+    "up": "Up",
+    "down": "Down",
+    "remove": "Remove",
+    "restaurant": "Restaurant",
+    "reason": "Reason / note",
+    "meal": "Meal",
+    "arrival": "Arrival",
+    "mealMinutes": "Meal minutes",
+    "cost": "Cost",
+    "addStop": "Add stop",
+    "save": "Save edited plan",
+    "saving": "Saving plan",
+    "manualReason": "Added manually by the traveler.",
+    "needsOneStop": "A trip needs at least one stop.",
+    "noMoreRestaurants": "No more restaurants are available in this trip's area.",
+    "saveFailed": "Could not save the edited trip.",
+    "saveNetwork": "Network error while saving the edited trip."
+  },
+  "actions": {
+    "working": "Working",
+    "clone": "Clone",
+    "confirmDelete": "Delete this saved trip?",
+    "cloneFailed": "Could not clone this trip.",
+    "cloneNetwork": "Network error while cloning this trip.",
+    "deleteFailed": "Could not delete this trip.",
+    "deleteNetwork": "Network error while deleting this trip."
+  }
+}

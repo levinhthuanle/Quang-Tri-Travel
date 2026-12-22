@@ -1,0 +1,1076 @@
+{
+  "areas": [
+    {
+      "slug": "phong-nha-ke-bang",
+      "nameVi": "Phong Nha – Kẻ Bàng",
+      "nameEn": "Phong Nha – Ke Bang",
+      "summaryVi": "Vương quốc hang động được UNESCO công nhận, sông Son xanh ngắt và rừng nguyên sinh.",
+      "summaryEn": "A UNESCO-listed kingdom of caves, the emerald Son River and primeval forest.",
+      "descriptionVi": "Vườn quốc gia Phong Nha – Kẻ Bàng là Di sản thiên nhiên thế giới với hệ thống hang động đá vôi kỳ vĩ: động Phong Nha, động Thiên Đường, hang Tối, và hang Sơn Đoòng (tham quan theo tour đặt trước). Mùa đẹp nhất từ tháng 3 đến tháng 8; mùa mưa lũ (tháng 9–11) một số hang có thể đóng cửa.",
+      "descriptionEn": "Phong Nha – Ke Bang National Park is a UNESCO World Natural Heritage site with spectacular limestone caves: Phong Nha, Paradise Cave, Dark Cave and Son Doong (pre-booked tours only). Best from March to August; some caves may close during the flood season (September–November).",
+      "coverImageAlt": "Cửa động Phong Nha nhìn ra dòng sông Son",
+      "coverImageCredit": "Andre Hospers · CC BY 4.0 · Wikimedia Commons",
+      "latitude": 17.6077,
+      "longitude": 106.3003,
+      "isFeatured": true
+    },
+    {
+      "slug": "dong-hoi-nhat-le",
+      "nameVi": "Đồng Hới – Nhật Lệ",
+      "nameEn": "Dong Hoi – Nhat Le",
+      "summaryVi": "Thành phố biển yên bình bên dòng Nhật Lệ, bãi Bảo Ninh và mực nháy tươi rói.",
+      "summaryEn": "A calm seaside city on the Nhat Le River, Bao Ninh beach and fresh squid.",
+      "descriptionVi": "Đồng Hới là cửa ngõ đón khách với sân bay và ga tàu. Dạo biển Nhật Lệ – Bảo Ninh lúc bình minh, ghé Quảng Bình Quan, nhà thờ Tam Tòa và chợ Đồng Hới để thưởng thức bánh bột lọc, bánh xèo, mực nháy.",
+      "descriptionEn": "Dong Hoi is the main gateway with an airport and railway station. Walk Nhat Le – Bao Ninh beach at sunrise, visit Quang Binh Gate, Tam Toa church ruins and Dong Hoi market for tapioca dumplings, crispy pancakes and squid.",
+      "coverImageAlt": "Bãi biển Bảo Ninh, Đồng Hới",
+      "coverImageCredit": "Nguyên Lê · CC0 · Wikimedia Commons",
+      "latitude": 17.475,
+      "longitude": 106.61,
+      "isFeatured": true
+    },
+    {
+      "slug": "vung-chua-dao-yen",
+      "nameVi": "Vũng Chùa – Đảo Yến",
+      "nameEn": "Vung Chua – Yen Island",
+      "summaryVi": "Vùng biển phía bắc với Đảo Yến, biển Đá Nhảy và nơi an nghỉ của Đại tướng Võ Nguyên Giáp.",
+      "summaryEn": "The northern coast with Yen Island, Da Nhay beach and General Vo Nguyen Giap's resting place.",
+      "descriptionVi": "Vũng Chùa – Đảo Yến là điểm viếng mộ Đại tướng Võ Nguyên Giáp, đồng thời có cảnh biển hoang sơ. Gần đó là biển Đá Nhảy với những khối đá lớn ven bờ, thích hợp ngắm hoàng hôn trên đường thiên lý.",
+      "descriptionEn": "Vung Chua – Yen Island is where General Vo Nguyen Giap rests, surrounded by unspoiled coastline. Nearby Da Nhay beach has dramatic boulders along the shore, great for a sunset stop on the coastal highway.",
+      "coverImageAlt": "Vũng Chùa và Đảo Yến nhìn từ trên cao",
+      "coverImageCredit": "Genghiskhan · CC BY-SA 3.0 · Wikimedia Commons",
+      "latitude": 17.89,
+      "longitude": 106.43,
+      "isFeatured": false
+    },
+    {
+      "slug": "dong-ha-thanh-co",
+      "nameVi": "Đông Hà – Thành cổ",
+      "nameEn": "Dong Ha – Ancient Citadel",
+      "summaryVi": "Thành cổ Quảng Trị, dòng Thạch Hãn linh thiêng và nhịp sống thành phố Đông Hà.",
+      "summaryEn": "Quang Tri Citadel, the sacred Thach Han River and the rhythm of Dong Ha city.",
+      "descriptionVi": "Thành cổ Quảng Trị là di tích quốc gia đặc biệt, ghi dấu 81 ngày đêm năm 1972. Buổi tối, nhiều du khách thả hoa đăng trên sông Thạch Hãn để tưởng niệm. Đông Hà là trung tâm giao thông với bến xe và ga tàu, có nhiều quán bánh ướt, bún hến.",
+      "descriptionEn": "Quang Tri Citadel is a special national relic marking the 81 days and nights of 1972. In the evening many visitors float lanterns on the Thach Han River in remembrance. Dong Ha is a transport hub with a bus and railway station and plenty of local breakfast spots.",
+      "coverImageAlt": "Cổng Thành cổ Quảng Trị",
+      "coverImageCredit": "Bùi Thụy Đào Nguyên · CC BY-SA 3.0 · Wikimedia Commons",
+      "latitude": 16.79,
+      "longitude": 107.14,
+      "isFeatured": true
+    },
+    {
+      "slug": "cua-tung-vinh-linh",
+      "nameVi": "Cửa Tùng – Vĩnh Linh",
+      "nameEn": "Cua Tung – Vinh Linh",
+      "summaryVi": "\"Nữ hoàng của các bãi tắm\", Địa đạo Vịnh Mốc và cầu Hiền Lương – sông Bến Hải.",
+      "summaryEn": "The \"queen of beaches\", Vinh Moc Tunnels and the Hien Luong Bridge on the Ben Hai River.",
+      "descriptionVi": "Biển Cửa Tùng cát mịn, nước trong. Địa đạo Vịnh Mốc là làng hầm ngầm ba tầng độc đáo. Cầu Hiền Lương – sông Bến Hải là biểu tượng của khát vọng thống nhất đất nước.",
+      "descriptionEn": "Cua Tung beach has fine sand and clear water. Vinh Moc Tunnels are a unique three-level underground village. Hien Luong Bridge over the Ben Hai River is a symbol of national reunification.",
+      "coverImageAlt": "Bãi biển Cửa Tùng nhìn từ trên đồi",
+      "coverImageCredit": "upyernoz · CC BY 2.0 · Wikimedia Commons",
+      "latitude": 17.03,
+      "longitude": 107.1,
+      "isFeatured": true
+    },
+    {
+      "slug": "cua-viet-gio-linh",
+      "nameVi": "Cửa Việt – Gio Linh",
+      "nameEn": "Cua Viet – Gio Linh",
+      "summaryVi": "Biển Cửa Việt sóng xanh, đồi hồ tiêu Gio Linh và Nghĩa trang Liệt sĩ Trường Sơn.",
+      "summaryEn": "The blue waves of Cua Viet, Gio Linh pepper hills and Truong Son Martyrs' Cemetery.",
+      "descriptionVi": "Cửa Việt là bãi biển gần Đông Hà, đông vui vào mùa hè. Vùng đồi đất đỏ Gio Linh nổi tiếng với hồ tiêu thơm. Nghĩa trang Liệt sĩ Quốc gia Trường Sơn là nơi tri ân hơn mười nghìn anh hùng liệt sĩ.",
+      "descriptionEn": "Cua Viet is the closest beach to Dong Ha and lively in summer. The red-soil hills of Gio Linh are famous for aromatic pepper. Truong Son National Martyrs' Cemetery honors more than ten thousand fallen soldiers.",
+      "coverImageAlt": "Sóng biển Cửa Việt",
+      "coverImageCredit": "Phương Huy · CC0 · Wikimedia Commons",
+      "latitude": 16.9,
+      "longitude": 107.15,
+      "isFeatured": false
+    },
+    {
+      "slug": "khe-sanh-dakrong",
+      "nameVi": "Khe Sanh – Đakrông",
+      "nameEn": "Khe Sanh – Dakrong",
+      "summaryVi": "Đường Hồ Chí Minh huyền thoại, cầu treo Đakrông, cà phê Khe Sanh và cửa khẩu Lao Bảo.",
+      "summaryEn": "The legendary Ho Chi Minh Road, Dakrong bridge, Khe Sanh coffee and Lao Bao border gate.",
+      "descriptionVi": "Theo quốc lộ 9 lên miền Tây Quảng Trị: cầu Đakrông, di tích sân bay Tà Cơn, những đồi cà phê Khe Sanh và cửa khẩu quốc tế Lao Bảo. Văn hóa của đồng bào Vân Kiều, Pa Kô với món cơm lam, rượu cần.",
+      "descriptionEn": "Follow Highway 9 into western Quang Tri: Dakrong bridge, the Ta Con airbase relic, Khe Sanh coffee hills and the Lao Bao international border gate. Discover Van Kieu and Pa Ko culture, bamboo-tube rice and rice wine.",
+      "coverImageAlt": "Cầu Đakrông giữa núi rừng",
+      "coverImageCredit": "Vyacheslav Argenberg · CC BY 4.0 · Wikimedia Commons",
+      "latitude": 16.63,
+      "longitude": 106.75,
+      "isFeatured": false
+    },
+    {
+      "slug": "dao-con-co",
+      "nameVi": "Đảo Cồn Cỏ",
+      "nameEn": "Con Co Island",
+      "summaryVi": "Hòn đảo tiền tiêu giữa biển xanh, rạn san hô và những con đường rợp bóng cây.",
+      "summaryEn": "A frontline island in the blue sea with coral reefs and shady roads.",
+      "descriptionVi": "Cồn Cỏ cách đất liền khoảng 30 km, đi tàu từ cảng Cửa Tùng hoặc Cửa Việt. Đảo có rạn san hô, bãi tắm hoang sơ và nhiều di tích lịch sử. Cần theo dõi lịch tàu và thời tiết, nên đặt trước.",
+      "descriptionEn": "Con Co lies about 30 km offshore, reached by boat from Cua Tung or Cua Viet port. The island has coral reefs, quiet beaches and historic sites. Check boat schedules and weather and book ahead.",
+      "coverImageAlt": "Cổng chào trên đảo Cồn Cỏ",
+      "coverImageCredit": "Tôi Yêu Biển Đảo Quê Hương · CC BY-SA 4.0 · Wikimedia Commons",
+      "latitude": 17.1611,
+      "longitude": 107.3389,
+      "isFeatured": false
+    }
+  ],
+  "restaurants": [
+    {
+      "name": "Cháo Vạt Giường Bến Sông Son",
+      "areaSlug": "phong-nha-ke-bang",
+      "type": "LOCAL_EATERY",
+      "priceRange": "BUDGET",
+      "minPrice": 25000,
+      "maxPrice": 45000,
+      "averageMealMinutes": 25,
+      "tags": [
+        "noodle",
+        "breakfast",
+        "local-food"
+      ],
+      "vegetarian": false,
+      "spicy": false,
+      "photo": "Chicken Noodle Soup.jfif",
+      "description": "Cháo vạt giường (bánh canh bột gạo) nấu cá lóc, ăn kèm quẩy giòn.",
+      "culturalStory": "Sợi bánh được cắt từ tấm bột cán trên chiếc 'vạt giường' bằng tre, nên mới có tên gọi này.",
+      "eatingTips": "Ăn sáng sớm trước khi lên thuyền vào động, thêm chút ớt xanh và tiêu.",
+      "street": "Đường ven sông Son",
+      "offset": [
+        0.003,
+        -0.004
+      ],
+      "menu": [
+        {
+          "name": "Cháo vạt giường cá lóc",
+          "price": 30000
+        },
+        {
+          "name": "Cháo vạt giường thịt heo",
+          "price": 30000
+        },
+        {
+          "name": "Quẩy giòn",
+          "price": 5000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Gà Đồi Nướng Sơn Trạch",
+      "areaSlug": "phong-nha-ke-bang",
+      "type": "RESTAURANT",
+      "priceRange": "MODERATE",
+      "minPrice": 90000,
+      "maxPrice": 220000,
+      "averageMealMinutes": 60,
+      "tags": [
+        "dinner",
+        "family-friendly",
+        "local-food"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Grilled Pork Skewer.jpg",
+      "description": "Gà đồi nướng than hồng, cơm lam và rau rừng sau một ngày khám phá hang động.",
+      "culturalStory": "Gà thả đồi ven rừng Kẻ Bàng thịt săn chắc, được ướp sả, ớt và mật ong rừng.",
+      "eatingTips": "Nên đặt trước vào cuối tuần; một con gà vừa cho 3–4 người.",
+      "street": "Thôn Xuân Sơn",
+      "offset": [
+        -0.006,
+        0.005
+      ],
+      "menu": [
+        {
+          "name": "Gà đồi nướng nguyên con",
+          "price": 350000,
+          "spicy": true
+        },
+        {
+          "name": "Cơm lam",
+          "price": 30000,
+          "vegetarian": true
+        },
+        {
+          "name": "Rau rừng xào tỏi",
+          "price": 50000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cà Phê Chân Núi Đá Vôi",
+      "areaSlug": "phong-nha-ke-bang",
+      "type": "CAFE",
+      "priceRange": "BUDGET",
+      "minPrice": 25000,
+      "maxPrice": 55000,
+      "averageMealMinutes": 40,
+      "tags": [
+        "coffee",
+        "snack",
+        "heritage"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Robusta Filter Coffee.jpg",
+      "description": "Cà phê phin nhìn ra dãy núi đá vôi, chỗ nghỉ chân lý tưởng buổi chiều.",
+      "culturalStory": "Không gian tre nứa mô phỏng nhà sàn của đồng bào vùng núi Bố Trạch.",
+      "eatingTips": "Ngồi tầng trên lúc hoàng hôn để ngắm núi đổi màu.",
+      "street": "Đường Hồ Chí Minh nhánh Tây",
+      "offset": [
+        0.005,
+        0.006
+      ],
+      "menu": [
+        {
+          "name": "Cà phê phin đen",
+          "price": 25000,
+          "vegetarian": true
+        },
+        {
+          "name": "Cà phê muối",
+          "price": 35000,
+          "vegetarian": true,
+          "allergens": [
+            "dairy"
+          ]
+        },
+        {
+          "name": "Nước sắn dây",
+          "price": 30000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Mực Nháy Bờ Nhật Lệ",
+      "areaSlug": "dong-hoi-nhat-le",
+      "type": "RESTAURANT",
+      "priceRange": "PREMIUM",
+      "minPrice": 150000,
+      "maxPrice": 400000,
+      "averageMealMinutes": 70,
+      "tags": [
+        "seafood",
+        "dinner",
+        "family-friendly"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Grilled Squid.jfif",
+      "description": "Mực nháy đánh bắt đêm, hấp gừng hoặc nướng, cùng hải sản tươi theo mùa.",
+      "culturalStory": "Mực nháy là mực ống còn tươi đến mức thân vẫn nhấp nháy ánh xanh khi lên bờ, đặc sản biển Quảng Bình.",
+      "eatingTips": "Đi từ tháng 3 đến tháng 8 là mùa mực; hỏi giá theo cân trước khi gọi.",
+      "street": "Đường Trương Pháp",
+      "offset": [
+        0.004,
+        0.012
+      ],
+      "menu": [
+        {
+          "name": "Mực nháy hấp gừng",
+          "price": 280000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Mực một nắng nướng",
+          "price": 250000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Cháo hải sản",
+          "price": 60000,
+          "allergens": [
+            "seafood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bánh Bột Lọc Ngõ Chợ Đồng Hới",
+      "areaSlug": "dong-hoi-nhat-le",
+      "type": "STREET_FOOD",
+      "priceRange": "BUDGET",
+      "minPrice": 20000,
+      "maxPrice": 40000,
+      "averageMealMinutes": 20,
+      "tags": [
+        "street-food",
+        "snack",
+        "local-food"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Fresh Herb Plate.jfif",
+      "description": "Bánh bột lọc nhân tôm thịt gói lá chuối, chấm nước mắm ớt cay.",
+      "culturalStory": "Bánh bột lọc Quảng Bình có vỏ trong, nhân tôm đất rim mặn ngọt, là món quà quen thuộc của người Đồng Hới.",
+      "eatingTips": "Ăn nóng tại chỗ hoặc mua về làm quà; bánh để được trong ngày.",
+      "street": "Ngõ chợ Đồng Hới",
+      "offset": [
+        -0.003,
+        0.004
+      ],
+      "menu": [
+        {
+          "name": "Bánh bột lọc tôm thịt (10 cái)",
+          "price": 25000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Bánh nậm",
+          "price": 25000
+        },
+        {
+          "name": "Bánh ít lá gai",
+          "price": 20000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Bánh Xèo Giòn Phố Biển",
+      "areaSlug": "dong-hoi-nhat-le",
+      "type": "STREET_FOOD",
+      "priceRange": "BUDGET",
+      "minPrice": 30000,
+      "maxPrice": 60000,
+      "averageMealMinutes": 30,
+      "tags": [
+        "street-food",
+        "lunch",
+        "dinner"
+      ],
+      "vegetarian": false,
+      "spicy": false,
+      "photo": "Lotus Root Salad.jpg",
+      "description": "Bánh xèo nhỏ đổ khuôn đất, nhân tôm mực, cuốn bánh tráng và rau sống.",
+      "culturalStory": "Bánh xèo miền Trung nhỏ và giòn hơn miền Nam, thường ăn theo mẻ nóng vừa ra lò.",
+      "eatingTips": "Đến sau 15:00, quán đông nhất lúc chiều tối.",
+      "street": "Đường Quách Xuân Kỳ",
+      "offset": [
+        0.006,
+        -0.003
+      ],
+      "menu": [
+        {
+          "name": "Bánh xèo tôm mực (5 cái)",
+          "price": 40000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Nem lụi",
+          "price": 35000
+        },
+        {
+          "name": "Nước mía",
+          "price": 15000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Chè Đêm Bên Sông Nhật Lệ",
+      "areaSlug": "dong-hoi-nhat-le",
+      "type": "DESSERT_SHOP",
+      "priceRange": "BUDGET",
+      "minPrice": 15000,
+      "maxPrice": 35000,
+      "averageMealMinutes": 25,
+      "tags": [
+        "dessert",
+        "snack",
+        "market"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Che Ba Mau.jfif",
+      "description": "Chè bột lọc, chè đậu ván và sữa chua nếp cẩm, mở đến khuya.",
+      "culturalStory": "Người Đồng Hới quen ra bờ sông hóng mát buổi tối, gọi ly chè ngắm cầu Nhật Lệ lên đèn.",
+      "eatingTips": "Chọn bàn sát bờ kè để ngắm sông về đêm.",
+      "street": "Bờ kè sông Nhật Lệ",
+      "offset": [
+        -0.005,
+        0.008
+      ],
+      "menu": [
+        {
+          "name": "Chè bột lọc dừa",
+          "price": 20000,
+          "vegetarian": true
+        },
+        {
+          "name": "Chè đậu ván",
+          "price": 20000,
+          "vegetarian": true
+        },
+        {
+          "name": "Sữa chua nếp cẩm",
+          "price": 25000,
+          "vegetarian": true,
+          "allergens": [
+            "dairy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Hải Sản Làng Chài Vũng Chùa",
+      "areaSlug": "vung-chua-dao-yen",
+      "type": "RESTAURANT",
+      "priceRange": "MODERATE",
+      "minPrice": 80000,
+      "maxPrice": 250000,
+      "averageMealMinutes": 60,
+      "tags": [
+        "seafood",
+        "lunch",
+        "family-friendly"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Garlic Prawns.jfif",
+      "description": "Ghẹ, tôm, cá biển mua thẳng từ thuyền của ngư dân Quảng Đông.",
+      "culturalStory": "Làng chài dưới chân đèo Ngang vẫn giữ nghề lưới đêm, sáng sớm thuyền cập bờ bán cá.",
+      "eatingTips": "Kết hợp sau khi viếng mộ Đại tướng; nên đi buổi trưa.",
+      "street": "Thôn Thọ Sơn",
+      "offset": [
+        0.004,
+        0.006
+      ],
+      "menu": [
+        {
+          "name": "Ghẹ hấp",
+          "price": 220000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Tôm nướng muối ớt",
+          "price": 180000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Canh chua cá biển",
+          "price": 90000,
+          "allergens": [
+            "seafood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cháo Canh Chợ Ba Đồn",
+      "areaSlug": "vung-chua-dao-yen",
+      "type": "LOCAL_EATERY",
+      "priceRange": "BUDGET",
+      "minPrice": 20000,
+      "maxPrice": 40000,
+      "averageMealMinutes": 20,
+      "tags": [
+        "noodle",
+        "breakfast",
+        "budget"
+      ],
+      "vegetarian": false,
+      "spicy": false,
+      "photo": "Pho Bo.jpg",
+      "description": "Cháo canh sợi to nấu xương, thêm chả và trứng cút.",
+      "culturalStory": "Cháo canh là bữa sáng phổ biến nhất của người Quảng Bình, mỗi chợ có một vị nước dùng riêng.",
+      "eatingTips": "Hết hàng trước 9:00 sáng.",
+      "street": "Chợ Ba Đồn",
+      "offset": [
+        -0.18,
+        -0.02
+      ],
+      "menu": [
+        {
+          "name": "Cháo canh giò heo",
+          "price": 30000
+        },
+        {
+          "name": "Cháo canh cá",
+          "price": 30000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Trà đá",
+          "price": 3000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Bánh Ướt Phương Lang Sáng Sớm",
+      "areaSlug": "dong-ha-thanh-co",
+      "type": "LOCAL_EATERY",
+      "priceRange": "BUDGET",
+      "minPrice": 25000,
+      "maxPrice": 45000,
+      "averageMealMinutes": 25,
+      "tags": [
+        "breakfast",
+        "local-food",
+        "budget"
+      ],
+      "vegetarian": false,
+      "spicy": false,
+      "photo": "Fresh Herb Plate.jfif",
+      "description": "Bánh ướt mỏng tráng tại chỗ cuốn thịt heo luộc và rau sống, chấm nước mắm gừng.",
+      "culturalStory": "Bánh ướt làng Phương Lang (Hải Lăng) nổi tiếng mỏng và dai, được làm từ gạo xay bằng cối đá.",
+      "eatingTips": "Ghé trên đường từ Đông Hà vào Thành cổ, ăn kèm chén nước mắm gừng là chuẩn vị.",
+      "street": "Quốc lộ 1, đoạn Hải Lăng",
+      "offset": [
+        -0.035,
+        0.04
+      ],
+      "menu": [
+        {
+          "name": "Bánh ướt cuốn thịt heo",
+          "price": 35000
+        },
+        {
+          "name": "Bánh ướt chả",
+          "price": 30000
+        },
+        {
+          "name": "Sữa đậu nành",
+          "price": 10000,
+          "vegetarian": true,
+          "allergens": [
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bún Hến Bến Sông Hiếu",
+      "areaSlug": "dong-ha-thanh-co",
+      "type": "LOCAL_EATERY",
+      "priceRange": "BUDGET",
+      "minPrice": 20000,
+      "maxPrice": 35000,
+      "averageMealMinutes": 20,
+      "tags": [
+        "noodle",
+        "breakfast",
+        "street-food"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Clam Lemongrass Soup.jpg",
+      "description": "Bún hến, cơm hến trộn mắm ruốc, bánh đa giòn và nước hến ngọt thanh.",
+      "culturalStory": "Hến được cào từ lòng sông Hiếu, đãi sạch và xào với sả ớt.",
+      "eatingTips": "Nói rõ mức cay vì mắm ruốc và ớt khá mạnh.",
+      "street": "Đường Lê Duẩn",
+      "offset": [
+        0.026,
+        -0.04
+      ],
+      "menu": [
+        {
+          "name": "Bún hến",
+          "price": 25000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Cơm hến",
+          "price": 25000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Bánh đa nướng",
+          "price": 5000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cơm Chay Tịnh Tâm",
+      "areaSlug": "dong-ha-thanh-co",
+      "type": "RESTAURANT",
+      "priceRange": "BUDGET",
+      "minPrice": 30000,
+      "maxPrice": 70000,
+      "averageMealMinutes": 35,
+      "tags": [
+        "vegetarian",
+        "lunch",
+        "family-friendly"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Tofu Clay Pot.jfif",
+      "description": "Cơm chay đĩa và lẩu nấm thanh đạm, phù hợp ngày rằm và người ăn kiêng.",
+      "culturalStory": "Gần La Vang, nhiều du khách hành hương chọn bữa chay trước khi viếng.",
+      "eatingTips": "Ngày rằm và mùng một quán rất đông, nên đến trước 11:00.",
+      "street": "Đường Hùng Vương",
+      "offset": [
+        0.022,
+        -0.035
+      ],
+      "menu": [
+        {
+          "name": "Cơm chay thập cẩm",
+          "price": 35000,
+          "vegetarian": true,
+          "allergens": [
+            "soy"
+          ]
+        },
+        {
+          "name": "Lẩu nấm",
+          "price": 150000,
+          "vegetarian": true
+        },
+        {
+          "name": "Đậu hũ kho tộ",
+          "price": 40000,
+          "vegetarian": true,
+          "allergens": [
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cà Phê Hoa Đăng Thạch Hãn",
+      "areaSlug": "dong-ha-thanh-co",
+      "type": "CAFE",
+      "priceRange": "BUDGET",
+      "minPrice": 25000,
+      "maxPrice": 50000,
+      "averageMealMinutes": 45,
+      "tags": [
+        "coffee",
+        "heritage",
+        "snack"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Salt Coffee.jpg",
+      "description": "Quán cà phê nhìn ra sông Thạch Hãn, gần nơi thả hoa đăng buổi tối.",
+      "culturalStory": "Mỗi tối, hoa đăng được thả trên sông Thạch Hãn để tưởng nhớ những người lính đã nằm lại.",
+      "eatingTips": "Đến sau 18:00 để ngắm hoa đăng; mang áo khoác vì gió sông.",
+      "street": "Bờ sông Thạch Hãn",
+      "offset": [
+        -0.04,
+        0.05
+      ],
+      "menu": [
+        {
+          "name": "Cà phê muối",
+          "price": 30000,
+          "vegetarian": true,
+          "allergens": [
+            "dairy"
+          ]
+        },
+        {
+          "name": "Cà phê dừa",
+          "price": 35000,
+          "vegetarian": true
+        },
+        {
+          "name": "Trà gừng mật ong",
+          "price": 30000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Hải Sản Bãi Tắm Cửa Tùng",
+      "areaSlug": "cua-tung-vinh-linh",
+      "type": "RESTAURANT",
+      "priceRange": "MODERATE",
+      "minPrice": 80000,
+      "maxPrice": 250000,
+      "averageMealMinutes": 60,
+      "tags": [
+        "seafood",
+        "dinner",
+        "family-friendly"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Grilled Squid.jfif",
+      "description": "Quán chòi ven biển, cá thu nướng, mực một nắng và gỏi cá trích.",
+      "culturalStory": "Cửa Tùng từng được người Pháp gọi là 'Nữ hoàng của các bãi tắm' nhờ cát mịn và nước trong.",
+      "eatingTips": "Tắm biển buổi chiều rồi ở lại ăn tối, gió biển rất mát.",
+      "street": "Bãi tắm Cửa Tùng",
+      "offset": [
+        -0.012,
+        0.006
+      ],
+      "menu": [
+        {
+          "name": "Cá thu nướng",
+          "price": 180000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Gỏi cá trích",
+          "price": 120000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Mực một nắng",
+          "price": 250000,
+          "allergens": [
+            "seafood"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Bánh Mì Cầu Hiền Lương",
+      "areaSlug": "cua-tung-vinh-linh",
+      "type": "STREET_FOOD",
+      "priceRange": "BUDGET",
+      "minPrice": 15000,
+      "maxPrice": 30000,
+      "averageMealMinutes": 15,
+      "tags": [
+        "street-food",
+        "lunch",
+        "budget"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Classic Banh Mi.jpg",
+      "description": "Bánh mì pate, chả bò nóng giòn, tiện ăn nhanh trên hành trình thăm di tích.",
+      "culturalStory": "Xe bánh mì quen thuộc của khách đi qua đôi bờ Hiền Lương – Bến Hải.",
+      "eatingTips": "Mua mang theo khi xuống địa đạo Vịnh Mốc (không ăn trong địa đạo).",
+      "street": "Quốc lộ 1, bờ Bắc sông Bến Hải",
+      "offset": [
+        -0.06,
+        -0.06
+      ],
+      "menu": [
+        {
+          "name": "Bánh mì pate chả",
+          "price": 20000
+        },
+        {
+          "name": "Bánh mì trứng",
+          "price": 15000,
+          "allergens": [
+            "egg"
+          ]
+        },
+        {
+          "name": "Sữa đậu nành",
+          "price": 10000,
+          "vegetarian": true,
+          "allergens": [
+            "soy"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Chè Bột Lọc Phố Hồ Xá",
+      "areaSlug": "cua-tung-vinh-linh",
+      "type": "DESSERT_SHOP",
+      "priceRange": "BUDGET",
+      "minPrice": 12000,
+      "maxPrice": 30000,
+      "averageMealMinutes": 20,
+      "tags": [
+        "dessert",
+        "snack",
+        "budget"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Coconut Jelly.jfif",
+      "description": "Chè bột lọc dừa, chè khoai môn và rau câu dừa mát lạnh.",
+      "culturalStory": "Hồ Xá là thị trấn trung tâm Vĩnh Linh, quán chè mở cạnh chợ từ chiều đến tối.",
+      "eatingTips": "Hợp ăn sau bữa hải sản ở Cửa Tùng.",
+      "street": "Chợ Hồ Xá",
+      "offset": [
+        -0.02,
+        -0.05
+      ],
+      "menu": [
+        {
+          "name": "Chè bột lọc dừa",
+          "price": 15000,
+          "vegetarian": true
+        },
+        {
+          "name": "Chè khoai môn",
+          "price": 15000,
+          "vegetarian": true
+        },
+        {
+          "name": "Rau câu dừa",
+          "price": 20000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cá Kho Làng Biển Cửa Việt",
+      "areaSlug": "cua-viet-gio-linh",
+      "type": "LOCAL_EATERY",
+      "priceRange": "MODERATE",
+      "minPrice": 50000,
+      "maxPrice": 150000,
+      "averageMealMinutes": 45,
+      "tags": [
+        "seafood",
+        "lunch",
+        "local-food"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Clam Lemongrass Soup.jpg",
+      "description": "Cơm nhà với cá nục kho tiêu Gio Linh, canh rau và cá chuồn chiên.",
+      "culturalStory": "Hồ tiêu đất đỏ Gio Linh cay thơm đặc biệt, làm món cá kho của làng biển đậm đà hơn.",
+      "eatingTips": "Hỏi mua thêm tiêu Gio Linh làm quà.",
+      "street": "Thôn Hà Tây, Cửa Việt",
+      "offset": [
+        0.003,
+        0.03
+      ],
+      "menu": [
+        {
+          "name": "Cá nục kho tiêu",
+          "price": 70000,
+          "spicy": true,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Cá chuồn chiên",
+          "price": 80000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Canh rau ngót",
+          "price": 30000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cà Phê Đồi Tiêu Gio Linh",
+      "areaSlug": "cua-viet-gio-linh",
+      "type": "CAFE",
+      "priceRange": "BUDGET",
+      "minPrice": 20000,
+      "maxPrice": 45000,
+      "averageMealMinutes": 40,
+      "tags": [
+        "coffee",
+        "snack",
+        "heritage"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Coconut Coffee.jpg",
+      "description": "Cà phê sân vườn giữa đồi hồ tiêu đất đỏ, có góc ngồi võng.",
+      "culturalStory": "Gio Linh từng là vùng chiến địa ác liệt, nay phủ xanh bằng tiêu và cao su.",
+      "eatingTips": "Nghỉ chân trên đường lên Nghĩa trang Trường Sơn.",
+      "street": "Đường lên Nghĩa trang Trường Sơn",
+      "offset": [
+        0.04,
+        -0.17
+      ],
+      "menu": [
+        {
+          "name": "Cà phê sữa đá",
+          "price": 20000,
+          "vegetarian": true,
+          "allergens": [
+            "dairy"
+          ]
+        },
+        {
+          "name": "Cà phê dừa",
+          "price": 35000,
+          "vegetarian": true
+        },
+        {
+          "name": "Trà thảo mộc",
+          "price": 25000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cà Phê Đồi Đỏ Khe Sanh",
+      "areaSlug": "khe-sanh-dakrong",
+      "type": "CAFE",
+      "priceRange": "BUDGET",
+      "minPrice": 25000,
+      "maxPrice": 50000,
+      "averageMealMinutes": 40,
+      "tags": [
+        "coffee",
+        "heritage",
+        "breakfast"
+      ],
+      "vegetarian": true,
+      "spicy": false,
+      "photo": "Egg Coffee.jfif",
+      "description": "Cà phê Arabica – Robusta trồng trên đồi đất đỏ bazan Khe Sanh, rang tại chỗ.",
+      "culturalStory": "Cây cà phê có mặt ở Khe Sanh từ đầu thế kỷ 20, nay là đặc sản của miền Tây Quảng Trị.",
+      "eatingTips": "Buổi sáng sương mù trên đồi là lúc đẹp nhất; mua cà phê hạt làm quà.",
+      "street": "Thị trấn Khe Sanh",
+      "offset": [
+        -0.005,
+        -0.02
+      ],
+      "menu": [
+        {
+          "name": "Cà phê phin Khe Sanh",
+          "price": 25000,
+          "vegetarian": true
+        },
+        {
+          "name": "Cà phê trứng",
+          "price": 40000,
+          "vegetarian": true,
+          "allergens": [
+            "egg",
+            "dairy"
+          ]
+        },
+        {
+          "name": "Bánh mì nướng mật ong",
+          "price": 30000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Cơm Lam Gà Nướng Đakrông",
+      "areaSlug": "khe-sanh-dakrong",
+      "type": "LOCAL_EATERY",
+      "priceRange": "MODERATE",
+      "minPrice": 60000,
+      "maxPrice": 180000,
+      "averageMealMinutes": 50,
+      "tags": [
+        "local-food",
+        "dinner",
+        "spicy"
+      ],
+      "vegetarian": false,
+      "spicy": true,
+      "photo": "Grilled Pork Skewer.jpg",
+      "description": "Cơm lam ống tre, gà nướng lá rừng và rau dớn theo cách của đồng bào Vân Kiều.",
+      "culturalStory": "Cơm lam được nướng trong ống nứa non, gạo nếp nương thơm mùi tre.",
+      "eatingTips": "Dừng ăn trưa trên cung đường Đông Hà – Lao Bảo, gần cầu Đakrông.",
+      "street": "Quốc lộ 9, gần cầu Đakrông",
+      "offset": [
+        0.02,
+        0.13
+      ],
+      "menu": [
+        {
+          "name": "Cơm lam",
+          "price": 30000,
+          "vegetarian": true
+        },
+        {
+          "name": "Gà nướng lá rừng",
+          "price": 280000,
+          "spicy": true
+        },
+        {
+          "name": "Rau dớn xào",
+          "price": 50000,
+          "vegetarian": true
+        }
+      ]
+    },
+    {
+      "name": "Bếp Hải Sản Đảo Tiền Tiêu",
+      "areaSlug": "dao-con-co",
+      "type": "LOCAL_EATERY",
+      "priceRange": "MODERATE",
+      "minPrice": 70000,
+      "maxPrice": 220000,
+      "averageMealMinutes": 50,
+      "tags": [
+        "seafood",
+        "lunch",
+        "local-food"
+      ],
+      "vegetarian": false,
+      "spicy": false,
+      "photo": "Garlic Prawns.jfif",
+      "description": "Hải sản đánh bắt quanh đảo: ốc, cá mú, rong biển, chế biến đơn giản giữ vị ngọt.",
+      "culturalStory": "Bữa cơm trên đảo gắn với nhịp con tàu: món ăn tùy theo mẻ lưới của ngày.",
+      "eatingTips": "Báo trước số người khi đặt tour ra đảo; nguyên liệu có hạn.",
+      "street": "Khu dân cư đảo Cồn Cỏ",
+      "offset": [
+        -0.002,
+        0.002
+      ],
+      "menu": [
+        {
+          "name": "Cá mú hấp",
+          "price": 220000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Ốc nhảy luộc sả",
+          "price": 120000,
+          "allergens": [
+            "seafood"
+          ]
+        },
+        {
+          "name": "Gỏi rong biển",
+          "price": 70000,
+          "vegetarian": true
+        }
+      ]
+    }
+  ],
+  "reviewComments": [
+    "Món ăn đúng vị địa phương, giá hợp lý.",
+    "Phục vụ nhiệt tình, quán sạch sẽ.",
+    "Rất hợp để ghé trên hành trình khám phá Quảng Trị.",
+    "Nước dùng đậm đà, sẽ quay lại lần sau.",
+    "Không gian thoáng, có chỗ đậu xe máy.",
+    "Giá cả phải chăng cho khách du lịch.",
+    "Hơi đông vào giờ cao điểm nhưng ra món nhanh.",
+    "Đặc sản đáng thử khi đến đây.",
+    "Chủ quán kể nhiều chuyện hay về vùng đất này.",
+    "Gia đình có trẻ nhỏ đi ăn rất thoải mái."
+  ]
+}

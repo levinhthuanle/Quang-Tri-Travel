@@ -1,0 +1,95 @@
+# Local stack (spec 008): PostgreSQL + FastAPI backend (+ migrations) + Next.js frontend.
+#
+#   Database only (for `uv run uvicorn` + `npm run dev`):  docker compose up -d postgres
+#   Full stack:                                           docker compose up -d --build
+#   Seed demo data (once, wipes catalog data):            docker compose --profile seed run --rm seed
+#   Backend CLI (preflight, prune-guests):                docker compose run --rm backend python -m app.cli preflight
+#   Stop:                                                 docker compose down        (add -v to wipe the database)
+#
+# Values can be overridden in a `.env` file next to this file (AUTH_SECRET, APP_PORT, API_PORT, SHOW_DEMO_DATA, ...).
+# AUTH_SECRET is shared on purpose: the frontend mints guest session cookies that the backend verifies.
+
+name: vequangtri
+
+x-db-url: &db-url postgresql://postgres:postgres@postgres:5432/foodtour
+x-auth-secret: &auth-secret ${AUTH_SECRET:-change-this-development-secret}
+
+x-backend: &backend
+  build:
+    context: ./backend
+  image: vequangtri-backend
+  environment:
+    DATABASE_URL: *db-url
+    AUTH_SECRET: *auth-secret
+    APP_ENV: ${APP_ENV:-development}
+    # The local stack is seeded with demo data; production deployments must leave this false.
+    SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-true}
+    OPENROUTESERVICE_API_KEY: ${OPENROUTESERVICE_API_KEY:-}
+    ENABLE_EXTERNAL_ROUTING: ${ENABLE_EXTERNAL_ROUTING:-false}
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: foodtour-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: foodtour
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - foodtour-postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d foodtour"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Alembic upgrade; adopts a database previously migrated by Prisma (stamps the baseline first).
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "app.cli", "migrate"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: "no"
+
+  seed:
+    <<: *backend
+    profiles: ["seed"]
+    command: ["python", "-m", "app.cli", "seed"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  backend:
+    <<: *backend
+    restart: unless-stopped
+    ports:
+      - "${API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  frontend:
+    build:
+      context: ./frontend
+      target: runner
+      args:
+        NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+        BACKEND_INTERNAL_URL: http://backend:8000
+    image: vequangtri-frontend
+    restart: unless-stopped
+    environment:
+      AUTH_SECRET: *auth-secret
+      BACKEND_INTERNAL_URL: http://backend:8000
+    ports:
+      - "${APP_PORT:-3000}:3000"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  foodtour-postgres-data:
