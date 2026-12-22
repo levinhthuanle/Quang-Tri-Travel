@@ -41,3 +41,14 @@ export function formatTime(value: Date | string, locale: FormatLocale = "vi") {
     hour12: locale === "en"
   }).format(new Date(value));
 }
+
+/**
+ * "20.000 ₫ - 50.000 ₫", or null when the price is unknown (real catalog data without prices, hasPriceInfo = false).
+ */
+export function formatPriceRange(
+  place: { minPrice: number; maxPrice: number; hasPriceInfo?: boolean },
+  locale?: FormatLocale
+): string | null {
+  if (place.hasPriceInfo === false) return null;
+  return `${formatVnd(place.minPrice, locale)} - ${formatVnd(place.maxPrice, locale)}`;
+}

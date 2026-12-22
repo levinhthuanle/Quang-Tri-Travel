@@ -36,7 +36,10 @@ export const backend = {
     ),
     get: cache(async (slug: string) => {
       const restaurant = await apiGetOrNull<RestaurantDetail>(`/restaurants/${encodeURIComponent(slug)}`);
-      return restaurant ? withRestaurantUiMetadata(restaurant) : null;
+      if (!restaurant) return null;
+      // No photo of the place yet: its first menu page is a truer cover than a generic food illustration.
+      const cover = restaurant.images.length > 0 ? restaurant.images : (restaurant.menuImages ?? []).slice(0, 1);
+      return { ...withRestaurantUiMetadata({ ...restaurant, images: cover }), images: restaurant.images };
     })
   },
   favorites: cache(() => apiGet<FavoriteEntry[]>("/favorites")),

@@ -62,7 +62,8 @@ def list_recommendation_candidates(
 ) -> list[RecommendationCandidate]:
     query = (
         select(Restaurant)
-        .where(Restaurant.is_active.is_(True), Restaurant.deleted_at.is_(None))
+        # Places without known prices cannot be budgeted, so the planner leaves them out.
+        .where(Restaurant.is_active.is_(True), Restaurant.deleted_at.is_(None), Restaurant.has_price_info.is_(True))
         .options(
             selectinload(Restaurant.tags),
             selectinload(Restaurant.opening_hours),

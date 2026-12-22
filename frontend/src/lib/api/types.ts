@@ -49,6 +49,9 @@ export type RestaurantCard = {
   isSpicy: boolean;
   averageMealMinutes: number;
   isDemo: boolean;
+  /** false for real catalog data whose prices are not known yet. */
+  hasPriceInfo?: boolean;
+  phone?: string | null;
   area: AreaSummary;
   images: RestaurantImageRow[];
   tags: TagRow[];
@@ -105,6 +108,7 @@ export type RestaurantDetail = Omit<RestaurantCard, "images" | "tags"> & {
   openingHours: OpeningHourRow[];
   menuCategories: MenuCategoryRow[];
   reviews: PublicReview[];
+  menuImages?: Array<{ id: string; url: string; alt: string; sortOrder: number }>;
   viewer: { isFavorite: boolean; ownReview: OwnReview | null };
 };
 

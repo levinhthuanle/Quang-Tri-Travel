@@ -4,7 +4,7 @@
     "home": "Về Quảng Trị, home",
     "chapters": {
       "land": "The land",
-      "destinations": "Eight regions",
+      "destinations": "Regions",
       "history": "Memory",
       "culture": "People",
       "atlas": "Map",
@@ -33,7 +33,7 @@
     "caveCaption": "Phong Nha cave, where the Son river flows into the mountain."
   },
   "destinations": {
-    "title": "Eight regions on one folding screen",
+    "title": "The regions on one folding screen",
     "intro": "Each panel is a region. Scroll to open the screen.",
     "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}",
     "explore": "See places to eat in {area}"
@@ -111,7 +111,7 @@
       "culture": "Culture",
       "food": "Food"
     },
-    "mapLabel": "Illustrative map of Quảng Trị province with its eight travel regions",
+    "mapLabel": "Illustrative map of Quảng Trị province with its travel regions",
     "open": "Open the full map",
     "explore": "See places to eat in {area}",
     "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}"

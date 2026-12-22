@@ -1,6 +1,7 @@
 """Demo seed for Về Quảng Trị (port of frontend/prisma/seed.ts @ 33cca9a).
 
-Wipes the database and loads 8 real tourism areas plus FICTIONAL demo restaurants (isDemo = true), users, reviews,
+Wipes the database and loads the real tourism areas (quang_tri.json) plus FICTIONAL demo restaurants (isDemo = true),
+users, reviews,
 favorites and tours. Deterministic (seeded RNG). Refuses to run in production or against a non-local database
 unless explicitly allowed (ALLOW_DEMO_SEED / ALLOW_REMOTE_SEED).
 """
@@ -82,7 +83,12 @@ def assert_seed_allowed() -> None:
         raise SystemExit(
             "Refusing to seed demo data with APP_ENV=production. Set ALLOW_DEMO_SEED=true for staging only."
         )
-    host = make_url(settings.sqlalchemy_url).host or ""
+    assert_local_database()
+
+
+def assert_local_database() -> None:
+    """Refuse to write to a non-local database (protects the Neon database) unless ALLOW_REMOTE_SEED=true."""
+    host = make_url(get_settings().sqlalchemy_url).host or ""
     if host not in LOCAL_DB_HOSTS and os.environ.get("ALLOW_REMOTE_SEED") != "true":
         raise SystemExit(
             f"Refusing to wipe and seed a non-local database ({host}). Set ALLOW_REMOTE_SEED=true if intended."

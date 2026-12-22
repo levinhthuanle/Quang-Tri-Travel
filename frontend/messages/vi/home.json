@@ -4,7 +4,7 @@
     "home": "Về Quảng Trị, trang chủ",
     "chapters": {
       "land": "Dải đất",
-      "destinations": "Tám vùng",
+      "destinations": "Các vùng",
       "history": "Ký ức",
       "culture": "Con người",
       "atlas": "Bản đồ",
@@ -33,7 +33,7 @@
     "caveCaption": "Hang Phong Nha, nơi sông Son chảy vào lòng núi."
   },
   "destinations": {
-    "title": "Tám vùng đất trên một bức bình phong",
+    "title": "Các vùng đất trên một bức bình phong",
     "intro": "Mỗi tấm là một vùng. Cuộn để mở dần bức bình phong.",
     "places": "{count, plural, =0 {Chưa có quán ăn} other {# quán ăn}}",
     "explore": "Xem quán ăn ở {area}"
@@ -111,7 +111,7 @@
       "culture": "Văn hoá",
       "food": "Ẩm thực"
     },
-    "mapLabel": "Bản đồ minh họa tỉnh Quảng Trị với tám vùng du lịch",
+    "mapLabel": "Bản đồ minh họa tỉnh Quảng Trị với các vùng du lịch",
     "open": "Mở bản đồ đầy đủ",
     "explore": "Xem quán ăn ở {area}",
     "places": "{count, plural, =0 {Chưa có quán ăn} other {# quán ăn}}"

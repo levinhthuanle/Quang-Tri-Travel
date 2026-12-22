@@ -11,7 +11,7 @@ import { AppImage } from "@/components/common/app-image";
 import { Button, Input, Select } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { resolveRestaurantImage } from "@/modules/media/shared";
-import { formatRating, formatVnd } from "@/lib/format";
+import { formatPriceRange, formatRating } from "@/lib/format";
 import type { Coordinate } from "@/modules/routing/shared";
 import type { RestaurantCard } from "@/modules/catalog/shared";
 import { areaName } from "@/modules/areas/shared";
@@ -68,6 +68,7 @@ function restaurantCoordinate(restaurant: RestaurantCard): [number, number] {
 export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
   const t = useTranslations("map");
   const tEnums = useTranslations("enums");
+  const tCommon = useTranslations("common");
   const locale = useLocale();
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
@@ -237,7 +238,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
                         </span>
                       </span>
                       <span className="mt-2 block text-xs font-semibold text-content-muted">
-                        {formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)}
+                        {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
                       </span>
                     </span>
                   </button>
@@ -278,7 +279,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
                     <p className="font-bold">{restaurant.name}</p>
                     <p className="mt-1 text-sm">{areaName(restaurant.area, locale)}</p>
                     <p className="mt-1 text-sm">
-                      {formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)}
+                      {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
                     </p>
                     <Link className="mt-2 inline-block font-bold text-brand-strong" href={{ pathname: "/restaurants/[slug]", params: { slug: restaurant.slug } }}>
                       {t("popup.viewDetail")}

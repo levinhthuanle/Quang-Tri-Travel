@@ -154,6 +154,10 @@ class Restaurant(Base):
     is_spicy: Mapped[bool] = mapped_column("isSpicy", Boolean, default=False)
     is_active: Mapped[bool] = mapped_column("isActive", Boolean, default=True)
     is_demo: Mapped[bool] = mapped_column("isDemo", Boolean, default=False)
+    # Real catalog data (data_clean import, 2026-12-22): phone, whether prices are known, and the stay it belongs to.
+    phone: Mapped[str | None] = mapped_column(Text)
+    has_price_info: Mapped[bool] = mapped_column("hasPriceInfo", Boolean, default=True, server_default="true")
+    stay_id: Mapped[str | None] = mapped_column("stayId", Text, ForeignKey("Stay.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)
     deleted_at: Mapped[datetime | None] = mapped_column("deletedAt", DateTime)
@@ -188,6 +192,8 @@ class RestaurantImage(Base):
     url: Mapped[str] = mapped_column(Text)
     alt: Mapped[str] = mapped_column(Text)
     sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
+    # "photo" (the place itself) or "menu" (a photographed menu page).
+    kind: Mapped[str] = mapped_column(Text, default="photo", server_default="photo")
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
 
     restaurant: Mapped[Restaurant] = relationship(back_populates="images")
@@ -371,3 +377,86 @@ class ModerationAction(Base):
 
     moderator: Mapped[User] = relationship()
     review: Mapped[Review] = relationship(back_populates="moderation_actions")
+
+
+class Place(Base):
+    """A tourist site (spec 002). Loaded from data_clean/catalog/places.json."""
+
+    __tablename__ = "Place"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    area_id: Mapped[str] = mapped_column("areaId", Text, ForeignKey("Area.id", ondelete="RESTRICT"))
+    slug: Mapped[str] = mapped_column(Text, unique=True)
+    code: Mapped[str | None] = mapped_column(Text)
+    name_vi: Mapped[str] = mapped_column("nameVi", Text)
+    name_en: Mapped[str | None] = mapped_column("nameEn", Text)
+    subtitle_vi: Mapped[str | None] = mapped_column("subtitleVi", Text)
+    description_vi: Mapped[str] = mapped_column("descriptionVi", Text, default="")
+    address: Mapped[str] = mapped_column(Text, default="")
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+    sources: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    flags: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
+    is_active: Mapped[bool] = mapped_column("isActive", Boolean, default=True)
+    is_demo: Mapped[bool] = mapped_column("isDemo", Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)
+
+    area: Mapped[Area] = relationship()
+    images: Mapped[list[PlaceImage]] = relationship(
+        back_populates="place", cascade="all, delete-orphan", order_by="PlaceImage.sort_order"
+    )
+
+
+class PlaceImage(Base):
+    __tablename__ = "PlaceImage"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    place_id: Mapped[str] = mapped_column("placeId", Text, ForeignKey("Place.id", ondelete="CASCADE"))
+    url: Mapped[str] = mapped_column(Text)
+    alt: Mapped[str] = mapped_column(Text)
+    sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+
+    place: Mapped[Place] = relationship(back_populates="images")
+
+
+class Stay(Base):
+    """Lodging: hotel, homestay, guest house, resort (spec 003). Loaded from data_clean/catalog/hotels.json."""
+
+    __tablename__ = "Stay"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    area_id: Mapped[str] = mapped_column("areaId", Text, ForeignKey("Area.id", ondelete="RESTRICT"))
+    slug: Mapped[str] = mapped_column(Text, unique=True)
+    name: Mapped[str] = mapped_column(Text)
+    address: Mapped[str] = mapped_column(Text, default="")
+    latitude: Mapped[float | None] = mapped_column(Float)
+    longitude: Mapped[float | None] = mapped_column(Float)
+    phones: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    services: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    sources: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    flags: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    is_active: Mapped[bool] = mapped_column("isActive", Boolean, default=True)
+    is_demo: Mapped[bool] = mapped_column("isDemo", Boolean, default=False)
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)
+
+    area: Mapped[Area] = relationship()
+    images: Mapped[list[StayImage]] = relationship(
+        back_populates="stay", cascade="all, delete-orphan", order_by="StayImage.sort_order"
+    )
+
+
+class StayImage(Base):
+    __tablename__ = "StayImage"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    stay_id: Mapped[str] = mapped_column("stayId", Text, ForeignKey("Stay.id", ondelete="CASCADE"))
+    url: Mapped[str] = mapped_column(Text)
+    alt: Mapped[str] = mapped_column(Text)
+    sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+
+    stay: Mapped[Stay] = relationship(back_populates="images")

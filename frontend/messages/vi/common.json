@@ -29,5 +29,6 @@
     "vi": "Tiếng Việt",
     "en": "English",
     "switchTo": "Chuyển sang {language}"
-  }
+  },
+  "priceUnknown": "Chưa có giá"
 }

@@ -67,3 +67,22 @@ def find_background_music_track(file_name: str, directory: Path | None = None) -
         if unicodedata.normalize("NFC", track["fileName"]) == wanted:
             return directory / track["fileName"], track
     return None
+
+
+CATALOG_IMAGE_SUFFIXES = {".jpg", ".jpeg", ".png", ".webp", ".gif"}
+
+
+def catalog_images_root() -> Path:
+    root = Path(get_settings().catalog_dir)
+    if not root.is_absolute():
+        root = Path(__file__).resolve().parents[3] / root
+    return (root / "images").resolve()
+
+
+def find_catalog_image(path: str) -> Path | None:
+    """Resolve a path under data_clean/images; anything outside it, or not an image, is not found."""
+    root = catalog_images_root()
+    candidate = (root / path).resolve()
+    if not candidate.is_relative_to(root) or candidate.suffix.lower() not in CATALOG_IMAGE_SUFFIXES:
+        return None
+    return candidate if candidate.is_file() else None

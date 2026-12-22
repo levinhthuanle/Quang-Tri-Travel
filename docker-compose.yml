@@ -3,6 +3,7 @@
 #   Database only (for `uv run uvicorn` + `npm run dev`):  docker compose up -d postgres
 #   Full stack:                                           docker compose up -d --build
 #   Seed demo data (once, wipes catalog data):            docker compose --profile seed run --rm seed
+#   Load the real catalog from ./data_clean (idempotent):  docker compose --profile seed run --rm catalog
 #   Backend CLI (preflight, prune-guests):                docker compose run --rm backend python -m app.cli preflight
 #   Stop:                                                 docker compose down        (add -v to wipe the database)
 #
@@ -26,6 +27,10 @@ x-backend: &backend
     SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-true}
     OPENROUTESERVICE_API_KEY: ${OPENROUTESERVICE_API_KEY:-}
     ENABLE_EXTERNAL_ROUTING: ${ENABLE_EXTERNAL_ROUTING:-false}
+    # Real catalog (places, stays, restaurants, images); gitignored, mounted read-only.
+    CATALOG_DIR: /data_clean
+  volumes:
+    - ./data_clean:/data_clean:ro
 
 services:
   postgres:
@@ -59,6 +64,15 @@ services:
     <<: *backend
     profiles: ["seed"]
     command: ["python", "-m", "app.cli", "seed"]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: "no"
+
+  catalog:
+    <<: *backend
+    profiles: ["seed"]
+    command: ["python", "-m", "app.cli", "import-catalog"]
     depends_on:
       migrate:
         condition: service_completed_successfully

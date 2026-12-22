@@ -7,7 +7,7 @@ import { AppShell, PageContainer } from "@/components/layout/app-shell";
 import { Badge, buttonVariants } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { resolveRestaurantImage } from "@/modules/media/shared";
-import { formatRating, formatVnd } from "@/lib/format";
+import { formatPriceRange, formatRating } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { backend } from "@/lib/api/backend";
 import { areaName } from "@/modules/areas/shared";
@@ -114,7 +114,7 @@ export default async function FavoritesPage() {
                           {formatRating(restaurant.ratingAverage, locale)}
                         </Badge>
                         <Badge variant="success">
-                          {formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)}
+                          {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
                         </Badge>
                         <Badge>
                           <Timer aria-hidden="true" size={13} />

@@ -15,7 +15,7 @@ import { getAreaCards, getHeroArea, isShowingDemoData } from "@/modules/home";
 
 /**
  * The homepage as one journey across Quảng Trị, from the mountains to the sea ("Sơn mài" redesign, 2026-12-14):
- * opening frame, 01 the land, 02 the eight regions, 03 memory, 04 people, 05 the atlas, 06 set out, closing frame.
+ * opening frame, 01 the land, 02 the regions, 03 memory, 04 people, 05 the atlas, 06 set out, closing frame.
  * Open to everyone (guest mode). All data comes from one GET /api/home call (memoized), plus the visitor's session.
  */
 const CLOSING_SEAS = ["dong-hoi-nhat-le", "cua-viet-gio-linh", "vung-chua-dao-yen"];

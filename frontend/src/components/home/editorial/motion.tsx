@@ -12,7 +12,7 @@ gsap.registerPlugin(useGSAP, ScrollTrigger, SplitText);
  * One motion grammar for the homepage ("Sơn mài"): lacquer is sanded away to reveal what lies beneath.
  * - hero:      the photograph drifts on scroll (the opening shutters and title rise are CSS, see lacquer.css).
  * - reveal:    headings rise line by line, photographs are polished out of the ground once (clip + settle).
- * - screen:    the eight regions as a folding screen, pinned and moved sideways by vertical scroll (desktop).
+ * - screen:    the regions as a folding screen, pinned and moved sideways by vertical scroll (desktop).
  * - chronicle: a sticky documentary frame whose photograph changes with the chapter being read (desktop).
  * - rail:      a single reading-progress rail for the whole journey.
  * Everything is scoped to its own element and reverted on unmount by useGSAP; gsap.matchMedia drops or simplifies

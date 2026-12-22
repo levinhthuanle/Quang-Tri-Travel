@@ -17,10 +17,31 @@ export type AtlasArea = {
   image: { src: string; alt: string };
 };
 
+/**
+ * Where each region's label sits relative to its marker. Neighbouring regions on the coast and in the west are a few
+ * km apart, so a single left/right rule makes labels collide (Đông Hà / Hải Lăng / Mỹ Thủy, Khe Sanh / Lao Bảo).
+ */
+const LABEL_SIDE: Record<string, "left" | "right" | "below" | "aboveLeft"> = {
+  "dong-ha-thanh-co": "left",
+  "hai-lang": "left",
+  "my-thuy": "aboveLeft", // on the coast edge: room only above and to the left
+  "cua-viet-gio-linh": "left",
+  "cua-tung-vinh-linh": "left",
+  "khe-sanh-dakrong": "right",
+  "lao-bao": "below"
+};
+const LABEL_SIDE_CLASS = {
+  left: "right-full top-1/2 -translate-y-1/2",
+  right: "left-full top-1/2 -translate-y-1/2",
+  below: "left-1/2 top-full -translate-x-1/2",
+  aboveLeft: "bottom-full right-0"
+};
+const labelSide = (area: { slug: string; x: number }) => LABEL_SIDE[area.slug] ?? (area.x > 0.6 ? "left" : "right");
+
 type Labels = { filters: string; all: string; map: string; themes: Record<string, string> };
 
 /**
- * The atlas: a lacquer map of the province (outline drawn from real coordinates, not to scale) with the eight
+ * The atlas: a lacquer map of the province (outline drawn from real coordinates, not to scale) with the
  * regions as real buttons placed over it. Theme filters dim the regions that do not match; choosing a region opens
  * its preview beside the map. No map tiles or Leaflet on the homepage.
  */
@@ -104,9 +125,9 @@ export function AtlasExplorer({
                     />
                     <span
                       className={cn(
-                        "absolute left-full top-1/2 -translate-y-1/2 whitespace-nowrap text-xs transition-colors",
-                        active ? "text-[var(--sm-ivory)]" : "text-[var(--sm-ivory-2)]",
-                        area.x > 0.6 && "left-auto right-full"
+                        "absolute whitespace-nowrap text-xs transition-colors",
+                        LABEL_SIDE_CLASS[labelSide(area)],
+                        active ? "text-[var(--sm-ivory)]" : "text-[var(--sm-ivory-2)]"
                       )}
                     >
                       {area.name}

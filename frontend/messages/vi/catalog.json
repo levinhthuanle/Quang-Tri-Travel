@@ -47,6 +47,9 @@
     "closed": "Nghỉ",
     "hours": "{open} - {close}",
     "break": ", nghỉ trưa {start}-{end}",
-    "culturalNote": "Câu chuyện ẩm thực"
+    "culturalNote": "Câu chuyện ẩm thực",
+    "phone": "Điện thoại",
+    "menuPhotos": "Ảnh menu",
+    "menuPhotosNote": "Ảnh chụp menu do quán cung cấp. Giá có thể đã thay đổi."
   }
 }

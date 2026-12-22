@@ -44,7 +44,10 @@ export const AREA_THEMES: Record<string, readonly Theme[]> = {
   "cua-tung-vinh-linh": ["beach", "history"],
   "cua-viet-gio-linh": ["beach", "food", "culture"],
   "khe-sanh-dakrong": ["nature", "history", "culture"],
-  "dao-con-co": ["nature", "beach", "history"]
+  "dao-con-co": ["nature", "beach", "history"],
+  "hai-lang": ["culture", "nature", "food"],
+  "my-thuy": ["beach", "food"],
+  "lao-bao": ["history", "culture"]
 };
 
 /** History chapters in time order; `areaPhoto` uses an area cover when no free photo of the site exists. */

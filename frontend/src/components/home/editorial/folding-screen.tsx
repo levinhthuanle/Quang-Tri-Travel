@@ -6,7 +6,7 @@ import { Motion } from "./motion";
 import { ChapterHead } from "./parts";
 
 /**
- * 02 · The eight regions as one lacquer folding screen. Desktop: the screen is pinned and vertical scroll opens it
+ * 02 · The regions as one lacquer folding screen. Desktop: the screen is pinned and vertical scroll opens it
  * sideways (GSAP, containerAnimation parallax inside each panel). Phones, tablets and reduced motion: a native
  * horizontal track with scroll snap.
  */

@@ -29,5 +29,6 @@
     "vi": "Tiếng Việt",
     "en": "English",
     "switchTo": "Switch to {language}"
-  }
+  },
+  "priceUnknown": "Price not listed"
 }
