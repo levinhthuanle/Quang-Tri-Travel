@@ -140,7 +140,7 @@ function StayCardBody({ stay, labels }: { stay: StayView; labels: Labels }) {
     <>
       <a
         aria-label={labels.mapsLabel.replace("{name}", stay.name)}
-        className="group relative block aspect-[4/5] overflow-hidden bg-[#2f3380]"
+        className="group relative block aspect-square overflow-hidden bg-[#2f3380]"
         href={stay.mapsUrl}
         rel="noopener noreferrer"
         target="_blank"
