@@ -45,3 +45,5 @@ specs
 .impeccable
 .specify
 data_clean
+# resized catalog images
+backend/.media-cache

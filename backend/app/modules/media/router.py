@@ -1,10 +1,15 @@
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from fastapi.responses import FileResponse, JSONResponse
 
 from app.core.errors import AppError
 from app.core.responses import ok
 
-from .service import find_background_music_track, find_catalog_image, list_background_music_tracks
+from .service import (
+    find_background_music_track,
+    find_catalog_image,
+    list_background_music_tracks,
+    resized_catalog_image,
+)
 
 router = APIRouter(tags=["media"])
 
@@ -29,9 +34,12 @@ def get_background_music_track(track: str) -> FileResponse:
 
 
 @router.get("/media/catalog/{path:path}")
-def get_catalog_image(path: str) -> FileResponse:
-    """Images of the real catalog (data_clean/images). Immutable names, so they cache for a long time."""
+def get_catalog_image(path: str, w: int | None = Query(None, ge=16, le=4096)) -> FileResponse:
+    """Images of the real catalog (data_clean/images). `?w=` returns a resized WebP (cached on disk); the frontend's
+    image loader always sends it, so browsers never download the multi-megabyte originals."""
     file = find_catalog_image(path)
     if file is None:
         raise AppError("NOT_FOUND", "Image not found.", 404)
-    return FileResponse(file, headers={"Cache-Control": "public, max-age=604800"})
+    if w is not None:
+        file = resized_catalog_image(file, w)
+    return FileResponse(file, headers={"Cache-Control": "public, max-age=2592000, immutable"})

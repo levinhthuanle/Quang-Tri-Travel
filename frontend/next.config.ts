@@ -9,9 +9,14 @@ const nextConfig: NextConfig = {
   // Vercel builds keep the default output.
   ...(process.env.NEXT_OUTPUT === "standalone" ? { output: "standalone" as const } : {}),
   images: {
-    // AVIF first (~30% smaller than WebP). Qualities must be allow-listed in Next 16, otherwise 75 is used.
-    formats: ["image/avif", "image/webp"],
-    qualities: [40, 60, 75]
+    // WebP only: AVIF is ~10x slower to encode on demand (1–4 s per photo on the server), which made a cold homepage
+    // wait tens of seconds for its images. Qualities must be allow-listed in Next 16, otherwise 75 is used.
+    formats: ["image/webp"],
+    qualities: [40, 60, 75],
+    // No 2048/3840 variants: full-bleed photos at 1920 px are sharp enough and a third of the bytes.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    minimumCacheTTL: 2592000,
+    loaderFile: "./src/lib/image-loader.ts"
   },
   reactStrictMode: true,
   // Browser calls to /api/* stay same-origin (first-party cookies, no CORS) and are forwarded to FastAPI (spec 008 FR-003).

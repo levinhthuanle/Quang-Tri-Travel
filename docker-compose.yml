@@ -31,6 +31,7 @@ x-backend: &backend
     CATALOG_DIR: /data_clean
   volumes:
     - ./data_clean:/data_clean:ro
+    - media-cache:/app/.media-cache
 
 services:
   postgres:
@@ -101,9 +102,13 @@ services:
       BACKEND_INTERNAL_URL: http://backend:8000
     ports:
       - "${APP_PORT:-3000}:3000"
+    volumes:
+      - next-image-cache:/app/.next/cache
     depends_on:
       backend:
         condition: service_healthy
 
 volumes:
   foodtour-postgres-data:
+  media-cache:
+  next-image-cache:

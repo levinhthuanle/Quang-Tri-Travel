@@ -86,3 +86,40 @@ def find_catalog_image(path: str) -> Path | None:
     if not candidate.is_relative_to(root) or candidate.suffix.lower() not in CATALOG_IMAGE_SUFFIXES:
         return None
     return candidate if candidate.is_file() else None
+
+
+# Resized WebP copies of catalog images, made on first request and kept on disk (the originals are phone photos of
+# 0.5–7 MB). Widths are snapped to a fixed set so the cache stays bounded whatever a client asks for.
+CATALOG_WIDTHS = (256, 384, 640, 828, 1080, 1600)
+CATALOG_QUALITY = 72
+
+
+def snap_width(width: int) -> int:
+    return next((w for w in CATALOG_WIDTHS if w >= width), CATALOG_WIDTHS[-1])
+
+
+def resized_catalog_image(source: Path, width: int) -> Path:
+    import hashlib
+
+    from PIL import Image, ImageOps
+
+    width = snap_width(width)
+    root = catalog_images_root()
+    key = hashlib.sha256(f"{source.relative_to(root)}|{source.stat().st_mtime_ns}|{width}".encode()).hexdigest()[:32]
+    cache_dir = Path(get_settings().media_cache_dir)
+    if not cache_dir.is_absolute():
+        cache_dir = BACKEND_ROOT / cache_dir
+    target = cache_dir / key[:2] / f"{key}.webp"
+    if target.exists():
+        return target
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with Image.open(source) as image:
+        image = ImageOps.exif_transpose(image)
+        if image.mode not in ("RGB", "RGBA"):
+            image = image.convert("RGBA" if "A" in image.getbands() else "RGB")
+        if image.width > width:
+            image = image.resize((width, round(image.height * width / image.width)), Image.LANCZOS)
+        partial = target.with_suffix(".tmp")
+        image.save(partial, "WEBP", quality=CATALOG_QUALITY, method=4)
+        partial.replace(target)  # atomic: concurrent requests never read a half-written file
+    return target
