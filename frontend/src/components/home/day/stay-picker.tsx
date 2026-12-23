@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { Phone, UtensilsCrossed } from "lucide-react";
+import { MapPin, Phone, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ export type StayView = {
   phone: string | null;
   dining: boolean;
   image: { url: string; alt: string } | null;
+  mapsUrl: string;
 };
 
 type Labels = {
@@ -28,15 +29,17 @@ type Labels = {
   noPhone: string;
   more: string;
   less: string;
+  maps: string;
+  mapsLabel: string;
 };
 
-const FIRST = 8;
+const FIRST = 10;
 
 /** Places to stay, filtered by region; each card calls the host directly (tel:), the way people book here. */
 export function StayPicker({
   stays,
   areas,
-  labels,
+  labels
 }: {
   stays: StayView[];
   areas: { slug: string; name: string }[];
@@ -46,10 +49,7 @@ export function StayPicker({
   const [expanded, setExpanded] = useState(false);
   const scope = useRef<HTMLDivElement>(null);
   const { contextSafe } = useGSAP({ scope });
-  const shown = useMemo(
-    () => stays.filter((s) => !area || s.area === area),
-    [stays, area],
-  );
+  const shown = useMemo(() => stays.filter((s) => !area || s.area === area), [stays, area]);
   // Phones swipe through everything; larger screens show a grid of 8 with "show more".
   const visible = expanded ? shown : shown.slice(0, FIRST);
   const rest = expanded ? [] : shown.slice(FIRST);
@@ -67,16 +67,16 @@ export function StayPicker({
           autoAlpha: 1,
           duration: 0.5,
           stagger: 0.03,
-          ease: "power2.out",
-        },
-      ),
+          ease: "power2.out"
+        }
+      )
     );
   });
 
   const chip = (active: boolean) =>
     cn(
       "min-h-11 shrink-0 rounded-full px-4 text-sm font-semibold transition-colors",
-      active ? "bg-white text-[var(--d-ink)]" : "bg-white/10 hover:bg-white/20",
+      active ? "bg-white text-[var(--d-ink)]" : "bg-[#353a8a] hover:bg-[#40469e]"
     );
 
   return (
@@ -86,12 +86,7 @@ export function StayPicker({
         className="d-strip -mx-[var(--d-gutter)] flex gap-2 overflow-x-auto px-[var(--d-gutter)]"
         role="group"
       >
-        <button
-          aria-pressed={area === null}
-          className={chip(area === null)}
-          onClick={() => choose(null)}
-          type="button"
-        >
+        <button aria-pressed={area === null} className={chip(area === null)} onClick={() => choose(null)} type="button">
           {labels.all}
         </button>
         {areas.map((item) => (
@@ -107,21 +102,14 @@ export function StayPicker({
         ))}
       </div>
 
-      <ul className="d-strip -mx-[var(--d-gutter)] mt-8 flex gap-4 overflow-x-auto px-[var(--d-gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <ul className="d-strip -mx-[var(--d-gutter)] mt-8 flex gap-4 overflow-x-auto px-[var(--d-gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
         {visible.map((stay) => (
-          <li
-            className="w-[78vw] shrink-0 overflow-hidden rounded-[22px] bg-white/10 sm:w-auto"
-            data-stay
-            key={stay.slug}
-          >
+          <li className="w-[64vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:w-auto" data-stay key={stay.slug}>
             <StayCardBody labels={labels} stay={stay} />
           </li>
         ))}
         {rest.map((stay) => (
-          <li
-            className="w-[78vw] shrink-0 overflow-hidden rounded-[22px] bg-white/10 sm:hidden"
-            key={stay.slug}
-          >
+          <li className="w-[64vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:hidden" key={stay.slug}>
             <StayCardBody labels={labels} stay={stay} />
           </li>
         ))}
@@ -143,26 +131,48 @@ export function StayPicker({
 function StayCardBody({ stay, labels }: { stay: StayView; labels: Labels }) {
   return (
     <>
-      <div className="relative aspect-[4/3] bg-white/10">
+      <a
+        aria-label={labels.mapsLabel.replace("{name}", stay.name)}
+        className="group relative block aspect-[3/2] overflow-hidden bg-[#353a8a]"
+        href={stay.mapsUrl}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
         {stay.image ? (
           <Image
             alt={stay.image.alt}
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
             fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
+            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 36vw, 90vw"
             src={stay.image.url}
           />
         ) : null}
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[var(--d-ink)]">
           {labels.kinds[stay.kind]}
         </span>
-      </div>
+      </a>
       <div className="p-4">
         <p className="text-xs text-white/70">{stay.areaName}</p>
-        <h3 className="d-title mt-1 text-xl leading-snug">{stay.name}</h3>
-        <p className="mt-1 line-clamp-1 text-sm text-white/75">
-          {stay.address}
-        </p>
+        <h3 className="d-title mt-1 text-xl leading-snug">
+          <a
+            className="underline-offset-4 hover:underline"
+            href={stay.mapsUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {stay.name}
+          </a>
+        </h3>
+        <p className="mt-1 line-clamp-1 text-sm text-white/75">{stay.address}</p>
+        <a
+          className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-4 hover:underline"
+          href={stay.mapsUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <MapPin aria-hidden="true" size={13} />
+          {labels.maps}
+        </a>
         {stay.dining ? (
           <p className="mt-2 flex items-center gap-1.5 text-xs text-white/80">
             <UtensilsCrossed aria-hidden="true" size={13} />

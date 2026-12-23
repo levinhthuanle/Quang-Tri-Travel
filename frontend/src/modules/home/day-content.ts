@@ -4,21 +4,22 @@
  * Quảng Trị only (owner decision, 2026-12-22).
  */
 
-/** The places of the dawn chapter, in the order a visitor meets them from the coast to the mountains. */
-export const DAWN_PLACES = [
-  "cau-hien-luong",
-  "dia-dao-vinh-moc",
-  "mui-treo",
-  "bien-cua-tung",
+/**
+ * The route of the dawn chapter, in travel order: from Cồn Cỏ island to the coast of Vĩnh Linh, down across the
+ * 17th parallel to Đông Hà and the Citadel, then west along Highway 9 to Khe Sanh and Cu Vơ peak.
+ */
+export const DAWN_ROUTE = [
   "dao-con-co",
+  "mui-treo",
+  "dia-dao-vinh-moc",
+  "cau-hien-luong",
+  "nghia-trang-liet-si-duong-9",
   "thanh-co-quang-tri",
   "thanh-dia-la-vang",
-  "tram-tra-loc",
-  "rung-phong-huong",
-  "dinh-cu-vo",
-  "cay-co-don-ho-rao-quan",
-  "deo-sa-mu"
+  "san-bay-ta-con",
+  "dinh-cu-vo"
 ] as const;
+
 
 /**
  * Dishes of the noon chapter. Each links to the places to eat of the area it comes from (facts, owner to review):
@@ -27,11 +28,11 @@ export const DAWN_PLACES = [
  * basalt soil).
  */
 export const DISHES = [
-  { key: "botLoc", area: "dong-ha-thanh-co", q: "bánh lọc" },
-  { key: "banhUot", area: "dong-ha-thanh-co" },
-  { key: "chaoBot", area: "cua-tung-vinh-linh" },
-  { key: "haiSan", area: "cua-tung-vinh-linh" },
-  { key: "caPhe", area: "khe-sanh-dakrong" }
+  { key: "botLoc", area: "dong-ha-thanh-co", q: "bánh lọc", match: ["bánh lọc", "bột lọc"] },
+  { key: "banhUot", area: "dong-ha-thanh-co", match: ["bánh ướt", "bánh cuốn"] },
+  { key: "chaoBot", area: "cua-tung-vinh-linh", match: ["cháo", "cơm niêu"] },
+  { key: "haiSan", area: "cua-tung-vinh-linh", match: ["hải sản", "eo biển", "cửa tùng"] },
+  { key: "caPhe", area: "khe-sanh-dakrong", match: ["cà phê", "coffee", "cafe", "café"] }
 ] as const;
 
 export type DishKey = (typeof DISHES)[number]["key"];

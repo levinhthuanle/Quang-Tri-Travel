@@ -9,7 +9,8 @@
     "map": "Bản đồ",
     "clock": "Giờ trong hành trình",
     "closeMenu": "Đóng menu",
-    "evening": "Ở đâu"
+    "evening": "Ở đâu",
+    "late": "Trợ lý"
   },
   "dawn": {
     "time": "06:00",
@@ -19,13 +20,15 @@
     "searchLabel": "Tìm quán ăn, món ngon",
     "searchPlaceholder": "Bánh bột lọc, hải sản, cà phê…",
     "searchButton": "Tìm",
-    "photo": "Sương sớm trên hồ Rào Quán, Hướng Hóa",
+    "photo": "Bình minh ở một làng chài ven biển Quảng Trị",
     "placesTitle": "Nơi bạn sẽ đi qua",
-    "placesHint": "Vuốt để xem thêm",
+    "placesHint": "Vuốt để xem các điểm dừng",
     "allPlaces": "Xem tất cả trên bản đồ",
     "photos": "{count, plural, other {# ảnh}}",
-    "stripPrevious": "Xem địa điểm trước",
-    "stripNext": "Xem địa điểm tiếp"
+    "loading": "Đang tải ảnh",
+    "routeLead": "Từ đảo Cồn Cỏ vào bờ biển Vĩnh Linh, qua vĩ tuyến 17 xuống Đông Hà, rồi theo đường 9 lên Khe Sanh. Khoảng {km} km đường chim bay. Cuộn để đi cùng.",
+    "routeKm": "km {km}",
+    "routeOpen": "Xem địa điểm"
   },
   "noon": {
     "time": "11:30",
@@ -107,6 +110,27 @@
     "noPhone": "Chưa có số điện thoại",
     "count": "{count, plural, other {# nơi nghỉ}}",
     "more": "Xem thêm",
-    "less": "Thu gọn"
+    "less": "Thu gọn",
+    "maps": "Xem trên Google Maps",
+    "mapsLabel": "Mở {name} trên Google Maps (tab mới)"
+  },
+  "late": {
+    "time": "20:30",
+    "label": "Trước khi ngủ",
+    "title": "Ngày mai đi đâu? Hỏi trợ lý.",
+    "lead": "Kể cho trợ lý bạn có mấy ngày, đi cùng ai, thích gì. Trợ lý sẽ dựng lịch trình từ địa điểm, quán ăn và chỗ nghỉ thật ở Quảng Trị.",
+    "inputLabel": "Hỏi trợ lý lịch trình",
+    "placeholder": "Ví dụ: 2 ngày ở Vĩnh Linh cùng trẻ nhỏ",
+    "send": "Gửi",
+    "examplesLabel": "Gợi ý câu hỏi",
+    "examples": [
+      "2 ngày ở Vĩnh Linh cùng trẻ nhỏ",
+      "Một ngày ăn từ sáng đến tối ở Đông Hà",
+      "Lên Khe Sanh săn mây, ngủ ở đâu?",
+      "Đi viếng các di tích trong 1 ngày"
+    ],
+    "assistantName": "Trợ lý Về Quảng Trị",
+    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, và thích biển, núi hay di tích?",
+    "soon": "Đang xây dựng"
   }
 }
