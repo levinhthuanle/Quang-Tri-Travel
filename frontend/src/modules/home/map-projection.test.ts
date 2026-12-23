@@ -2,13 +2,13 @@ import { describe, expect, it } from "vitest";
 
 /** Centres of the 8 seeded tourism areas (backend/app/seed/quang_tri.json). */
 const seedAreas = [
-  { slug: "phong-nha-ke-bang", latitude: 17.6077, longitude: 106.3003 },
-  { slug: "dong-hoi-nhat-le", latitude: 17.475, longitude: 106.61 },
-  { slug: "vung-chua-dao-yen", latitude: 17.89, longitude: 106.43 },
   { slug: "dong-ha-thanh-co", latitude: 16.79, longitude: 107.14 },
+  { slug: "hai-lang", latitude: 16.709285, longitude: 107.232728 },
+  { slug: "my-thuy", latitude: 16.780743, longitude: 107.335407 },
   { slug: "cua-tung-vinh-linh", latitude: 17.03, longitude: 107.1 },
   { slug: "cua-viet-gio-linh", latitude: 16.9, longitude: 107.15 },
   { slug: "khe-sanh-dakrong", latitude: 16.63, longitude: 106.75 },
+  { slug: "lao-bao", latitude: 16.617833, longitude: 106.599432 },
   { slug: "dao-con-co", latitude: 17.1611, longitude: 107.3389 }
 ];
 import { isInsideProvince, PROVINCE_OUTLINE, projectToTeaser, TEASER_ASPECT, TEASER_BOUNDS } from "./map-projection";
@@ -21,11 +21,11 @@ describe("home map projection", () => {
     expect(corner.y).toBeCloseTo(1, 6);
   });
 
-  it("puts the north (Vũng Chùa) above the south (Khe Sanh) and the coast east of the mountains", () => {
-    const vungChua = projectToTeaser(17.89, 106.43);
+  it("puts the north (Cửa Tùng) above the south (Khe Sanh) and the coast east of the mountains", () => {
+    const cuaTung = projectToTeaser(17.03, 107.1);
     const kheSanh = projectToTeaser(16.63, 106.75);
     const conCo = projectToTeaser(17.16, 107.34);
-    expect(vungChua.y).toBeLessThan(kheSanh.y);
+    expect(cuaTung.y).toBeLessThan(kheSanh.y);
     expect(conCo.x).toBeGreaterThan(kheSanh.x);
   });
 

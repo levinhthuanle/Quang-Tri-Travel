@@ -345,14 +345,18 @@ class FoodTour(Base):
 
 
 class FoodTourStop(Base):
+    """One stop of a trip: a restaurant (a meal) or a tourist place (sightseeing, `meal_type` None). Exactly one of
+    `restaurant_id` / `place_id` is set (CHECK constraint, migration 0003)."""
+
     __tablename__ = "FoodTourStop"
     __table_args__ = (UniqueConstraint("foodTourId", "stopOrder"),)
 
     id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
     food_tour_id: Mapped[str] = mapped_column("foodTourId", Text, ForeignKey("FoodTour.id", ondelete="CASCADE"))
-    restaurant_id: Mapped[str] = mapped_column("restaurantId", Text, ForeignKey("Restaurant.id"))
+    restaurant_id: Mapped[str | None] = mapped_column("restaurantId", Text, ForeignKey("Restaurant.id"))
+    place_id: Mapped[str | None] = mapped_column("placeId", Text, ForeignKey("Place.id"))
     stop_order: Mapped[int] = mapped_column("stopOrder", Integer)
-    meal_type: Mapped[MealType] = mapped_column("mealType", pg_enum(MealType))
+    meal_type: Mapped[MealType | None] = mapped_column("mealType", pg_enum(MealType))
     planned_arrival_at: Mapped[datetime] = mapped_column("plannedArrivalAt", DateTime)
     estimated_meal_minutes: Mapped[int] = mapped_column("estimatedMealMinutes", Integer)
     estimated_travel_minutes: Mapped[int] = mapped_column("estimatedTravelMinutes", Integer)
@@ -362,7 +366,8 @@ class FoodTourStop(Base):
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
 
     food_tour: Mapped[FoodTour] = relationship(back_populates="stops")
-    restaurant: Mapped[Restaurant] = relationship(back_populates="tour_stops")
+    restaurant: Mapped[Restaurant | None] = relationship(back_populates="tour_stops")
+    place: Mapped[Place | None] = relationship()
 
 
 class ModerationAction(Base):

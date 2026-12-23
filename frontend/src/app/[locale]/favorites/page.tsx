@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
 import { Heart, MapPin, Search, Star, Timer } from "lucide-react";
 import { getLocale, getTranslations } from "next-intl/server";
-import { AppImage } from "@/components/common/app-image";
 import { FavoriteButton } from "@/components/favorites/favorite-button";
 import { AppShell, PageContainer } from "@/components/layout/app-shell";
 import { Badge, buttonVariants } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { resolveRestaurantImage } from "@/modules/media/shared";
+import { RestaurantImage } from "@/components/restaurants/restaurant-image";
 import { formatPriceRange, formatRating } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { backend } from "@/lib/api/backend";
 import { areaName } from "@/modules/areas/shared";
+import { hasRating, usefulDescription } from "@/modules/catalog/shared";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getTranslations("favorites.page");
@@ -25,6 +25,7 @@ export default async function FavoritesPage() {
     getLocale()
   ]);
   const areaNames = favorites.map((favorite) => areaName(favorite.restaurant.area, locale));
+  const rated = favorites.filter((favorite) => hasRating(favorite.restaurant));
 
   return (
     <AppShell>
@@ -33,9 +34,7 @@ export default async function FavoritesPage() {
           <div>
             <p className="text-sm font-semibold uppercase text-brand-strong">{t("page.eyebrow")}</p>
             <h1 className="mt-2 text-page-title text-content">{t("page.title")}</h1>
-            <p className="mt-2 max-w-2xl text-sm leading-6 text-content-muted">
-              {t("page.intro")}
-            </p>
+            <p className="mt-2 max-w-2xl text-sm leading-6 text-content-muted">{t("page.intro")}</p>
           </div>
           <Link className={buttonVariants({ size: "lg" })} href="/restaurants">
             <Search aria-hidden="true" size={18} />
@@ -45,7 +44,7 @@ export default async function FavoritesPage() {
 
         {favorites.length > 0 ? (
           <>
-            <section className="grid gap-3 md:grid-cols-3">
+            <section className={cn("grid gap-3", rated.length > 0 ? "md:grid-cols-3" : "md:grid-cols-2")}>
               <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
                 <p className="text-sm text-content-muted">{t("stats.saved")}</p>
                 <p className="mt-1 text-2xl font-bold text-content">{favorites.length}</p>
@@ -54,27 +53,25 @@ export default async function FavoritesPage() {
                 <p className="text-sm text-content-muted">{t("stats.areas")}</p>
                 <p className="mt-1 text-2xl font-bold text-content">{new Set(areaNames).size}</p>
               </div>
-              <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
-                <p className="text-sm text-content-muted">{t("stats.averageRating")}</p>
-                <p className="mt-1 text-2xl font-bold text-content">
-                  {formatRating(
-                    favorites.reduce((total, favorite) => total + Number(favorite.restaurant.ratingAverage), 0) /
-                      favorites.length,
-                    locale
-                  )}
-                </p>
-              </div>
+              {rated.length > 0 ? (
+                <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+                  <p className="text-sm text-content-muted">{t("stats.averageRating")}</p>
+                  <p className="mt-1 text-2xl font-bold text-content">
+                    {formatRating(
+                      rated.reduce((total, favorite) => total + Number(favorite.restaurant.ratingAverage), 0) /
+                        rated.length,
+                      locale
+                    )}
+                  </p>
+                </div>
+              ) : null}
             </section>
 
             <div className="grid gap-4 md:grid-cols-2">
               {favorites.map((favorite) => {
                 const restaurant = favorite.restaurant;
-                const image = resolveRestaurantImage({
-                  name: restaurant.name,
-                  imageAlt: restaurant.images[0]?.alt,
-                  imageUrl: restaurant.images[0]?.url,
-                  tags: restaurant.tags.map((tag) => tag.name)
-                });
+                const description = usefulDescription(restaurant.description);
+                const price = formatPriceRange(restaurant, locale);
 
                 return (
                   <article
@@ -82,11 +79,11 @@ export default async function FavoritesPage() {
                     key={favorite.restaurantId}
                   >
                     <Link href={{ pathname: "/restaurants/[slug]", params: { slug: restaurant.slug } }}>
-                      <AppImage
-                        alt={image.alt}
+                      <RestaurantImage
                         className="h-48 rounded-b-none"
                         imageClassName="transition duration-300 hover:scale-105"
-                        src={image.src}
+                        restaurant={restaurant}
+                        sizes="(max-width: 768px) 100vw, 50vw"
                       />
                     </Link>
                     <div className="p-5">
@@ -105,22 +102,28 @@ export default async function FavoritesPage() {
                         </div>
                         <Heart className="shrink-0 text-danger" fill="currentColor" />
                       </div>
-                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-content-muted">
-                        {restaurant.description}
-                      </p>
-                      <div className="mt-4 flex flex-wrap items-center gap-2">
-                        <Badge variant="brand">
-                          <Star aria-hidden="true" fill="currentColor" size={14} />
-                          {formatRating(restaurant.ratingAverage, locale)}
-                        </Badge>
-                        <Badge variant="success">
-                          {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
-                        </Badge>
-                        <Badge>
-                          <Timer aria-hidden="true" size={13} />
-                          {tCommon("minutes", { count: restaurant.averageMealMinutes })}
-                        </Badge>
-                      </div>
+                      {description ? (
+                        <p className="mt-3 line-clamp-2 text-sm leading-6 text-content-muted">{description}</p>
+                      ) : null}
+                      {hasRating(restaurant) || price ? (
+                        <div className="mt-4 flex flex-wrap items-center gap-2">
+                          {hasRating(restaurant) ? (
+                            <Badge variant="brand">
+                              <Star aria-hidden="true" fill="currentColor" size={14} />
+                              {formatRating(restaurant.ratingAverage, locale)}
+                            </Badge>
+                          ) : null}
+                          {price ? (
+                            <>
+                              <Badge variant="success">{price}</Badge>
+                              <Badge>
+                                <Timer aria-hidden="true" size={13} />
+                                {tCommon("minutes", { count: restaurant.averageMealMinutes })}
+                              </Badge>
+                            </>
+                          ) : null}
+                        </div>
+                      ) : null}
                       <div className="mt-4 flex flex-wrap items-center gap-2">
                         <Link
                           className={cn(buttonVariants({ variant: "outline" }), "flex-1")}
@@ -143,9 +146,7 @@ export default async function FavoritesPage() {
                 <Heart aria-hidden="true" fill="currentColor" size={24} />
               </div>
               <h2 className="mt-4 text-section-title text-content">{t("empty.title")}</h2>
-              <p className="mt-2 max-w-xl text-sm leading-6 text-content-muted">
-                {t("empty.body")}
-              </p>
+              <p className="mt-2 max-w-xl text-sm leading-6 text-content-muted">{t("empty.body")}</p>
             </div>
             <div className="flex items-center justify-center">
               <Link className={buttonVariants({ size: "lg" })} href="/restaurants">

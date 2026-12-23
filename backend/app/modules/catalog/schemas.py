@@ -17,7 +17,7 @@ def _empty_to_none(value: Any) -> Any:
 
 class RestaurantListQuery(ApiModel):
     q: str = Field(default="", max_length=100)
-    # Area slug, e.g. "phong-nha-ke-bang". "" = all areas. A malformed slug is ignored (zod `.catch("")`).
+    # Area slug, e.g. "khe-sanh-dakrong". "" = all areas. A malformed slug is ignored (zod `.catch("")`).
     area: str = ""
     type: RestaurantType | None = None
     price_range: PriceRange | None = None

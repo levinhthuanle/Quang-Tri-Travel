@@ -9,7 +9,9 @@
     "travelTime": "Travel time",
     "distance": "Distance",
     "approxKm": "~ {value} km",
-    "stops": "Stops"
+    "stops": "Stops",
+    "priceUnknown": "Price unknown",
+    "unknownCostNote": "Excludes {count, plural, one {# restaurant} other {# restaurants}} with unknown prices"
   },
   "history": {
     "eyebrow": "Saved trips",
@@ -29,7 +31,7 @@
   },
   "detail": {
     "backToHistory": "Back to history",
-    "startsAt": "Starts at {address}. Route distance is an estimate for the demo.",
+    "startsAt": "Starts at {address}. Route distances are estimates.",
     "itinerary": "Itinerary",
     "timeline": "Timeline",
     "orderedByArrival": "Ordered by planned arrival",
@@ -50,8 +52,8 @@
       "defaultTitle": "{area} food trip",
       "area": "Area",
       "startAddress": "Start address",
-      "defaultStartAddress": "{area} demo start",
-      "fallbackStartAddress": "Demo start",
+      "defaultStartAddress": "{area} centre",
+      "fallbackStartAddress": "Area centre",
       "startTime": "Start time",
       "transport": "Transport",
       "budgetAndGroup": "Budget and group",
@@ -81,7 +83,13 @@
         "estimate": "Estimating route"
       },
       "emptyTitle": "Your generated trip appears here",
-      "emptyBody": "After generation, the saved route shows its stops, cost and distance."
+      "emptyBody": "After generation, the saved route shows its stops, cost and distance.",
+      "warnings": {
+        "AREA_HAS_NO_STOPS": "This area has no restaurants or tourist places yet.",
+        "NO_RESTAURANTS_IN_AREA": "This area has no restaurants yet, so the trip only visits tourist places.",
+        "NOT_ENOUGH_RESTAURANTS": "Not enough restaurants matched every meal you picked.",
+        "UNKNOWN_PRICES": "Some restaurants have no price yet, so they are not counted in the total cost."
+      }
     }
   },
   "editor": {
@@ -111,7 +119,10 @@
     "needsOneStop": "A trip needs at least one stop.",
     "noMoreRestaurants": "No more restaurants are available in this trip's area.",
     "saveFailed": "Could not save the edited trip.",
-    "saveNetwork": "Network error while saving the edited trip."
+    "saveNetwork": "Network error while saving the edited trip.",
+    "place": "Tourist place",
+    "visitMinutes": "Visit time (minutes)",
+    "placeHint": "Tourist places stay as they are; you can change the time or order, or remove them."
   },
   "actions": {
     "working": "Working",
@@ -134,5 +145,22 @@
     "askLabel": "Ask the assistant",
     "placeholder": "For example: 2 days in Vĩnh Linh with small kids",
     "ask": "Send"
+  },
+  "stop": {
+    "sightseeing": "Sightseeing",
+    "visitMinutes": "Visit {count} min",
+    "place": "Place",
+    "reasons": {
+      "preferences": "Matches your tastes: {tags}",
+      "vegetarian": "Vegetarian friendly",
+      "highlyRated": "Highly rated",
+      "withinKm": "Within {km} km",
+      "fitsBudget": "Fits your budget",
+      "priceUnknown": "Price not listed yet",
+      "mealFit": "Good for {meal}",
+      "spicy": "Spicy, as you like it",
+      "betweenMeals": "Sightseeing between meals",
+      "sightseeing": "Sightseeing stop"
+    }
   }
 }

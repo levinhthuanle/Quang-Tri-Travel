@@ -1,23 +1,16 @@
 "use client";
 
-import {
-  AlertTriangle,
-  CheckCircle2,
-  Clock,
-  Loader2,
-  Route,
-  Save,
-  Sparkles,
-  Wallet
-} from "lucide-react";
+import { AlertTriangle, CheckCircle2, Clock, Loader2, Route, Save, Sparkles, Wallet } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { localizeReason } from "./tour-reason";
 import { FormEvent, ReactNode, useMemo, useState } from "react";
 
 import { Button, Input, Select, Textarea } from "@/components/ui";
 import { Badge } from "@/components/ui/badge";
 import { Link } from "@/i18n/navigation";
-import { formatNumber, formatTime, formatVnd } from "@/lib/format";
+import { formatNumber, formatTime, type FormatLocale } from "@/lib/format";
 import { useApiErrorMessage } from "@/i18n/api-error";
+import { isPlaceStop, stopCostLabel, stopHref, stopName, totalCostLabel } from "./tour-stop";
 
 type AreaOption = {
   id: string;
@@ -31,18 +24,19 @@ type MealType = "BREAKFAST" | "LUNCH" | "SNACK" | "DINNER" | "COFFEE" | "NIGHT";
 
 type SavedStop = {
   id: string;
+  kind: "restaurant" | "place";
   stopOrder: number;
-  mealType: MealType;
+  /** null for a place stop (sightseeing). */
+  mealType: MealType | null;
   plannedArrivalAt: string;
   estimatedCost: number;
+  isCostKnown: boolean;
   estimatedMealMinutes: number;
   estimatedTravelMinutes: number;
   distanceFromPreviousKm: number;
   reason: string;
-  restaurant: {
-    name: string;
-    slug: string;
-  };
+  restaurant: { name: string; slug: string } | null;
+  place: { nameVi: string; nameEn: string | null; slug: string } | null;
 };
 
 type SavedTour = {
@@ -52,16 +46,28 @@ type SavedTour = {
   totalDistanceKm: number;
   totalTravelMinutes: number;
   stops: SavedStop[];
+  summary?: { unknownCostStops?: number };
 };
+
+/** Codes of `result.warningCodes`; the wording lives in tours.generator.result.warnings. */
+const warningCodes = [
+  "AREA_HAS_NO_STOPS",
+  "NO_RESTAURANTS_IN_AREA",
+  "NOT_ENOUGH_RESTAURANTS",
+  "UNKNOWN_PRICES"
+] as const;
+type WarningCode = (typeof warningCodes)[number];
 
 /** POST /api/food-tours → data: { tour, result } (specs/008-fastapi-backend/contracts/api.md). */
 type FoodTourResponse = {
   ok: boolean;
-  data?: { tour: SavedTour | null };
+  data?: { tour: SavedTour | null; result?: { warningCodes?: string[] } };
 };
 
 type TourGeneratorFormProps = {
   areas: AreaOption[];
+  /** Pre-selected area (the one with the most data); falls back to the first area. */
+  defaultAreaId?: string;
 };
 
 const mealTypeOptions = ["BREAKFAST", "LUNCH", "SNACK", "DINNER"] as const;
@@ -79,17 +85,16 @@ const preferencePresets = [
   "market"
 ] as const;
 
-export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
+export function TourGeneratorForm({ areas, defaultAreaId }: TourGeneratorFormProps) {
   const t = useTranslations("tours.generator.form");
   const apiErrorMessage = useApiErrorMessage();
   const tEnums = useTranslations("enums");
-  const [selectedAreaId, setSelectedAreaId] = useState(areas[0]?.id ?? "");
-  const [selectedPreferences, setSelectedPreferences] = useState<string[]>([
-    "local-food",
-    "noodle",
-    "coffee"
-  ]);
+  const [selectedAreaId, setSelectedAreaId] = useState(
+    areas.some((area) => area.id === defaultAreaId) ? defaultAreaId! : (areas[0]?.id ?? "")
+  );
+  const [selectedPreferences, setSelectedPreferences] = useState<string[]>(["local-food", "noodle", "coffee"]);
   const [result, setResult] = useState<SavedTour | null>(null);
+  const [warnings, setWarnings] = useState<WarningCode[]>([]);
   const [error, setError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -106,12 +111,10 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
     const form = new FormData(event.currentTarget);
     setError("");
     setResult(null);
+    setWarnings([]);
     setIsSubmitting(true);
 
-    const mealTypes = form
-      .getAll("mealTypes")
-      .map(String)
-      .filter(Boolean);
+    const mealTypes = form.getAll("mealTypes").map(String).filter(Boolean);
 
     const payload = {
       title: stringValue(form, "title", t("defaultTitle", { area: selectedArea.displayName })),
@@ -148,6 +151,11 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
       }
 
       setResult(tour);
+      setWarnings(
+        (body.data?.result?.warningCodes ?? []).filter((code): code is WarningCode =>
+          (warningCodes as readonly string[]).includes(code)
+        )
+      );
     } catch {
       setError(t("unavailable"));
     } finally {
@@ -157,9 +165,7 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
 
   function togglePreference(value: string) {
     setSelectedPreferences((current) =>
-      current.includes(value)
-        ? current.filter((item) => item !== value)
-        : [...current, value]
+      current.includes(value) ? current.filter((item) => item !== value) : [...current, value]
     );
   }
 
@@ -211,9 +217,7 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
             <Input
               className="mt-2"
               defaultValue={
-                selectedArea
-                  ? t("defaultStartAddress", { area: selectedArea.displayName })
-                  : t("fallbackStartAddress")
+                selectedArea ? t("defaultStartAddress", { area: selectedArea.displayName }) : t("fallbackStartAddress")
               }
               key={selectedArea?.id}
               name="startAddress"
@@ -224,13 +228,7 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="text-sm font-semibold text-content-muted">{t("startTime")}</span>
-              <Input
-                className="mt-2"
-                defaultValue={defaultStartAt}
-                name="startAt"
-                required
-                type="datetime-local"
-              />
+              <Input className="mt-2" defaultValue={defaultStartAt} name="startAt" required type="datetime-local" />
             </label>
             <label className="block">
               <span className="text-sm font-semibold text-content-muted">{t("transport")}</span>
@@ -251,26 +249,11 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
           <div className="grid grid-cols-2 gap-3">
             <label className="block">
               <span className="text-sm font-semibold text-content-muted">{t("budget")}</span>
-              <Input
-                className="mt-2"
-                defaultValue={600000}
-                min={20000}
-                name="budget"
-                required
-                type="number"
-              />
+              <Input className="mt-2" defaultValue={600000} min={20000} name="budget" required type="number" />
             </label>
             <label className="block">
               <span className="text-sm font-semibold text-content-muted">{t("people")}</span>
-              <Input
-                className="mt-2"
-                defaultValue={2}
-                max={20}
-                min={1}
-                name="numberOfPeople"
-                required
-                type="number"
-              />
+              <Input className="mt-2" defaultValue={2} max={20} min={1} name="numberOfPeople" required type="number" />
             </label>
           </div>
         </fieldset>
@@ -306,54 +289,26 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
 
           <label className="block">
             <span className="text-sm font-semibold text-content-muted">{t("allergies")}</span>
-            <Textarea
-              className="mt-2"
-              name="allergies"
-              placeholder={t("allergiesPlaceholder")}
-              rows={2}
-            />
+            <Textarea className="mt-2" name="allergies" placeholder={t("allergiesPlaceholder")} rows={2} />
           </label>
         </fieldset>
 
         <details className="rounded-app border border-line bg-surface/70 p-4">
-          <summary className="cursor-pointer text-sm font-bold text-content">
-            {t("advanced")}
-          </summary>
+          <summary className="cursor-pointer text-sm font-bold text-content">{t("advanced")}</summary>
 
           <div className="mt-4 space-y-3">
             <div className="grid grid-cols-3 gap-3">
               <label className="block">
                 <span className="text-sm font-semibold text-content-muted">{t("stops")}</span>
-                <Input
-                  className="mt-2"
-                  defaultValue={4}
-                  max={8}
-                  min={1}
-                  name="desiredStops"
-                  type="number"
-                />
+                <Input className="mt-2" defaultValue={4} max={8} min={1} name="desiredStops" type="number" />
               </label>
               <label className="block">
                 <span className="text-sm font-semibold text-content-muted">{t("hours")}</span>
-                <Input
-                  className="mt-2"
-                  defaultValue={10}
-                  max={16}
-                  min={2}
-                  name="durationHours"
-                  type="number"
-                />
+                <Input className="mt-2" defaultValue={10} max={16} min={2} name="durationHours" type="number" />
               </label>
               <label className="block">
                 <span className="text-sm font-semibold text-content-muted">{t("maxKm")}</span>
-                <Input
-                  className="mt-2"
-                  defaultValue={20}
-                  max={80}
-                  min={1}
-                  name="maxDistanceKm"
-                  type="number"
-                />
+                <Input className="mt-2" defaultValue={20} max={80} min={1} name="maxDistanceKm" type="number" />
               </label>
             </div>
 
@@ -393,31 +348,42 @@ export function TourGeneratorForm({ areas }: TourGeneratorFormProps) {
         </Button>
       </form>
 
-      <TourResultPanel isLoading={isSubmitting} result={result} />
+      <TourResultPanel isLoading={isSubmitting} result={result} warnings={warnings} />
     </div>
   );
 }
 
 function TourResultPanel({
   isLoading,
-  result
+  result,
+  warnings
 }: {
   isLoading: boolean;
   result: SavedTour | null;
+  warnings: WarningCode[];
 }) {
   return (
     <section className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
-      {isLoading ? <GeneratingState /> : result ? <GeneratedResult result={result} /> : <EmptyResult />}
+      {isLoading ? (
+        <GeneratingState />
+      ) : result ? (
+        <GeneratedResult result={result} warnings={warnings} />
+      ) : (
+        <EmptyResult />
+      )}
     </section>
   );
 }
 
-function GeneratedResult({ result }: { result: SavedTour }) {
+function GeneratedResult({ result, warnings }: { result: SavedTour; warnings: WarningCode[] }) {
   const t = useTranslations("tours.generator.result");
   const tStats = useTranslations("tours.stats");
+  const tStop = useTranslations("tours.stop");
   const tCommon = useTranslations("common");
   const tEnums = useTranslations("enums");
-  const locale = useLocale();
+  const locale = useLocale() as FormatLocale;
+  const unknownCostStops =
+    result.summary?.unknownCostStops ?? result.stops.filter((stop) => !isPlaceStop(stop) && !stop.isCostKnown).length;
 
   return (
     <div>
@@ -438,11 +404,28 @@ function GeneratedResult({ result }: { result: SavedTour }) {
         </Link>
       </div>
 
+      {warnings.length > 0 ? (
+        <ul className="mt-4 space-y-2">
+          {warnings.map((code) => (
+            <li
+              className="flex gap-2 rounded-app border border-line bg-surface-muted p-3 text-sm text-content-muted"
+              key={code}
+            >
+              <AlertTriangle aria-hidden="true" className="mt-0.5 shrink-0 text-brand-strong" size={16} />
+              {t(`warnings.${code}`)}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+
       <div className="mt-5 grid gap-3 md:grid-cols-3">
         <MetricCard
           icon={<Wallet aria-hidden="true" size={18} />}
           label={tStats("totalCost")}
-          value={formatVnd(result.totalCost, locale)}
+          note={
+            unknownCostStops > 0 && result.totalCost > 0 ? tStats("unknownCostNote", { count: unknownCostStops }) : null
+          }
+          value={totalCostLabel(result.totalCost, unknownCostStops, locale, tStats("priceUnknown"))}
         />
         <MetricCard
           icon={<Clock aria-hidden="true" size={18} />}
@@ -457,25 +440,43 @@ function GeneratedResult({ result }: { result: SavedTour }) {
       </div>
 
       <div className="mt-5 space-y-3">
-        {result.stops.map((stop) => (
-          <article className="rounded-app border border-line bg-surface-elevated p-4" key={stop.id}>
-            <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
-              <div>
-                <p className="text-sm font-bold text-brand-strong">
-                  #{stop.stopOrder} {tEnums(`mealType.${stop.mealType}`)} · {formatTime(stop.plannedArrivalAt, locale)}
-                </p>
-                <Link
-                  className="mt-1 block text-card-title text-content transition hover:text-brand-strong"
-                  href={{ pathname: "/restaurants/[slug]", params: { slug: stop.restaurant.slug } }}
-                >
-                  {stop.restaurant.name}
-                </Link>
-                <p className="mt-2 text-sm leading-6 text-content-muted">{stop.reason}</p>
+        {result.stops.map((stop) => {
+          const isPlace = isPlaceStop(stop);
+          const cost = stopCostLabel(stop, locale, tStats("priceUnknown"));
+          return (
+            <article className="rounded-app border border-line bg-surface-elevated p-4" key={stop.id}>
+              <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between">
+                <div>
+                  <p className="text-sm font-bold text-brand-strong">
+                    #{stop.stopOrder}{" "}
+                    {isPlace || !stop.mealType ? tStop("sightseeing") : tEnums(`mealType.${stop.mealType}`)} ·{" "}
+                    {formatTime(stop.plannedArrivalAt, locale)}
+                  </p>
+                  <Link
+                    className="mt-1 block text-card-title text-content transition hover:text-brand-strong"
+                    href={stopHref(stop)}
+                  >
+                    {stopName(stop, locale)}
+                  </Link>
+                  <p className="mt-2 text-sm leading-6 text-content-muted">
+                    {localizeReason(
+                      stop.reason,
+                      (key, values) => tStop(`reasons.${key}`, values),
+                      (meal) => tEnums(`mealType.${meal}` as Parameters<typeof tEnums>[0])
+                    )}
+                  </p>
+                </div>
+                {cost ? (
+                  <p className={`shrink-0 font-bold ${stop.isCostKnown ? "text-success" : "text-content-muted"}`}>
+                    {cost}
+                  </p>
+                ) : (
+                  <Badge variant="info">{tStop("place")}</Badge>
+                )}
               </div>
-              <p className="shrink-0 font-bold text-success">{formatVnd(stop.estimatedCost, locale)}</p>
-            </div>
-          </article>
-        ))}
+            </article>
+          );
+        })}
       </div>
     </div>
   );
@@ -492,7 +493,10 @@ function GeneratingState() {
         <h2 className="mt-4 text-section-title text-content">{t("generatingTitle")}</h2>
         <div className="mx-auto mt-5 grid max-w-md gap-3 text-left">
           {steps.map((item) => (
-            <div className="h-12 rounded-app bg-surface-elevated px-4 py-3 text-sm font-semibold text-content-muted" key={item}>
+            <div
+              className="h-12 rounded-app bg-surface-elevated px-4 py-3 text-sm font-semibold text-content-muted"
+              key={item}
+            >
               {item}
             </div>
           ))}
@@ -510,9 +514,7 @@ function EmptyResult() {
       <div>
         <Sparkles className="mx-auto text-brand" size={42} />
         <h2 className="mt-4 text-section-title text-content">{t("emptyTitle")}</h2>
-        <p className="mt-2 max-w-md text-sm leading-6 text-content-muted">
-          {t("emptyBody")}
-        </p>
+        <p className="mt-2 max-w-md text-sm leading-6 text-content-muted">{t("emptyBody")}</p>
       </div>
     </div>
   );
@@ -521,10 +523,12 @@ function EmptyResult() {
 function MetricCard({
   icon,
   label,
+  note,
   value
 }: {
   icon: ReactNode;
   label: string;
+  note?: string | null;
   value: string;
 }) {
   return (
@@ -534,6 +538,7 @@ function MetricCard({
         <p className="text-sm font-semibold">{label}</p>
       </div>
       <p className="mt-2 text-xl font-bold text-content">{value}</p>
+      {note ? <p className="mt-1 text-xs text-content-muted">{note}</p> : null}
     </article>
   );
 }
@@ -559,9 +564,8 @@ function defaultDateTimeLocal() {
   const date = new Date();
   date.setDate(date.getDate() + 1);
   date.setHours(7, 30, 0, 0);
-  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(
-    date.getDate()
-  ).padStart(2, "0")}T${String(date.getHours()).padStart(2, "0")}:${String(
-    date.getMinutes()
-  ).padStart(2, "0")}`;
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}-${String(date.getDate()).padStart(
+    2,
+    "0"
+  )}T${String(date.getHours()).padStart(2, "0")}:${String(date.getMinutes()).padStart(2, "0")}`;
 }

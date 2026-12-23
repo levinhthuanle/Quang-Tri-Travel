@@ -7,13 +7,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useMemo, useState } from "react";
 import { MapContainer, Marker, Popup, TileLayer, useMap } from "react-leaflet";
 
-import { AppImage } from "@/components/common/app-image";
+import { RestaurantImage } from "@/components/restaurants/restaurant-image";
 import { Button, Input, Select } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { resolveRestaurantImage } from "@/modules/media/shared";
 import { formatPriceRange, formatRating } from "@/lib/format";
 import type { Coordinate } from "@/modules/routing/shared";
-import type { RestaurantCard } from "@/modules/catalog/shared";
+import { hasRating, type RestaurantCard } from "@/modules/catalog/shared";
 import { areaName } from "@/modules/areas/shared";
 import { PLACE_MARKER_HTML, PLACE_MARKER_SELECTED_HTML } from "@/components/map/marker-html";
 import { QUANG_TRI_CENTER } from "@/config/geo";
@@ -68,7 +67,6 @@ function restaurantCoordinate(restaurant: RestaurantCard): [number, number] {
 export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
   const t = useTranslations("map");
   const tEnums = useTranslations("enums");
-  const tCommon = useTranslations("common");
   const locale = useLocale();
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
@@ -95,9 +93,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
   }, [area, query, restaurants, type]);
 
   const selectedRestaurant =
-    filteredRestaurants.find((restaurant) => restaurant.id === selectedId) ??
-    filteredRestaurants[0] ??
-    restaurants[0];
+    filteredRestaurants.find((restaurant) => restaurant.id === selectedId) ?? filteredRestaurants[0] ?? restaurants[0];
 
   const fallbackCenter: [number, number] = selectedRestaurant
     ? restaurantCoordinate(selectedRestaurant)
@@ -118,10 +114,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const nextLocation: [number, number] = [
-          position.coords.latitude,
-          position.coords.longitude
-        ];
+        const nextLocation: [number, number] = [position.coords.latitude, position.coords.longitude];
         setUserLocation({
           latitude: nextLocation[0],
           longitude: nextLocation[1]
@@ -140,9 +133,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
         <section className="rounded-[28px] bg-surface-elevated/[0.65] p-4 shadow-panel">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <p className="text-sm font-semibold uppercase text-brand-strong">
-                {t("eyebrow")}
-              </p>
+              <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
               <h1 className="mt-1 text-section-title text-content">{t("panel.title")}</h1>
             </div>
             <Button
@@ -195,12 +186,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
           <div className="mt-4 max-h-[420px] space-y-3 overflow-y-auto pr-1 xl:max-h-[620px]">
             {filteredRestaurants.length > 0 ? (
               filteredRestaurants.map((restaurant) => {
-                const image = resolveRestaurantImage({
-                  name: restaurant.name,
-                  imageAlt: restaurant.images[0]?.alt,
-                  imageUrl: restaurant.images[0]?.url,
-                  tags: restaurant.tags.map((tag) => tag.name)
-                });
+                const price = formatPriceRange(restaurant, locale);
 
                 return (
                   <button
@@ -217,11 +203,11 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
                     }}
                     type="button"
                   >
-                    <AppImage
-                      alt={image.alt}
-                      className="aspect-square rounded-app-sm"
+                    <RestaurantImage
+                      className="aspect-square rounded-app-sm p-1.5"
+                      restaurant={restaurant}
                       sizes="72px"
-                      src={image.src}
+                      tileSize="sm"
                     />
                     <span className="min-w-0">
                       <span className="flex items-start justify-between gap-3">
@@ -232,22 +218,22 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
                             {areaName(restaurant.area, locale)}
                           </span>
                         </span>
-                        <span className="flex items-center gap-1 text-sm font-bold text-brand-strong">
-                          <Star aria-hidden="true" fill="currentColor" size={14} />
-                          {formatRating(restaurant.ratingAverage, locale)}
-                        </span>
+                        {hasRating(restaurant) ? (
+                          <span className="flex items-center gap-1 text-sm font-bold text-brand-strong">
+                            <Star aria-hidden="true" fill="currentColor" size={14} />
+                            {formatRating(restaurant.ratingAverage, locale)}
+                          </span>
+                        ) : null}
                       </span>
                       <span className="mt-2 block text-xs font-semibold text-content-muted">
-                        {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
+                        {price ?? tEnums(`restaurantType.${restaurant.type}`)}
                       </span>
                     </span>
                   </button>
                 );
               })
             ) : (
-              <div className="rounded-app bg-surface-muted p-4 text-sm text-content-muted">
-                {t("panel.empty")}
-              </div>
+              <div className="rounded-app bg-surface-muted p-4 text-sm text-content-muted">{t("panel.empty")}</div>
             )}
           </div>
         </section>
@@ -279,9 +265,12 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
                     <p className="font-bold">{restaurant.name}</p>
                     <p className="mt-1 text-sm">{areaName(restaurant.area, locale)}</p>
                     <p className="mt-1 text-sm">
-                      {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
+                      {formatPriceRange(restaurant, locale) ?? tEnums(`restaurantType.${restaurant.type}`)}
                     </p>
-                    <Link className="mt-2 inline-block font-bold text-brand-strong" href={{ pathname: "/restaurants/[slug]", params: { slug: restaurant.slug } }}>
+                    <Link
+                      className="mt-2 inline-block font-bold text-brand-strong"
+                      href={{ pathname: "/restaurants/[slug]", params: { slug: restaurant.slug } }}
+                    >
                       {t("popup.viewDetail")}
                     </Link>
                   </div>

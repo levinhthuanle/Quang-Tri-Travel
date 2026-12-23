@@ -1,18 +1,26 @@
 """Recommendations: the pure rule-based engine and its DB candidate loader. Public API below."""
 
 from .budget import estimate_stop_cost_per_person, fits_remaining_budget
-from .domain import RecommendationCandidate, RecommendationInput, ScoredCandidate
-from .engine import ENGINE_NAME, generate_recommendation
+from .domain import PlaceCandidate, RecommendationCandidate, RecommendationInput, ScoredCandidate
+from .engine import ENGINE_NAME, PLACE_VISIT_MINUTES, generate_recommendation
 from .opening_hours import VIETNAM_TZ, is_open_at, to_vietnam_time
 from .router import router
 from .schemas import CoercedDate, RecommendationRequest
 from .scoring import has_allergy_conflict, matches_meal_type, score_candidate
-from .service import engine_transport_mode, generate_for_request, list_recommendation_candidates, recommendation_input
+from .service import (
+    engine_transport_mode,
+    generate_for_request,
+    list_place_candidates,
+    list_recommendation_candidates,
+    recommendation_input,
+)
 
 __all__ = [
     "ENGINE_NAME",
+    "PLACE_VISIT_MINUTES",
     "CoercedDate",
     "VIETNAM_TZ",
+    "PlaceCandidate",
     "RecommendationCandidate",
     "RecommendationInput",
     "RecommendationRequest",
@@ -24,6 +32,7 @@ __all__ = [
     "generate_recommendation",
     "has_allergy_conflict",
     "is_open_at",
+    "list_place_candidates",
     "list_recommendation_candidates",
     "matches_meal_type",
     "recommendation_input",

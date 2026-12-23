@@ -56,7 +56,7 @@ CATALOG = [
         "isSpicy": False,
         "averageMealMinutes": 40,
         "isDemo": True,
-        "area": _area("dong-hoi-nhat-le", "Đồng Hới – Nhật Lệ"),
+        "area": _area("dong-ha-thanh-co", "Đông Hà – Thành cổ"),
         "images": [],
         "tags": [{"name": "breakfast"}, {"name": "noodles"}],
     },
@@ -78,7 +78,7 @@ CATALOG = [
         "isSpicy": True,
         "averageMealMinutes": 55,
         "isDemo": True,
-        "area": _area("phong-nha-ke-bang", "Phong Nha – Kẻ Bàng"),
+        "area": _area("khe-sanh-dakrong", "Khe Sanh – Đakrông"),
         "images": [],
         "tags": [{"name": "vegetarian"}, {"name": "dinner"}],
     },
@@ -96,7 +96,7 @@ def test_filter_matches_text_in_tags_without_case_sensitivity():
 def test_filter_combines_area_enum_boolean_and_rating_filters():
     query = RestaurantListQuery.model_validate(
         {
-            "area": "phong-nha-ke-bang",
+            "area": "khe-sanh-dakrong",
             "type": "RESTAURANT",
             "priceRange": "MODERATE",
             "vegetarian": "true",
@@ -123,7 +123,7 @@ def test_schema_treats_empty_filter_values_as_omitted():
     query = RestaurantListQuery.model_validate(
         {
             "q": "pho",
-            "area": "phong-nha-ke-bang",
+            "area": "khe-sanh-dakrong",
             "type": "",
             "priceRange": "",
             "minRating": "",
@@ -133,7 +133,7 @@ def test_schema_treats_empty_filter_values_as_omitted():
         }
     )
     assert query.q == "pho"
-    assert query.area == "phong-nha-ke-bang"
+    assert query.area == "khe-sanh-dakrong"
     assert query.type is None
     assert query.price_range is None
     assert query.min_rating is None
@@ -143,7 +143,7 @@ def test_schema_treats_empty_filter_values_as_omitted():
 
 
 def test_schema_ignores_a_malformed_area_slug():
-    assert RestaurantListQuery.model_validate({"area": "Đồng Hới!"}).area == ""
+    assert RestaurantListQuery.model_validate({"area": "Đông Hà!"}).area == ""
     assert RestaurantListQuery.model_validate({"area": "a" * 81}).area == ""
     assert RestaurantListQuery.model_validate({"area": "  dong-ha  "}).area == "dong-ha"
 

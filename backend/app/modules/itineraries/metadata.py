@@ -27,7 +27,10 @@ def normalized_travel_minutes(tour: dict[str, Any]) -> int:
 
 
 def with_tour_summary(tour: dict[str, Any]) -> dict[str, Any]:
+    """`summary.unknownCostStops`: restaurant stops without a known price, left out of `totalCost`."""
     total_travel_minutes = normalized_travel_minutes(tour)
+    stops = tour.get("stops") or []
+    restaurant_stops = [stop for stop in stops if stop.get("kind", "restaurant") == "restaurant"]
     return {
         **tour,
         "totalTravelMinutes": total_travel_minutes,
@@ -35,6 +38,8 @@ def with_tour_summary(tour: dict[str, Any]) -> dict[str, Any]:
             "totalCost": tour.get("totalCost") or 0,
             "totalDistanceKm": tour.get("totalDistanceKm") or 0,
             "totalTravelMinutes": total_travel_minutes,
-            "stopCount": len(tour.get("stops") or []),
+            "stopCount": len(stops),
+            "placeStops": len(stops) - len(restaurant_stops),
+            "unknownCostStops": sum(1 for stop in restaurant_stops if stop.get("isCostKnown") is False),
         },
     }

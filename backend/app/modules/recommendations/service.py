@@ -5,9 +5,10 @@ from typing import Any
 from sqlalchemy import select
 from sqlalchemy.orm import Session, selectinload
 
-from app.models import Area, MenuCategory, Restaurant, TransportMode
+from app.core.config import get_settings
+from app.models import Area, MenuCategory, Place, Restaurant, TransportMode
 
-from .domain import RecommendationCandidate, RecommendationInput
+from .domain import PlaceCandidate, RecommendationCandidate, RecommendationInput
 from .engine import ENGINE_NAME, generate_recommendation
 from .schemas import RecommendationRequest
 
@@ -38,6 +39,7 @@ def _to_candidate(record: Restaurant) -> RecommendationCandidate:
         "maxPrice": record.max_price,
         "ratingAverage": record.rating_average,
         "ratingCount": record.rating_count,
+        "hasPriceInfo": record.has_price_info,
         "averageMealMinutes": record.average_meal_minutes,
         "isVegetarianFriendly": record.is_vegetarian_friendly,
         "isSpicy": record.is_spicy,
@@ -62,8 +64,8 @@ def list_recommendation_candidates(
 ) -> list[RecommendationCandidate]:
     query = (
         select(Restaurant)
-        # Places without known prices cannot be budgeted, so the planner leaves them out.
-        .where(Restaurant.is_active.is_(True), Restaurant.deleted_at.is_(None), Restaurant.has_price_info.is_(True))
+        # Restaurants without known prices stay eligible: their cost is reported as unknown, not budgeted.
+        .where(Restaurant.is_active.is_(True), Restaurant.deleted_at.is_(None))
         .options(
             selectinload(Restaurant.tags),
             selectinload(Restaurant.opening_hours),
@@ -76,6 +78,34 @@ def list_recommendation_candidates(
     if area_slug:
         query = query.where(Restaurant.area.has(Area.slug == area_slug))
     return [_to_candidate(record) for record in db.scalars(query)]
+
+
+def place_candidate(record: Place) -> PlaceCandidate:
+    images = sorted(record.images, key=lambda image: image.sort_order)[:1]
+    return {
+        "id": record.id,
+        "slug": record.slug,
+        "nameVi": record.name_vi,
+        "nameEn": record.name_en,
+        "areaId": record.area_id,
+        "address": record.address,
+        "latitude": record.latitude,
+        "longitude": record.longitude,
+        "image": {"url": images[0].url, "alt": images[0].alt} if images else None,
+    }
+
+
+def list_place_candidates(db: Session) -> list[PlaceCandidate]:
+    """Active tourist places with coordinates, in any area: the engine keeps those within reach of the start."""
+    query = (
+        select(Place)
+        .where(Place.is_active.is_(True), Place.latitude.is_not(None), Place.longitude.is_not(None))
+        .options(selectinload(Place.images))
+        .order_by(Place.sort_order.asc(), Place.slug.asc())
+    )
+    if not get_settings().demo_data_visible:
+        query = query.where(Place.is_demo.is_(False))
+    return [place_candidate(record) for record in db.scalars(query)]
 
 
 def engine_transport_mode(mode: TransportMode | str) -> str:
@@ -101,6 +131,8 @@ def recommendation_input(body: RecommendationRequest) -> RecommendationInput:
 
 
 def generate_for_request(db: Session, body: RecommendationRequest) -> dict[str, Any]:
-    """Body of POST /recommendations/generate and POST /food-tours/generate: `{ engine, stops, summary, warnings }`."""
+    """Body of POST /recommendations/generate and POST /food-tours/generate:
+    `{ engine, stops, summary, warnings, warningCodes }`."""
     candidates = list_recommendation_candidates(db, area_id=body.area_id, area_slug=body.area_slug)
-    return {"engine": ENGINE_NAME, **generate_recommendation(recommendation_input(body), candidates)}
+    places = list_place_candidates(db)
+    return {"engine": ENGINE_NAME, **generate_recommendation(recommendation_input(body), candidates, places)}

@@ -30,7 +30,7 @@ def show_demo(monkeypatch):
     return set_visible
 
 
-def place(id_, rating, count, tags, is_demo=True, area="dong-hoi-nhat-le"):
+def place(id_, rating, count, tags, is_demo=True, area="dong-ha-thanh-co"):
     return {
         "id": id_,
         "name": id_,
@@ -85,9 +85,9 @@ def test_select_food_picks_local_dishes_not_featured():
 
 def test_count_by_area():
     counts = count_by_area([place("a", 1, 1, []), place("b", 1, 1, []), place("c", 1, 1, [], True, "dao-con-co")])
-    assert counts.get("dong-hoi-nhat-le") == 2
+    assert counts.get("dong-ha-thanh-co") == 2
     assert counts.get("dao-con-co") == 1
-    assert counts.get("khe-sanh-dakrong") is None
+    assert counts.get("lao-bao") is None
 
 
 def test_is_inside_province():

@@ -3,7 +3,7 @@
     "metaTitle": "Restaurants",
     "eyebrow": "Restaurant explorer",
     "title": "Explore food places",
-    "intro": "Search demo restaurants across the tourism areas of Quảng Trị and open details from cards or the map.",
+    "intro": "Search restaurants across the tourism areas of Quảng Trị and open details from cards or the map.",
     "dashboardLink": "Home",
     "summary": "Showing {shown} of {total} restaurants. Page {page} of {totalPages}.",
     "emptyTitle": "No restaurants found",

@@ -11,10 +11,13 @@ import { useApiErrorMessage } from "@/i18n/api-error";
 
 type MealType = "BREAKFAST" | "LUNCH" | "SNACK" | "DINNER" | "COFFEE" | "NIGHT";
 
+/** A restaurant stop (`restaurantId` + `mealType`) or a tourist-place stop (`placeId`, fixed, no meal, no price). */
 type TourStopDraft = {
   clientId: string;
-  restaurantId: string;
-  mealType: MealType;
+  restaurantId: string | null;
+  placeId: string | null;
+  placeName: string | null;
+  mealType: MealType | null;
   plannedArrivalAt: string;
   estimatedMealMinutes: number;
   estimatedCost: number;
@@ -26,6 +29,7 @@ type RestaurantOption = {
   name: string;
   minPrice: number;
   maxPrice: number;
+  hasPriceInfo: boolean;
   averageMealMinutes: number;
 };
 
@@ -35,8 +39,10 @@ type TourPlanEditorProps = {
   numberOfPeople: number;
   initialStops: Array<{
     id: string;
-    restaurantId: string;
-    mealType: MealType;
+    restaurantId: string | null;
+    placeId: string | null;
+    placeName: string | null;
+    mealType: MealType | null;
     plannedArrivalAt: string;
     estimatedMealMinutes: number;
     estimatedCost: number;
@@ -57,7 +63,13 @@ export function TourPlanEditor({
   const t = useTranslations("tours.editor");
   const apiErrorMessage = useApiErrorMessage();
   const tEnums = useTranslations("enums");
+  const tStats = useTranslations("tours.stats");
   const locale = useLocale();
+
+  function priceRangeLabel(option: RestaurantOption) {
+    if (!option.hasPriceInfo) return tStats("priceUnknown");
+    return `${formatVnd(option.minPrice, locale)} - ${formatVnd(option.maxPrice, locale)}`;
+  }
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [draftTitle, setDraftTitle] = useState(title);
@@ -75,15 +87,11 @@ export function TourPlanEditor({
     () => new Map(restaurantOptions.map((restaurant) => [restaurant.id, restaurant])),
     [restaurantOptions]
   );
-  const selectedRestaurantIds = new Set(stops.map((stop) => stop.restaurantId));
-  const addableRestaurants = restaurantOptions.filter(
-    (restaurant) => !selectedRestaurantIds.has(restaurant.id)
-  );
+  const selectedRestaurantIds = new Set(stops.map((stop) => stop.restaurantId).filter(Boolean));
+  const addableRestaurants = restaurantOptions.filter((restaurant) => !selectedRestaurantIds.has(restaurant.id));
 
   function updateStop(index: number, patch: Partial<TourStopDraft>) {
-    setStops((current) =>
-      current.map((stop, stopIndex) => (stopIndex === index ? { ...stop, ...patch } : stop))
-    );
+    setStops((current) => current.map((stop, stopIndex) => (stopIndex === index ? { ...stop, ...patch } : stop)));
   }
 
   function changeRestaurant(index: number, restaurantId: string) {
@@ -91,9 +99,7 @@ export function TourPlanEditor({
     updateStop(index, {
       restaurantId,
       estimatedMealMinutes: restaurant?.averageMealMinutes ?? stops[index].estimatedMealMinutes,
-      estimatedCost: restaurant
-        ? Math.round(((restaurant.minPrice + restaurant.maxPrice) / 2) * numberOfPeople)
-        : stops[index].estimatedCost
+      estimatedCost: restaurant ? estimatedGroupCost(restaurant, numberOfPeople) : stops[index].estimatedCost
     });
   }
 
@@ -129,10 +135,12 @@ export function TourPlanEditor({
       {
         clientId: `new-${Date.now()}`,
         restaurantId: restaurant.id,
+        placeId: null,
+        placeName: null,
         mealType: "SNACK",
         plannedArrivalAt: nextDateTimeLocal(previousTime),
         estimatedMealMinutes: restaurant.averageMealMinutes,
-        estimatedCost: Math.round(((restaurant.minPrice + restaurant.maxPrice) / 2) * numberOfPeople),
+        estimatedCost: estimatedGroupCost(restaurant, numberOfPeople),
         reason: t("manualReason")
       }
     ]);
@@ -150,11 +158,12 @@ export function TourPlanEditor({
         body: JSON.stringify({
           title: draftTitle,
           stops: stops.map((stop) => ({
-            restaurantId: stop.restaurantId,
-            mealType: stop.mealType,
+            ...(stop.placeId
+              ? { placeId: stop.placeId }
+              : { restaurantId: stop.restaurantId, mealType: stop.mealType }),
             plannedArrivalAt: new Date(stop.plannedArrivalAt).toISOString(),
             estimatedMealMinutes: Number(stop.estimatedMealMinutes),
-            estimatedCost: Number(stop.estimatedCost),
+            estimatedCost: stop.placeId ? 0 : Number(stop.estimatedCost),
             reason: stop.reason
           }))
         })
@@ -184,9 +193,7 @@ export function TourPlanEditor({
         <div>
           <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
           <h2 className="mt-1 text-section-title text-content">{t("title")}</h2>
-          <p className="mt-1 text-sm leading-6 text-content-muted">
-            {t("description")}
-          </p>
+          <p className="mt-1 text-sm leading-6 text-content-muted">{t("description")}</p>
         </div>
         <Button onClick={() => setIsOpen((value) => !value)} variant={isOpen ? "outline" : "primary"}>
           {isOpen ? t("close") : t("open")}
@@ -202,7 +209,8 @@ export function TourPlanEditor({
 
           <div className="space-y-3">
             {stops.map((stop, index) => {
-              const restaurant = restaurantById.get(stop.restaurantId);
+              const restaurant = stop.restaurantId ? restaurantById.get(stop.restaurantId) : undefined;
+              const isPlace = Boolean(stop.placeId);
 
               return (
                 <article className="rounded-app border border-line bg-surface-elevated p-4" key={stop.clientId}>
@@ -214,7 +222,9 @@ export function TourPlanEditor({
                         </div>
                         <div>
                           <p className="text-xs font-semibold uppercase text-content-subtle">{t("stop")}</p>
-                          <p className="font-bold text-content">{restaurant?.name ?? t("restaurantFallback")}</p>
+                          <p className="font-bold text-content">
+                            {isPlace ? (stop.placeName ?? t("place")) : (restaurant?.name ?? t("restaurantFallback"))}
+                          </p>
                         </div>
                       </div>
 
@@ -248,81 +258,100 @@ export function TourPlanEditor({
 
                     <div className="grid gap-4 xl:grid-cols-[minmax(0,1.7fr)_minmax(280px,1fr)]">
                       <div className="grid gap-4">
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("restaurant")}</span>
-                        <Select
-                          className="mt-2"
-                          onChange={(event) => changeRestaurant(index, event.target.value)}
-                          value={stop.restaurantId}
-                        >
-                          {restaurant ? (
-                            <option value={restaurant.id}>
-                              {restaurant.name} ({formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)})
-                            </option>
-                          ) : null}
-                          {addableRestaurants.map((option) => (
-                            <option key={option.id} value={option.id}>
-                              {option.name} ({formatVnd(option.minPrice, locale)} - {formatVnd(option.maxPrice, locale)})
-                            </option>
-                          ))}
-                        </Select>
-                      </label>
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("reason")}</span>
-                        <Textarea
-                          className="mt-2 min-h-28"
-                          onChange={(event) => updateStop(index, { reason: event.target.value })}
-                          value={stop.reason}
-                        />
-                      </label>
+                        {isPlace ? (
+                          <div>
+                            <span className="text-sm font-bold text-content">{t("place")}</span>
+                            <p className="mt-2 rounded-app border border-line bg-surface-muted px-3 py-2 text-sm font-semibold text-content">
+                              {stop.placeName ?? t("place")}
+                            </p>
+                            <p className="mt-1 text-xs text-content-muted">{t("placeHint")}</p>
+                          </div>
+                        ) : (
+                          <label>
+                            <span className="text-sm font-bold text-content">{t("restaurant")}</span>
+                            <Select
+                              className="mt-2"
+                              onChange={(event) => changeRestaurant(index, event.target.value)}
+                              value={stop.restaurantId ?? ""}
+                            >
+                              {restaurant ? (
+                                <option value={restaurant.id}>
+                                  {restaurant.name} ({priceRangeLabel(restaurant)})
+                                </option>
+                              ) : null}
+                              {addableRestaurants.map((option) => (
+                                <option key={option.id} value={option.id}>
+                                  {option.name} ({priceRangeLabel(option)})
+                                </option>
+                              ))}
+                            </Select>
+                          </label>
+                        )}
+                        <label>
+                          <span className="text-sm font-bold text-content">{t("reason")}</span>
+                          <Textarea
+                            className="mt-2 min-h-28"
+                            onChange={(event) => updateStop(index, { reason: event.target.value })}
+                            value={stop.reason}
+                          />
+                        </label>
                       </div>
 
                       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-1">
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("meal")}</span>
-                        <Select
-                          className="mt-2"
-                          onChange={(event) => updateStop(index, { mealType: event.target.value as MealType })}
-                          value={stop.mealType}
-                        >
-                          {mealTypes.map((mealType) => (
-                            <option key={mealType} value={mealType}>
-                              {tEnums(`mealType.${mealType}`)}
-                            </option>
-                          ))}
-                        </Select>
-                      </label>
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("arrival")}</span>
-                        <Input
-                          className="mt-2"
-                          onChange={(event) => updateStop(index, { plannedArrivalAt: event.target.value })}
-                          type="datetime-local"
-                          value={stop.plannedArrivalAt}
-                        />
-                      </label>
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("mealMinutes")}</span>
-                        <Input
-                          className="mt-2"
-                          min={5}
-                          onChange={(event) =>
-                            updateStop(index, { estimatedMealMinutes: Number(event.target.value) })
-                          }
-                          type="number"
-                          value={stop.estimatedMealMinutes}
-                        />
-                      </label>
-                      <label>
-                        <span className="text-sm font-bold text-content">{t("cost")}</span>
-                        <Input
-                          className="mt-2"
-                          min={0}
-                          onChange={(event) => updateStop(index, { estimatedCost: Number(event.target.value) })}
-                          type="number"
-                          value={stop.estimatedCost}
-                        />
-                      </label>
+                        {isPlace ? null : (
+                          <label>
+                            <span className="text-sm font-bold text-content">{t("meal")}</span>
+                            <Select
+                              className="mt-2"
+                              onChange={(event) => updateStop(index, { mealType: event.target.value as MealType })}
+                              value={stop.mealType ?? "SNACK"}
+                            >
+                              {mealTypes.map((mealType) => (
+                                <option key={mealType} value={mealType}>
+                                  {tEnums(`mealType.${mealType}`)}
+                                </option>
+                              ))}
+                            </Select>
+                          </label>
+                        )}
+                        <label>
+                          <span className="text-sm font-bold text-content">{t("arrival")}</span>
+                          <Input
+                            className="mt-2"
+                            onChange={(event) => updateStop(index, { plannedArrivalAt: event.target.value })}
+                            type="datetime-local"
+                            value={stop.plannedArrivalAt}
+                          />
+                        </label>
+                        <label>
+                          <span className="text-sm font-bold text-content">
+                            {isPlace ? t("visitMinutes") : t("mealMinutes")}
+                          </span>
+                          <Input
+                            className="mt-2"
+                            min={5}
+                            onChange={(event) =>
+                              updateStop(index, { estimatedMealMinutes: Number(event.target.value) })
+                            }
+                            type="number"
+                            value={stop.estimatedMealMinutes}
+                          />
+                        </label>
+                        {isPlace ? null : (
+                          <label>
+                            <span className="text-sm font-bold text-content">{t("cost")}</span>
+                            <Input
+                              className="mt-2"
+                              min={0}
+                              onChange={(event) => updateStop(index, { estimatedCost: Number(event.target.value) })}
+                              placeholder={restaurant && !restaurant.hasPriceInfo ? tStats("priceUnknown") : undefined}
+                              type="number"
+                              value={
+                                restaurant && !restaurant.hasPriceInfo && !stop.estimatedCost ? "" : stop.estimatedCost
+                              }
+                            />
+                          </label>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -347,6 +376,12 @@ export function TourPlanEditor({
       ) : null}
     </section>
   );
+}
+
+/** Group cost from the listed price range; 0 (left for the traveller to fill in) when the price is unknown. */
+function estimatedGroupCost(restaurant: RestaurantOption, numberOfPeople: number) {
+  if (!restaurant.hasPriceInfo) return 0;
+  return Math.round(((restaurant.minPrice + restaurant.maxPrice) / 2) * numberOfPeople);
 }
 
 function toDateTimeLocal(value: string) {

@@ -12,10 +12,11 @@ from sqlalchemy.orm import Session, selectinload
 
 from app.core.errors import AppError
 from app.core.serialize import plain
-from app.models import Area, FoodTour, FoodTourStop, Restaurant, TourStatus
+from app.models import Area, FoodTour, FoodTourStop, Place, Restaurant, TourStatus
 from app.modules.recommendations import (
     engine_transport_mode,
     generate_recommendation,
+    list_place_candidates,
     list_recommendation_candidates,
     recommendation_input,
 )
@@ -73,6 +74,7 @@ def _restaurant_payload(restaurant: Restaurant) -> dict[str, Any]:
         "ratingCount": restaurant.rating_count,
         "minPrice": restaurant.min_price,
         "maxPrice": restaurant.max_price,
+        "hasPriceInfo": restaurant.has_price_info,
         "isVegetarianFriendly": restaurant.is_vegetarian_friendly,
         "isSpicy": restaurant.is_spicy,
         "isActive": restaurant.is_active,
@@ -98,11 +100,36 @@ def _restaurant_payload(restaurant: Restaurant) -> dict[str, Any]:
     }
 
 
+def _place_payload(place: Place) -> dict[str, Any]:
+    images = sorted(place.images, key=lambda image: image.sort_order)[:1]
+    return {
+        "id": place.id,
+        "areaId": place.area_id,
+        "slug": place.slug,
+        "nameVi": place.name_vi,
+        "nameEn": place.name_en,
+        "subtitleVi": place.subtitle_vi,
+        "address": place.address,
+        "latitude": place.latitude,
+        "longitude": place.longitude,
+        "image": {"url": images[0].url, "alt": images[0].alt} if images else None,
+    }
+
+
+def stop_cost_known(stop: FoodTourStop) -> bool:
+    """A restaurant stop's cost is known when the restaurant lists prices or the traveller entered an amount."""
+    if stop.restaurant is None:
+        return False
+    return bool(stop.restaurant.has_price_info) or stop.estimated_cost > 0
+
+
 def _stop_payload(stop: FoodTourStop) -> dict[str, Any]:
     return {
         "id": stop.id,
         "foodTourId": stop.food_tour_id,
+        "kind": "place" if stop.place_id else "restaurant",
         "restaurantId": stop.restaurant_id,
+        "placeId": stop.place_id,
         "stopOrder": stop.stop_order,
         "mealType": stop.meal_type,
         "plannedArrivalAt": stop.planned_arrival_at,
@@ -110,9 +137,11 @@ def _stop_payload(stop: FoodTourStop) -> dict[str, Any]:
         "estimatedTravelMinutes": stop.estimated_travel_minutes,
         "distanceFromPreviousKm": stop.distance_from_previous_km,
         "estimatedCost": stop.estimated_cost,
+        "isCostKnown": stop_cost_known(stop),
         "reason": stop.reason,
         "createdAt": stop.created_at,
-        "restaurant": _restaurant_payload(stop.restaurant),
+        "restaurant": _restaurant_payload(stop.restaurant) if stop.restaurant else None,
+        "place": _place_payload(stop.place) if stop.place else None,
     }
 
 
@@ -151,6 +180,7 @@ _DETAIL_OPTIONS = (
     selectinload(FoodTour.area),
     selectinload(FoodTour.stops).selectinload(FoodTourStop.restaurant).selectinload(Restaurant.images),
     selectinload(FoodTour.stops).selectinload(FoodTourStop.restaurant).selectinload(Restaurant.tags),
+    selectinload(FoodTour.stops).selectinload(FoodTourStop.place).selectinload(Place.images),
 )
 
 
@@ -182,7 +212,7 @@ def generate_and_save_food_tour(db: Session, user_id: str, data: CreateFoodTour)
     """`{ tour, result }`; `tour` is None when no stop fits (the router answers 422)."""
     area = resolve_area(db, data)
     candidates = list_recommendation_candidates(db, area_id=area.id)
-    result = generate_recommendation(recommendation_input(data), candidates)
+    result = generate_recommendation(recommendation_input(data), candidates, list_place_candidates(db))
     if not result["stops"]:
         return {"tour": None, "result": result}
 
@@ -213,7 +243,8 @@ def generate_and_save_food_tour(db: Session, user_id: str, data: CreateFoodTour)
         status=TourStatus.SAVED,
         stops=[
             FoodTourStop(
-                restaurant_id=stop["restaurant"]["id"],
+                restaurant_id=stop["restaurant"]["id"] if stop["restaurant"] else None,
+                place_id=stop["place"]["id"] if stop["place"] else None,
                 stop_order=stop["order"],
                 meal_type=stop["mealType"],
                 planned_arrival_at=_db_time(datetime.fromisoformat(stop["plannedArrivalAt"].replace("Z", "+00:00"))),
@@ -240,6 +271,7 @@ def list_user_food_tours(db: Session, user_id: str) -> list[dict[str, Any]]:
         .options(
             selectinload(FoodTour.area),
             selectinload(FoodTour.stops).selectinload(FoodTourStop.restaurant),
+            selectinload(FoodTour.stops).selectinload(FoodTourStop.place),
         )
     ).all()
 
@@ -258,7 +290,14 @@ def list_user_food_tours(db: Session, user_id: str) -> list[dict[str, Any]]:
                 "stops": [
                     {
                         "id": stop.id,
-                        "restaurant": {"name": stop.restaurant.name, "slug": stop.restaurant.slug},
+                        "kind": "place" if stop.place_id else "restaurant",
+                        "restaurant": {"name": stop.restaurant.name, "slug": stop.restaurant.slug}
+                        if stop.restaurant
+                        else None,
+                        "place": {"nameVi": stop.place.name_vi, "nameEn": stop.place.name_en, "slug": stop.place.slug}
+                        if stop.place
+                        else None,
+                        "isCostKnown": stop_cost_known(stop),
                         "distanceFromPreviousKm": stop.distance_from_previous_km,
                         "estimatedTravelMinutes": stop.estimated_travel_minutes,
                     }
@@ -306,6 +345,7 @@ def clone_user_food_tour(db: Session, user_id: str, tour_id: str) -> dict[str, A
         stops=[
             FoodTourStop(
                 restaurant_id=stop.restaurant_id,
+                place_id=stop.place_id,
                 stop_order=stop.stop_order,
                 meal_type=stop.meal_type,
                 planned_arrival_at=stop.planned_arrival_at,
@@ -346,7 +386,7 @@ def update_user_food_tour_plan(
     if existing is None:
         return None
 
-    restaurant_ids = list(dict.fromkeys(stop.restaurant_id for stop in data.stops))
+    restaurant_ids = list(dict.fromkeys(stop.restaurant_id for stop in data.stops if stop.restaurant_id))
     query = select(Restaurant).where(
         Restaurant.id.in_(restaurant_ids), Restaurant.is_active.is_(True), Restaurant.deleted_at.is_(None)
     )
@@ -356,6 +396,14 @@ def update_user_food_tour_plan(
     if len(restaurant_by_id) != len(restaurant_ids):
         raise _invalid_restaurant()
 
+    # Places may be in a neighbouring area (the planner picks sites near the start), so only activity is checked.
+    place_ids = list(dict.fromkeys(stop.place_id for stop in data.stops if stop.place_id))
+    place_by_id = {
+        place.id: place for place in db.scalars(select(Place).where(Place.id.in_(place_ids), Place.is_active.is_(True)))
+    }
+    if len(place_by_id) != len(place_ids) or any(place.latitude is None for place in place_by_id.values()):
+        raise AppError("INVALID_TOUR_PLACE", "Every place stop must use an active place with a location.", 400)
+
     mode = engine_transport_mode(existing.transport_mode)
     current: Any = {"latitude": existing.start_latitude, "longitude": existing.start_longitude}
     total_cost = 0
@@ -363,23 +411,26 @@ def update_user_food_tour_plan(
     total_travel_minutes = 0
     new_stops = []
     for index, stop in enumerate(data.stops):
-        restaurant = restaurant_by_id[stop.restaurant_id]
-        distance_km = haversine_distance_km(current, restaurant)
+        target: Any = restaurant_by_id[stop.restaurant_id] if stop.restaurant_id else place_by_id[stop.place_id]
+        distance_km = haversine_distance_km(current, target)
         travel_minutes = estimate_travel_minutes(distance_km, mode)
-        current = restaurant
-        total_cost += stop.estimated_cost
+        current = target
+        # Sightseeing has no price on record: a place stop never adds to the trip cost.
+        estimated_cost = stop.estimated_cost if stop.restaurant_id else 0
+        total_cost += estimated_cost
         total_distance_km += distance_km
         total_travel_minutes += travel_minutes
         new_stops.append(
             FoodTourStop(
                 restaurant_id=stop.restaurant_id,
+                place_id=stop.place_id,
                 stop_order=index + 1,
                 meal_type=stop.meal_type,
                 planned_arrival_at=_db_time(stop.planned_arrival_at),
                 estimated_meal_minutes=stop.estimated_meal_minutes,
                 estimated_travel_minutes=travel_minutes,
                 distance_from_previous_km=distance_km,
-                estimated_cost=stop.estimated_cost,
+                estimated_cost=estimated_cost,
                 reason=stop.reason,
             )
         )

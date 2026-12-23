@@ -105,7 +105,8 @@ def resized_catalog_image(source: Path, width: int) -> Path:
 
     width = snap_width(width)
     root = catalog_images_root()
-    key = hashlib.sha256(f"{source.relative_to(root)}|{source.stat().st_mtime_ns}|{width}|q{CATALOG_QUALITY}".encode()).hexdigest()[:32]
+    fingerprint = f"{source.relative_to(root)}|{source.stat().st_mtime_ns}|{width}|q{CATALOG_QUALITY}"
+    key = hashlib.sha256(fingerprint.encode()).hexdigest()[:32]
     cache_dir = Path(get_settings().media_cache_dir)
     if not cache_dir.is_absolute():
         cache_dir = BACKEND_ROOT / cache_dir

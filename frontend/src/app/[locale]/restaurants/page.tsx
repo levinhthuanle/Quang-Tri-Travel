@@ -46,9 +46,7 @@ function pageNumbers(currentPage: number, totalPages: number) {
 export default async function RestaurantsPage({ searchParams }: RestaurantsPageProps) {
   const params = await searchParams;
   const [t, locale] = await Promise.all([getTranslations("catalog.list"), getLocale()]);
-  const rawQuery = Object.fromEntries(
-    Object.entries(params).map(([key, value]) => [key, firstParam(value) ?? ""])
-  );
+  const rawQuery = Object.fromEntries(Object.entries(params).map(([key, value]) => [key, firstParam(value) ?? ""]));
   const query = restaurantListQuerySchema.parse(rawQuery);
   const { q, area, type, priceRange, vegetarian, spicy, minRating, page, limit } = query;
   const [{ items, pagination }, areas] = await Promise.all([
@@ -63,13 +61,9 @@ export default async function RestaurantsPage({ searchParams }: RestaurantsPageP
         <header className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
-              <p className="text-sm font-semibold uppercase text-brand-strong">
-                {t("eyebrow")}
-              </p>
+              <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
               <h1 className="mt-2 text-page-title text-content">{t("title")}</h1>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-content-muted">
-                {t("intro")}
-              </p>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-content-muted">{t("intro")}</p>
             </div>
             <Link className="rounded-app bg-surface-inverse px-4 py-3 text-sm font-bold text-content-inverse" href="/">
               {t("dashboardLink")}
@@ -88,6 +82,9 @@ export default async function RestaurantsPage({ searchParams }: RestaurantsPageP
             spicy: rawQuery.spicy,
             minRating: rawQuery.minRating
           }}
+          showPriceAndRating={
+            Boolean(priceRange || minRating) || items.some((r) => r.hasPriceInfo || r.ratingCount > 0)
+          }
         />
 
         <div className="rounded-[24px] bg-surface-elevated/[0.65] px-4 py-3 text-sm font-semibold text-content-muted shadow-panel">

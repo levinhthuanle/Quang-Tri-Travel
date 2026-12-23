@@ -3,7 +3,15 @@
  * They mirror what the former Prisma services returned, so existing UI code keeps working.
  * Enum-like fields are typed with the shared string unions in src/lib/domain.ts.
  */
-import type { MealType, PriceRange, RestaurantType, ReviewStatus, TourStatus, TransportMode, UserRole } from "@/lib/domain";
+import type {
+  MealType,
+  PriceRange,
+  RestaurantType,
+  ReviewStatus,
+  TourStatus,
+  TransportMode,
+  UserRole
+} from "@/lib/domain";
 
 export type IsoDate = string;
 
@@ -24,6 +32,8 @@ export type ActiveArea = AreaSummary & {
   longitude: number;
   sortOrder: number;
   isFeatured: boolean;
+  /** What the trip planner can use in this area (active restaurants, places with a location). */
+  catalogCounts?: { restaurants: number; places: number };
 };
 
 export type HomeAreaCard = ActiveArea & { placeCount: number };
@@ -118,11 +128,47 @@ export type FavoriteEntry = {
   createdAt: IsoDate;
   restaurant: Pick<
     RestaurantCard,
-    "id" | "name" | "slug" | "description" | "minPrice" | "maxPrice" | "ratingAverage" | "averageMealMinutes" | "area" | "images" | "tags"
+    | "id"
+    | "name"
+    | "slug"
+    | "description"
+    | "minPrice"
+    | "maxPrice"
+    | "ratingAverage"
+    | "averageMealMinutes"
+    | "hasPriceInfo"
+    | "area"
+    | "images"
+    | "tags"
   >;
 };
 
-export type TourSummary = { totalCost: number; totalDistanceKm: number; totalTravelMinutes: number; stopCount: number };
+export type TourSummary = {
+  totalCost: number;
+  totalDistanceKm: number;
+  totalTravelMinutes: number;
+  stopCount: number;
+  /** Sightseeing stops (tourist places). */
+  placeStops?: number;
+  /** Restaurant stops without a known price; they are left out of `totalCost`. */
+  unknownCostStops?: number;
+};
+
+/** A trip stop is a meal at a restaurant or a visit to a tourist place. */
+export type TourStopKind = "restaurant" | "place";
+
+export type TourStopPlace = {
+  id: string;
+  areaId: string;
+  slug: string;
+  nameVi: string;
+  nameEn: string | null;
+  subtitleVi: string | null;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  image: { url: string; alt: string } | null;
+};
 
 export type TourListItem = {
   id: string;
@@ -134,7 +180,10 @@ export type TourListItem = {
   area: AreaSummary | null;
   stops: Array<{
     id: string;
-    restaurant: { name: string; slug: string };
+    kind: TourStopKind;
+    restaurant: { name: string; slug: string } | null;
+    place: { nameVi: string; nameEn: string | null; slug: string } | null;
+    isCostKnown: boolean;
     distanceFromPreviousKm: number;
     estimatedTravelMinutes: number;
   }>;
@@ -146,16 +195,22 @@ export type TourStopRestaurant = RestaurantCard & { areaId: string; culturalStor
 export type TourStop = {
   id: string;
   foodTourId: string;
-  restaurantId: string;
+  kind: TourStopKind;
+  restaurantId: string | null;
+  placeId: string | null;
   stopOrder: number;
-  mealType: MealType;
+  /** null for place stops (sightseeing is not a meal). */
+  mealType: MealType | null;
   plannedArrivalAt: IsoDate;
   estimatedMealMinutes: number;
   estimatedTravelMinutes: number;
   distanceFromPreviousKm: number;
   estimatedCost: number;
+  /** false for place stops and for restaurants without a price (their cost is 0 and left out of totals). */
+  isCostKnown: boolean;
   reason: string;
-  restaurant: TourStopRestaurant;
+  restaurant: TourStopRestaurant | null;
+  place: TourStopPlace | null;
 };
 
 export type TourDetail = {
