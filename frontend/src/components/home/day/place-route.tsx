@@ -70,7 +70,9 @@ export function PlaceRoute({ stops, labels }: { stops: RouteStop[]; labels: Labe
       api.view(cam, cam.z);
       api.draw(0);
       setActive(0);
-      gsap.set(cards, { autoAlpha: 0, y: 20 });
+      // Vertical centring lives in GSAP (yPercent), not in a CSS translate: GSAP would freeze a CSS -50% into pixels
+      // before the photo loads, and the taller card would then hang below the screen on large displays.
+      gsap.set(cards, { yPercent: -50, autoAlpha: 0, y: 20 });
 
       const tl = gsap.timeline({
         defaults: { ease: "power3.inOut" },
@@ -132,7 +134,7 @@ export function PlaceRoute({ stops, labels }: { stops: RouteStop[]; labels: Labe
             <div className="relative h-full">
               {stops.map((stop) => (
                 <article
-                  className="invisible absolute inset-x-10 top-1/2 -translate-y-1/2 opacity-0"
+                  className="invisible absolute inset-x-10 top-1/2 opacity-0"
                   data-stop-card
                   key={stop.slug}
                 >
