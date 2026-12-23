@@ -21,7 +21,8 @@ type MusicState = {
 
 type StatusKey = "noFiles" | "unavailable" | "noPlayable" | "skippedBroken";
 
-const STORAGE_KEY = `${brand.slug}-background-music`;
+// v2 (2026-12-23): music is on by default; a new key so earlier "off" defaults do not stick.
+const STORAGE_KEY = `${brand.slug}-background-music-v2`;
 const DEFAULT_VOLUME = 0.45;
 
 export function BackgroundMusicPlayer() {
@@ -32,7 +33,9 @@ export function BackgroundMusicPlayer() {
   const [tracks, setTracks] = useState<BackgroundTrack[]>([]);
   const [trackIndex, setTrackIndex] = useState(0);
   // Off by default: music starts only when the visitor turns it on (spec 001 FR-003).
-  const [enabled, setEnabled] = useState(false);
+  // On by default (owner request, 2026-12-23). Browsers block sound until the first click or key press, so playback
+  // starts on the visitor's first interaction; the toggle turns it off and the choice is remembered.
+  const [enabled, setEnabled] = useState(true);
   // Collapsed by default so the (off-by-default) player never covers page content on phones.
   const [isCollapsed, setIsCollapsed] = useState(true);
   const [volume, setVolume] = useState(DEFAULT_VOLUME);
@@ -344,7 +347,7 @@ function readStoredState() {
     const parsed = JSON.parse(rawValue) as Partial<MusicState>;
 
     return {
-      enabled: typeof parsed.enabled === "boolean" ? parsed.enabled : false,
+      enabled: typeof parsed.enabled === "boolean" ? parsed.enabled : true,
       isCollapsed: typeof parsed.isCollapsed === "boolean" ? parsed.isCollapsed : true,
       volume: clampVolume(parsed.volume),
       trackIndex: Number.isInteger(parsed.trackIndex) && parsed.trackIndex !== undefined ? parsed.trackIndex : 0

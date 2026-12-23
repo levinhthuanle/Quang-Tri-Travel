@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import type { RestaurantCard } from "@/lib/api/types";
 import { DISHES } from "@/modules/home";
-import { NoonTable } from "./noon-table";
+import { NoonMenu } from "./noon-menu";
 
 /** 11:30 · What to eat. Dishes of the province, each opening real places to eat in its area. */
 export async function Noon({ restaurantsByArea }: { restaurantsByArea: Record<string, RestaurantCard[]> }) {
@@ -14,15 +14,14 @@ export async function Noon({ restaurantsByArea }: { restaurantsByArea: Record<st
     line: t(`dishes.${dish.key}.line`),
     area: dish.area,
     q: "q" in dish ? dish.q : undefined,
-    places: (restaurantsByArea[dish.area] ?? [])
-      .filter((r) => r.images.length > 0)
-      .slice(0, 3)
-      .map((r) => ({
+    places: pickPlaces(dish.match, restaurantsByArea[dish.area] ?? [], Object.values(restaurantsByArea).flat()).map(
+      (r) => ({
         slug: r.slug,
         name: r.name,
         address: r.address,
         image: r.images[0] ?? null
-      }))
+      })
+    )
   }));
 
   return (
@@ -48,7 +47,7 @@ export async function Noon({ restaurantsByArea }: { restaurantsByArea: Record<st
         <p className="mt-4 max-w-[52ch] text-lg leading-8 text-[var(--d-ink-soft)]">{t("lead")}</p>
       </div>
       <div className="mt-12">
-        <NoonTable
+        <NoonMenu
           dishes={dishes}
           labels={{
             see: t("see"),
@@ -65,4 +64,19 @@ export async function Noon({ restaurantsByArea }: { restaurantsByArea: Record<st
       </Link>
     </section>
   );
+}
+
+/** Places whose name mentions the dish first (from any area, with or without a photo), then other places of the
+ * dish's area that have a photo. */
+function pickPlaces(match: readonly string[], inArea: RestaurantCard[], all: RestaurantCard[]) {
+  const coffee = match.includes("cà phê");
+  // A café is a place for coffee, not for a dish.
+  const fits = (r: RestaurantCard) => coffee || r.type !== "CAFE";
+  const named = (r: RestaurantCard) => fits(r) && match.some((word) => r.name.toLocaleLowerCase("vi").includes(word));
+  const withPhoto = (r: RestaurantCard) => fits(r) && r.images.length > 0;
+  const seen = new Set<string>();
+  // Same area first: a Khe Sanh coffee should come from Khe Sanh before a café in Đông Hà.
+  return [...inArea.filter(named), ...all.filter(named), ...inArea]
+    .filter((r) => (named(r) || withPhoto(r)) && !seen.has(r.slug) && seen.add(r.slug))
+    .slice(0, 3);
 }

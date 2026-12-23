@@ -28,11 +28,11 @@ export const DAWN_ROUTE = [
  * basalt soil).
  */
 export const DISHES = [
-  { key: "botLoc", area: "dong-ha-thanh-co", q: "bánh lọc" },
-  { key: "banhUot", area: "dong-ha-thanh-co" },
-  { key: "chaoBot", area: "cua-tung-vinh-linh" },
-  { key: "haiSan", area: "cua-tung-vinh-linh" },
-  { key: "caPhe", area: "khe-sanh-dakrong" }
+  { key: "botLoc", area: "dong-ha-thanh-co", q: "bánh lọc", match: ["bánh lọc", "bột lọc"] },
+  { key: "banhUot", area: "dong-ha-thanh-co", match: ["bánh ướt", "bánh cuốn"] },
+  { key: "chaoBot", area: "cua-tung-vinh-linh", match: ["cháo", "cơm niêu"] },
+  { key: "haiSan", area: "cua-tung-vinh-linh", match: ["hải sản", "eo biển", "cửa tùng"] },
+  { key: "caPhe", area: "khe-sanh-dakrong", match: ["cà phê", "coffee", "cafe", "café"] }
 ] as const;
 
 export type DishKey = (typeof DISHES)[number]["key"];
