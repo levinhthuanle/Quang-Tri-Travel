@@ -14,6 +14,10 @@ class Settings(BaseSettings):
     environment: str = Field(default="development", alias="APP_ENV")
     show_demo_data: bool | None = None
     music_dir: str = "music"
+    # Cleaned real data (places, stays, restaurants, images). Docker mounts it at /data_clean (read-only).
+    catalog_dir: str = "../data_clean"
+    # Resized catalog images (generated on demand). Docker keeps them on a named volume.
+    media_cache_dir: str = ".media-cache"
     openrouteservice_api_key: str = ""
     enable_external_routing: bool = False
 

@@ -14,7 +14,7 @@ COPY app ./app
 COPY music ./music
 RUN uv sync --frozen --no-dev
 
-RUN useradd --system --uid 1001 api && chown -R api /app
+RUN useradd --system --uid 1001 api && mkdir -p /app/.media-cache && chown -R api /app
 USER api
 ENV PATH="/app/.venv/bin:$PATH"
 EXPOSE 8000

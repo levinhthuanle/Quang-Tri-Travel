@@ -47,6 +47,22 @@
     "closed": "Closed",
     "hours": "{open} - {close}",
     "break": ", break {start}-{end}",
-    "culturalNote": "Cultural note"
+    "culturalNote": "Cultural note",
+    "phone": "Phone",
+    "menuPhotos": "Menu photos",
+    "menuPhotosNote": "Photos of the menu provided by the venue. Prices may have changed."
+  },
+  "place": {
+    "back": "Back to home",
+    "photos": "Photos",
+    "about": "About",
+    "address": "Address",
+    "area": "Location",
+    "openMap": "Open on a map",
+    "stays": "Places to stay nearby",
+    "call": "Call",
+    "notFound": "Place not found",
+    "noDescription": "No description for this place yet.",
+    "rights": "Photos compiled by the project team; usage rights are being verified."
   }
 }

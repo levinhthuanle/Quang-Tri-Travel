@@ -1,0 +1,71 @@
+import { getLocale, getTranslations } from "next-intl/server";
+import type { AppLocale } from "@/i18n/routing";
+import type { StayCard } from "@/lib/api/types";
+import { areaName } from "@/modules/areas/shared";
+import { StayPicker, type StayView } from "./stay-picker";
+
+const KIND_ORDER: StayView["kind"][] = ["homestay", "resort", "guesthouse", "hotel"];
+
+/** Infer the kind of stay from its name (the data has no type yet). */
+function kindOf(name: string): StayView["kind"] {
+  const n = name.toLocaleLowerCase("vi");
+  if (/homestay|homstay|farm|bungalow|residence/.test(n)) return "homestay";
+  if (n.includes("resort")) return "resort";
+  if (/nhà nghỉ|nhà khách|hostel/.test(n)) return "guesthouse";
+  return "hotel";
+}
+
+/** 19:30 · Where to stay. Real homestays, guest houses and hotels; homestays first. */
+export async function Evening({ stays }: { stays: StayCard[] }) {
+  const locale = (await getLocale()) as AppLocale;
+  const t = await getTranslations("home.evening");
+  if (stays.length === 0) return null;
+
+  const views: StayView[] = stays
+    .map((stay) => ({
+      slug: stay.slug,
+      name: stay.name,
+      address: stay.address,
+      area: stay.area.slug,
+      areaName: areaName(stay.area, locale),
+      kind: kindOf(stay.name),
+      phone: stay.phones[0] ?? null,
+      dining: stay.services.includes("dining"),
+      image: stay.image
+    }))
+    // Places with a photo first, then homestays before resorts, guest houses and hotels.
+    .sort((a, b) => Number(!a.image) - Number(!b.image) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
+  const areas = [...new Map(views.map((v) => [v.area, v.areaName])).entries()].map(([slug, name]) => ({ slug, name }));
+
+  return (
+    <section aria-labelledby="evening-title" className="day-evening px-[var(--d-gutter)] py-20 md:py-28" data-hour="evening" id="toi">
+      <div data-reveal>
+        <p className="flex items-baseline gap-3">
+          <span className="d-hour text-5xl md:text-6xl">{t("time")}</span>
+          <span className="text-sm">{t("label")}</span>
+        </p>
+        <h2 className="d-title mt-3 text-[clamp(2.25rem,5vw,4rem)]" id="evening-title">
+          {t("title")}
+        </h2>
+        <p className="mt-4 max-w-[52ch] text-lg leading-8 text-white/85">{t("lead")}</p>
+        <p className="mt-2 text-sm text-white/60">{t("count", { count: views.length })}</p>
+      </div>
+      <div className="mt-10">
+        <StayPicker
+          areas={areas}
+          labels={{
+            all: t("all"),
+            filter: t("filter"),
+            kinds: { homestay: t("kinds.homestay"), resort: t("kinds.resort"), guesthouse: t("kinds.guesthouse"), hotel: t("kinds.hotel") },
+            dining: t("dining"),
+            call: t("call", { phone: "{phone}" }),
+            noPhone: t("noPhone"),
+            more: t("more"),
+            less: t("less")
+          }}
+          stays={views}
+        />
+      </div>
+    </section>
+  );
+}

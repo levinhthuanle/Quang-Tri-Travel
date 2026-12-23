@@ -38,6 +38,7 @@ def _restaurant_summary(restaurant: Restaurant) -> dict[str, Any]:
         "maxPrice": restaurant.max_price,
         "ratingAverage": restaurant.rating_average,
         "averageMealMinutes": restaurant.average_meal_minutes,
+        "hasPriceInfo": restaurant.has_price_info,
         "area": {
             "id": area.id,
             "slug": area.slug,

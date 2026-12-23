@@ -32,7 +32,8 @@ def area_summary(area: Area) -> dict[str, Any]:
 
 def restaurant_card(restaurant: Restaurant) -> dict[str, Any]:
     """`RestaurantCard` = `restaurantListSelect` (first image only, tags sorted by name)."""
-    images = _sorted_images(restaurant)
+    # Card image: a photo of the place; a photographed menu only when there is no photo (real data, 2026-12-22).
+    images = sorted(_sorted_images(restaurant), key=lambda image: image.kind == "menu")
     first_image = images[0] if images else None
     return plain(
         {
@@ -53,6 +54,8 @@ def restaurant_card(restaurant: Restaurant) -> dict[str, Any]:
             "isSpicy": restaurant.is_spicy,
             "averageMealMinutes": restaurant.average_meal_minutes,
             "isDemo": restaurant.is_demo,
+            "hasPriceInfo": restaurant.has_price_info,
+            "phone": restaurant.phone,
             "area": area_summary(restaurant.area),
             "images": [{"url": first_image.url, "alt": first_image.alt}] if first_image else [],
             "tags": [{"name": tag.name} for tag in sorted(restaurant.tags, key=lambda tag: tag.name)],
@@ -110,7 +113,9 @@ def filter_restaurant_catalog(catalog: list[dict[str, Any]], query: RestaurantLi
             return False
         if query.type and restaurant["type"] != query.type.value:
             return False
-        if query.price_range and restaurant["priceRange"] != query.price_range.value:
+        if query.price_range and (
+            not restaurant.get("hasPriceInfo", True) or restaurant["priceRange"] != query.price_range.value
+        ):
             return False
         if query.vegetarian is not None and restaurant["isVegetarianFriendly"] != query.vegetarian:
             return False
@@ -167,6 +172,9 @@ def _restaurant_scalars(restaurant: Restaurant) -> dict[str, Any]:
         "isSpicy": restaurant.is_spicy,
         "isActive": restaurant.is_active,
         "isDemo": restaurant.is_demo,
+        "hasPriceInfo": restaurant.has_price_info,
+        "phone": restaurant.phone,
+        "stayId": restaurant.stay_id,
         "createdAt": restaurant.created_at,
         "updatedAt": restaurant.updated_at,
         "deletedAt": restaurant.deleted_at,
@@ -245,6 +253,12 @@ def get_restaurant_by_slug_or_id(db: Session, slug_or_id: str) -> dict[str, Any]
                     "createdAt": image.created_at,
                 }
                 for image in _sorted_images(restaurant)
+                if image.kind != "menu"
+            ],
+            "menuImages": [
+                {"id": image.id, "url": image.url, "alt": image.alt, "sortOrder": image.sort_order}
+                for image in _sorted_images(restaurant)
+                if image.kind == "menu"
             ],
             "tags": [
                 {"id": tag.id, "restaurantId": tag.restaurant_id, "name": tag.name, "createdAt": tag.created_at}

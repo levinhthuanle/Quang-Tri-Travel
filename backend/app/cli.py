@@ -1,6 +1,7 @@
 """Backend command line: `uv run python -m app.cli migrate|seed|preflight|prune-guests`."""
 
 import argparse
+import json
 import sys
 from pathlib import Path
 
@@ -67,6 +68,23 @@ def cmd_seed() -> int:
     return 0
 
 
+def cmd_import_catalog(directory: str | None) -> int:
+    """Load data_clean (real places, stays, restaurants) into the database. Same host guard as the seed."""
+    from app.seed.catalog_import import import_catalog
+    from app.seed.seed import assert_local_database
+
+    assert_local_database()
+    with SessionLocal() as db:
+        summary = import_catalog(db, directory)
+    skipped = summary.pop("skipped")
+    for key, value in summary.items():
+        print(f"{key:14s} {value}")
+    for item in skipped:
+        print(f"skipped        {item['slug']} ({item['reason']})")
+    print("Catalog import complete.")
+    return 0
+
+
 def cmd_prune_guests(days: int) -> int:
     """Delete guest rows older than `days` that never saved anything (spec 008: guest rows can pile up from bots)."""
     from datetime import timedelta
@@ -126,7 +144,9 @@ def cmd_preflight() -> int:
             if "Area" in tables:
                 areas = conn.scalar(text('SELECT count(*) FROM "Area" WHERE "isActive"'))
                 restaurants = conn.scalar(text('SELECT count(*) FROM "Restaurant" WHERE "deletedAt" IS NULL'))
-                add("Tourism areas", areas >= 8, f"{areas}/8 active areas")
+                seed_file = Path(__file__).parent / "seed/quang_tri.json"
+                expected = len(json.loads(seed_file.read_text(encoding="utf-8"))["areas"])
+                add("Tourism areas", areas >= expected, f"{areas}/{expected} active areas")
                 add("Restaurants", restaurants >= 20, f"{restaurants}/20 restaurants", "warning")
     except Exception as exc:  # noqa: BLE001
         add("Database connection", False, str(exc).strip().splitlines()[-1] if str(exc).strip() else "unreachable")
@@ -148,11 +168,14 @@ def cmd_preflight() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
-    parser.add_argument("command", choices=["migrate", "seed", "preflight", "prune-guests"])
+    parser.add_argument("command", choices=["migrate", "seed", "import-catalog", "preflight", "prune-guests"])
     parser.add_argument("--days", type=int, default=30, help="prune-guests: minimum age in days (default 30)")
+    parser.add_argument("--dir", default=None, help="import-catalog: data_clean directory (default CATALOG_DIR)")
     args = parser.parse_args(argv)
     if args.command == "prune-guests":
         return cmd_prune_guests(args.days)
+    if args.command == "import-catalog":
+        return cmd_import_catalog(args.dir)
     return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()
 
 

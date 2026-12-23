@@ -1,7 +1,7 @@
 import pytest
 
 from app.core.text import slugify
-from app.seed.seed import assert_seed_allowed, run_seed
+from app.seed.seed import DATA, assert_seed_allowed, run_seed
 
 
 @pytest.mark.parametrize(
@@ -36,7 +36,7 @@ def test_refuses_remote_and_production(monkeypatch):
 
 def test_seed_loads_quang_tri_demo_data(db):
     summary = run_seed(db)
-    assert summary["areas"] == 8
+    assert summary["areas"] == len(DATA["areas"]) == 11
     assert summary["restaurants"] == 21
     assert summary["users"] == 40
     assert summary["reviews"] == 140

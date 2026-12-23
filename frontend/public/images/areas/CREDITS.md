@@ -17,6 +17,9 @@ The credit line is stored per area (`Area.coverImageCredit`) and must be shown w
 | cua-viet-gio-linh | Biển Cửa Việt th4n2023 (bãi biển, từng con sóng vỗ bờ) (2).jpg | Phương Huy | CC0 | https://commons.wikimedia.org/wiki/File:Bi%E1%BB%83n_C%E1%BB%ADa_Vi%E1%BB%87t_th4n2023_(b%C3%A3i_bi%E1%BB%83n,_t%E1%BB%ABng_con_s%C3%B3ng_v%E1%BB%97_b%E1%BB%9D)_(2).jpg |
 | khe-sanh-dakrong | Dakrong Bridge, Vietnam.jpg | Vyacheslav Argenberg | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Dakrong_Bridge,_Vietnam.jpg |
 | dao-con-co | Cổng chào trên đảo Cồn Cỏ.png | Tôi Yêu Biển Đảo Quê Hương | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:C%E1%BB%95ng_ch%C3%A0o_tr%C3%AAn_%C4%91%E1%BA%A3o_C%E1%BB%93n_C%E1%BB%8F.png |
+| hai-lang | Tháp chuông nhà thờ La Vang.JPG | Hoangvantoanajc | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:Th%C3%A1p_chu%C3%B4ng_nh%C3%A0_th%E1%BB%9D_La_Vang.JPG |
+| lao-bao | Cửa khẩu Lao Bảo.jpg | Bùi Thụy Đào Nguyên | CC BY-SA 3.0 | https://commons.wikimedia.org/wiki/File:C%E1%BB%ADa_kh%E1%BA%A9u_Lao_B%E1%BA%A3o.jpg |
+| my-thuy | Biển Mỹ Thủy/2.png (owner's data) | — | rights not verified | owner's source list: dulichquangtri.vn (Data/…/Danh_sach_dia_danh_da_bo_sung_hinh_anh.xlsx) |
 
 Known gaps (replace first): `vung-chua-dao-yen` is hazy, `cua-viet-gio-linh` is a generic wave shot,
-`dao-con-co` is low resolution (1462 px).
+`dao-con-co` is low resolution (1462 px), `my-thuy` is 720 px and its rights are not verified.

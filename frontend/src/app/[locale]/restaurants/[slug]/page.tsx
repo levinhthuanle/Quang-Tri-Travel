@@ -9,7 +9,7 @@ import { ReviewForm } from "@/components/reviews/review-form";
 import { Badge } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { resolveFoodImage } from "@/modules/media/shared";
-import { formatRating, formatVnd } from "@/lib/format";
+import { formatPriceRange, formatRating, formatVnd } from "@/lib/format";
 import { backend } from "@/lib/api/backend";
 import { areaName } from "@/modules/areas/shared";
 import { tagLabel } from "@/i18n/tag-label";
@@ -89,7 +89,7 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
                   <p className="text-content-muted">{t("mealTime")}</p>
                   <p className="mt-1 flex items-center gap-1 text-xl font-bold">
                     <Clock size={17} />
-                    {tCommon("minutes", { count: restaurant.averageMealMinutes })}
+                    {restaurant.hasPriceInfo === false ? "—" : tCommon("minutes", { count: restaurant.averageMealMinutes })}
                   </p>
                 </div>
               </div>
@@ -99,6 +99,23 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
 
         <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
           <section className="space-y-5">
+            {restaurant.menuImages && restaurant.menuImages.length > 0 ? (
+              <div className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+                <h2 className="text-2xl font-bold">{t("menuPhotos")}</h2>
+                <p className="mt-1 text-sm text-content-muted">{t("menuPhotosNote")}</p>
+                <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                  {restaurant.menuImages.map((image) => (
+                    <li key={image.id}>
+                      <a className="block" href={image.url} rel="noreferrer" target="_blank">
+                        <AppImage alt={image.alt} className="aspect-[3/4] rounded-app-sm" sizes="(min-width: 640px) 30vw, 45vw" src={image.url} />
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ) : null}
+
+            {restaurant.menuCategories.length > 0 ? (
             <div className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
               <h2 className="text-2xl font-bold">{t("menu")}</h2>
               <div className="mt-4 space-y-5">
@@ -139,6 +156,7 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
                 ))}
               </div>
             </div>
+            ) : null}
 
             <div className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
               <h2 className="text-2xl font-bold">{t("reviews")}</h2>
@@ -179,9 +197,21 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
                 <div className="flex justify-between gap-3">
                   <dt className="text-content-muted">{t("price")}</dt>
                   <dd className="font-bold">
-                    {formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)}
+                    {formatPriceRange(restaurant, locale) ?? tCommon("priceUnknown")}
                   </dd>
                 </div>
+                {restaurant.phone ? (
+                  <div className="flex justify-between gap-3">
+                    <dt className="text-content-muted">{t("phone")}</dt>
+                    <dd className="text-right font-bold">
+                      {restaurant.phone.split(", ").map((phone) => (
+                        <a className="block text-brand-strong underline-offset-4 hover:underline" href={`tel:${phone}`} key={phone}>
+                          {phone}
+                        </a>
+                      ))}
+                    </dd>
+                  </div>
+                ) : null}
                 <div className="flex justify-between gap-3">
                   <dt className="text-content-muted">{t("coordinates")}</dt>
                   <dd className="font-bold">
@@ -191,6 +221,7 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
               </dl>
             </div>
 
+            {restaurant.openingHours.length > 0 ? (
             <div className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
               <h2 className="text-2xl font-bold">{t("openingHours")}</h2>
               <div className="mt-4 space-y-2 text-sm">
@@ -207,7 +238,9 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
                 ))}
               </div>
             </div>
+            ) : null}
 
+            {restaurant.culturalStory || restaurant.eatingTips ? (
             <div className="rounded-[28px] bg-ink p-5 text-white shadow-panel">
               <h2 className="flex items-center gap-2 text-2xl font-bold">
                 <Utensils />
@@ -216,6 +249,7 @@ export default async function RestaurantDetailPage({ params }: RestaurantDetailP
               <p className="mt-3 text-sm leading-6 text-stone-200">{restaurant.culturalStory}</p>
               <p className="mt-3 text-sm leading-6 text-clay-100">{restaurant.eatingTips}</p>
             </div>
+            ) : null}
           </aside>
         </div>
       </PageContainer>

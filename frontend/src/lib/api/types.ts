@@ -49,6 +49,9 @@ export type RestaurantCard = {
   isSpicy: boolean;
   averageMealMinutes: number;
   isDemo: boolean;
+  /** false for real catalog data whose prices are not known yet. */
+  hasPriceInfo?: boolean;
+  phone?: string | null;
   area: AreaSummary;
   images: RestaurantImageRow[];
   tags: TagRow[];
@@ -105,6 +108,7 @@ export type RestaurantDetail = Omit<RestaurantCard, "images" | "tags"> & {
   openingHours: OpeningHourRow[];
   menuCategories: MenuCategoryRow[];
   reviews: PublicReview[];
+  menuImages?: Array<{ id: string; url: string; alt: string; sortOrder: number }>;
   viewer: { isFavorite: boolean; ownReview: OwnReview | null };
 };
 
@@ -214,4 +218,40 @@ export type HomePayload = {
   food: RestaurantCard[];
   mapPins: Array<{ latitude: number; longitude: number }>;
   personal: PersonalBoard | null;
+};
+
+/** GET /api/places (real tourist sites, data_clean import). */
+export type PlaceCard = {
+  slug: string;
+  nameVi: string;
+  nameEn: string | null;
+  subtitleVi: string | null;
+  excerptVi: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  area: AreaSummary;
+  image: { url: string; alt: string } | null;
+  imageCount: number;
+  isDemo: boolean;
+};
+
+export type StayCard = {
+  slug: string;
+  name: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  phones: string[];
+  services: string[];
+  area: AreaSummary;
+  image: { url: string; alt: string } | null;
+  isDemo: boolean;
+};
+
+export type PlaceDetail = PlaceCard & {
+  code: string | null;
+  descriptionVi: string;
+  images: Array<{ url: string; alt: string }>;
+  nearbyStays: StayCard[];
 };

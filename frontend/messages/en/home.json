@@ -1,152 +1,112 @@
 {
   "nav": {
-    "label": "Homepage contents",
+    "label": "A day in Quảng Trị",
     "home": "Về Quảng Trị, home",
-    "chapters": {
-      "land": "The land",
-      "destinations": "Eight regions",
-      "history": "Memory",
-      "culture": "People",
-      "atlas": "Map",
-      "journey": "Set out"
-    },
+    "dawn": "Where to go",
+    "noon": "What to eat",
+    "dusk": "Plan",
     "places": "Places to eat",
-    "plan": "Plan a trip",
-    "profile": "Your profile",
-    "menu": "Open contents",
-    "progress": "Reading progress"
+    "map": "Map",
+    "clock": "Time of day in the journey",
+    "closeMenu": "Close menu",
+    "evening": "Where to stay"
   },
-  "hero": {
-    "prefix": "Về",
+  "dawn": {
+    "time": "06:00",
+    "label": "Sunrise",
+    "title": "A day in Quảng Trị",
+    "lead": "The sea in the morning, the town at noon, the mountains by evening. Scroll and the day goes by.",
     "searchLabel": "Find places to eat",
-    "searchPlaceholder": "Noodles, bánh bột lọc, seafood…",
+    "searchPlaceholder": "Bánh bột lọc, seafood, coffee…",
     "searchButton": "Search",
-    "areasLabel": "Or go straight to a region",
-    "scroll": "Scroll to begin the journey",
-    "photo": "Today's cover: {area}"
+    "photo": "Morning mist on Rào Quán lake, Hướng Hóa",
+    "placesTitle": "Where you will pass",
+    "placesHint": "Swipe for more",
+    "allPlaces": "See everything on the map",
+    "photos": "{count, plural, one {# photo} other {# photos}}",
+    "stripPrevious": "Previous places",
+    "stripNext": "Next places"
   },
-  "land": {
-    "title": "A narrow land, from the mountains to the sea",
-    "lead": "From the Trường Sơn range in the west to the sand of the east coast, Quảng Trị is only a few dozen kilometres wide. One morning takes you through forest, caves, dunes and sea.",
-    "body": "In the north are the Ngang Pass and the limestone of Phong Nha – Kẻ Bàng. In the middle, the Bến Hải river runs out to Cửa Tùng. In the south lie the Ancient Citadel, La Vang and the sand country of Hải Lăng. Offshore is Cồn Cỏ island.",
-    "riverCaption": "The Bến Hải river and Hiền Lương bridge.",
-    "caveCaption": "Phong Nha cave, where the Son river flows into the mountain."
-  },
-  "destinations": {
-    "title": "Eight regions on one folding screen",
-    "intro": "Each panel is a region. Scroll to open the screen.",
-    "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}",
-    "explore": "See places to eat in {area}"
-  },
-  "history": {
-    "title": "Where the country was once divided",
-    "intro": "Quảng Trị holds the heaviest traces of the war. People come here to understand, and to remember.",
-    "respect": "At memorials and cemeteries, please dress modestly and keep quiet.",
-    "chapters": {
-      "hienLuong": {
-        "title": "Hiền Lương bridge, the Bến Hải river",
-        "body": "The 1954 Geneva Accords made the Bến Hải river, near the 17th parallel, a provisional military demarcation line. Hiền Lương bridge became the line between north and south for more than twenty years. Today its two halves still carry two colours of paint, as they did then.",
-        "caption": "Hiền Lương bridge, its two halves in two colours."
-      },
-      "vinhMoc": {
-        "title": "The village under the ground at Vịnh Mốc",
-        "body": "From 1965, the villagers of Vịnh Mốc dug almost two kilometres of tunnels into the red coastal earth to live through the bombing. Underground there were wells and a maternity room, and seventeen babies were born there.",
-        "caption": "The Vĩnh Linh coast, home of the Vịnh Mốc tunnels. No free photo of the tunnels yet."
-      },
-      "citadel": {
-        "title": "Eighty-one days and nights at the Citadel",
-        "body": "In the summer of 1972, the Quảng Trị Citadel was a battlefield for 81 days and nights. Thousands of soldiers never left. The old citadel is now grass and a memorial; many people float lanterns on the Thạch Hãn river.",
-        "caption": "The gate and moat of the Quảng Trị Ancient Citadel."
-      }
-    }
-  },
-  "culture": {
-    "title": "The people who keep the craft, the faith and the kitchen",
-    "boats": "In the fishing villages of Cửa Tùng and Cửa Việt, basket boats still go out on the river and the sea every morning. The catch is in before the morning market opens.",
-    "boatsCaption": "Basket boats on the Cửa Tùng river at Cát Sơn.",
-    "laVang": "The La Vang sanctuary in Hải Lăng welcomes pilgrims all year. The old bell tower still bears bullet marks from 1972.",
-    "laVangCaption": "The bell tower at La Vang.",
-    "highlands": "In the Hướng Hóa and Đakrông highlands, the Vân Kiều and Pa Kô peoples keep their languages, songs and brocade weaving.",
-    "foodTitle": "What to eat in this land",
-    "foodIntro": "Home cooking here is plain and deep in flavour. A few dishes worth trying at least once.",
+  "noon": {
+    "time": "11:30",
+    "label": "Lunch time",
+    "title": "Sit down and order a local dish",
+    "lead": "Quảng Trị food is plain, deep in flavour and cheap. Pick a dish to see real places nearby.",
     "dishes": {
-      "chaoBot": {
-        "name": "Cháo bột",
-        "place": "Hải Lăng",
-        "line": "Thick rice-flour noodles cooked with snakehead fish or field crab, eaten hot in the morning."
-      },
       "botLoc": {
         "name": "Bánh bột lọc",
-        "place": "Mỹ Chánh",
-        "line": "Clear tapioca dumplings filled with shrimp and pork, wrapped in banana leaf."
+        "from": "Mỹ Chánh, Hải Lăng",
+        "line": "Clear tapioca dumplings with shrimp and pork, wrapped in banana leaf."
       },
-      "hoTieu": {
-        "name": "Cùa pepper",
-        "place": "Cam Lộ",
-        "line": "Pepper grown on red basalt soil, hotter and more fragrant than most."
+      "banhUot": {
+        "name": "Bánh ướt thịt heo",
+        "from": "Đông Hà",
+        "line": "Thin rice sheets rolled with boiled pork, herbs and a rich dipping sauce."
       },
-      "chaoCanh": {
-        "name": "Cháo canh",
-        "place": "Đồng Hới",
-        "line": "Rice noodles cooked with fish or shrimp, Đồng Hới's breakfast."
+      "chaoBot": {
+        "name": "Cháo bột",
+        "from": "Hải Lăng",
+        "line": "Thick rice noodles with snakehead fish or field crab, eaten hot in the morning."
       },
-      "khoaiDeo": {
-        "name": "Khoai deo",
-        "place": "Quảng Bình",
-        "line": "Sweet potato boiled, then dried by fire or the winter wind until chewy and sweet."
+      "haiSan": {
+        "name": "Cửa Tùng seafood",
+        "from": "Cửa Tùng, Cửa Việt",
+        "line": "Squid, crab and fish straight off the boats, cooked simply."
+      },
+      "caPhe": {
+        "name": "Khe Sanh coffee",
+        "from": "Khe Sanh",
+        "line": "Arabica grown on red basalt soil, dark-roasted, drunk among the clouds."
       }
     },
-    "placesTitle": "Places travellers rate highly",
+    "see": "See places",
+    "realTitle": "Real places, real menus",
+    "realLead": "Menu photos provided by the venues.",
     "allPlaces": "See all places to eat"
   },
-  "atlas": {
-    "title": "Choose what you want to see",
-    "intro": "Illustrative map, not to scale. Pick a theme, then a region.",
-    "filtersLabel": "Filter by theme",
-    "all": "All",
-    "themes": {
-      "history": "History",
-      "nature": "Nature",
-      "beach": "Beaches",
-      "culture": "Culture",
-      "food": "Food"
+  "dusk": {
+    "time": "17:30",
+    "label": "Sunset",
+    "title": "How many days do you have?",
+    "lead": "Pick the number of days and we suggest a trip you can start right away.",
+    "days": "{count, plural, one {# day} other {# days}}",
+    "day": "Day {n}",
+    "dayTitles": {
+      "day1": "The 17th parallel",
+      "day2": "The Citadel and La Vang",
+      "day3": "Highway 9 to Khe Sanh"
     },
-    "mapLabel": "Illustrative map of Quảng Trị province with its eight travel regions",
-    "open": "Open the full map",
-    "explore": "See places to eat in {area}",
-    "places": "{count, plural, =0 {No places to eat yet} one {# place to eat} other {# places to eat}}"
+    "meal": "Lunch",
+    "mealAt": "Lunch at {name}",
+    "mealNear": "Lunch in {area}",
+    "plan": "Plan your own trip",
+    "map": "See it on the map",
+    "photo": "Sunset on Cu Vơ peak"
   },
-  "journey": {
-    "title": "Ready to set out",
-    "lead": "No account needed. The places you save and the trips you plan are kept in this browser.",
-    "plan": {
-      "title": "Plan a trip",
-      "body": "Choose a region, a budget and how many hours you have. The planner suggests stops in the order you will walk them.",
-      "cta": "Start planning"
-    },
-    "eat": {
-      "title": "Find places to eat",
-      "body": "Filter by region, type of place, price, vegetarian or spicy.",
-      "cta": "See places to eat"
-    },
-    "map": {
-      "title": "Use the map",
-      "body": "Every place on one map, with your position if you allow it.",
-      "cta": "Open the map"
-    },
-    "gettingThere": "Getting to Quảng Trị",
-    "air": "By air: Đồng Hới airport, close to Phong Nha and Nhật Lệ beach.",
-    "rail": "By rail: the Reunification Express stops at Đồng Hới and Đông Hà.",
-    "road": "By road: National Route 1 and the Hồ Chí Minh road run through the province from north to south.",
-    "yours": "Yours",
-    "latestTour": "Latest trip: {title}",
-    "favorites": "{count, plural, one {# saved place} other {# saved places}}",
-    "tours": "{count, plural, one {# saved trip} other {# saved trips}}"
-  },
-  "colophon": {
+  "night": {
+    "time": "21:00",
     "slogan": "Travel to remember, return to cherish",
-    "credits": "Photos on this page",
-    "creditsNote": "Temporary photos from Wikimedia Commons, downscaled. Region covers carry their credit on the photo.",
-    "backToTop": "Back to top"
+    "note": "Place photos are compiled by the project team from several sources; usage rights are being verified.",
+    "backToTop": "Back to the start of the day"
+  },
+  "evening": {
+    "time": "19:30",
+    "label": "Twilight",
+    "title": "Where will you sleep tonight?",
+    "lead": "A homestay by the sea, a hotel in town or a guest house in the hills. Call the hosts directly, no middleman.",
+    "all": "All",
+    "filter": "Filter by region",
+    "kinds": {
+      "homestay": "Homestay",
+      "resort": "Resort",
+      "guesthouse": "Guest house",
+      "hotel": "Hotel"
+    },
+    "dining": "Has a restaurant",
+    "call": "Call {phone}",
+    "noPhone": "No phone number yet",
+    "count": "{count, plural, one {# place to stay} other {# places to stay}}",
+    "more": "Show more",
+    "less": "Show less"
   }
 }

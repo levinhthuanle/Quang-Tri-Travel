@@ -4,7 +4,7 @@ import { AppImage } from "@/components/common/app-image";
 import { Badge } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
 import { resolveRestaurantImage } from "@/modules/media/shared";
-import { formatRating, formatVnd } from "@/lib/format";
+import { formatPriceRange, formatRating } from "@/lib/format";
 import type { RestaurantUiMetadata } from "@/lib/api/ui-metadata";
 import type { RestaurantCard as RestaurantCardType } from "@/modules/catalog/shared";
 import { areaName } from "@/modules/areas/shared";
@@ -68,13 +68,15 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
           <Badge>
             {tEnums(`restaurantType.${restaurant.type}`)}
           </Badge>
-          <Badge variant="success">
-            {formatVnd(restaurant.minPrice, locale)} - {formatVnd(restaurant.maxPrice, locale)}
-          </Badge>
-          <Badge>
-            <Clock aria-hidden="true" size={13} />
-            {tCommon("minutes", { count: restaurant.averageMealMinutes })}
-          </Badge>
+          {formatPriceRange(restaurant, locale) ? (
+            <>
+              <Badge variant="success">{formatPriceRange(restaurant, locale)}</Badge>
+              <Badge>
+                <Clock aria-hidden="true" size={13} />
+                {tCommon("minutes", { count: restaurant.averageMealMinutes })}
+              </Badge>
+            </>
+          ) : null}
           {restaurant.isVegetarianFriendly ? (
             <Badge variant="success">
               {t("vegetarian")}

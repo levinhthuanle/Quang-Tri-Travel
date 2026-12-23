@@ -100,7 +100,7 @@ Vietnamese is the default language and has no URL prefix; English lives under `/
 
 `python -m app.cli seed` loads **demo data for Quảng Trị** (`backend/app/seed/quang_tri.json`):
 
-- 8 real tourism areas with Wikimedia Commons cover photos (credits in `frontend/public/images/areas/CREDITS.md`).
+- 11 real tourism areas (5 in former Quảng Trị plus Lao Bảo, Hải Lăng, Mỹ Thủy, and 3 in former Quảng Bình) with cover photos (credits in `frontend/public/images/areas/CREDITS.md`).
 - 21 **fictional** restaurants serving real local specialties, flagged `isDemo = true`. Never present them as real businesses.
 - Demo users, reviews, favorites and saved tours.
 

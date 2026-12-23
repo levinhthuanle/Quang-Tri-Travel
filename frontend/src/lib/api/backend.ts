@@ -3,6 +3,9 @@ import { apiGet, apiGetOrNull } from "./server";
 import { withFoodTourUiMetadata, withRestaurantUiMetadata } from "./ui-metadata";
 import type {
   ActiveArea,
+  PlaceCard,
+  PlaceDetail,
+  StayCard,
   FavoriteEntry,
   HomePayload,
   Paginated,
@@ -26,6 +29,11 @@ export const backend = {
   me: cache(async () => (await apiGet<{ user: SafeUser }>("/auth/me")).user),
   home: cache(() => apiGet<HomePayload>("/home")),
   areas: cache(() => apiGet<ActiveArea[]>("/areas")),
+  places: {
+    list: cache((area?: string) => apiGet<PlaceCard[]>("/places", area ? { area } : undefined)),
+    get: cache((slug: string) => apiGetOrNull<PlaceDetail>(`/places/${encodeURIComponent(slug)}`))
+  },
+  stays: cache(() => apiGet<StayCard[]>("/stays")),
   restaurants: {
     list: async (params: RestaurantListParams) => {
       const page = await apiGet<Paginated<RestaurantCard>>("/restaurants", params);
@@ -36,7 +44,10 @@ export const backend = {
     ),
     get: cache(async (slug: string) => {
       const restaurant = await apiGetOrNull<RestaurantDetail>(`/restaurants/${encodeURIComponent(slug)}`);
-      return restaurant ? withRestaurantUiMetadata(restaurant) : null;
+      if (!restaurant) return null;
+      // No photo of the place yet: its first menu page is a truer cover than a generic food illustration.
+      const cover = restaurant.images.length > 0 ? restaurant.images : (restaurant.menuImages ?? []).slice(0, 1);
+      return { ...withRestaurantUiMetadata({ ...restaurant, images: cover }), images: restaurant.images };
     })
   },
   favorites: cache(() => apiGet<FavoriteEntry[]>("/favorites")),

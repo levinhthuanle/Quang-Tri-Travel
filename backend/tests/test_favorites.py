@@ -30,7 +30,7 @@ def test_list_favorites_shape_and_order(db):
     restaurant = item["restaurant"]
     assert set(restaurant) == {
         "id", "name", "slug", "description", "minPrice", "maxPrice", "ratingAverage", "averageMealMinutes",
-        "area", "images", "tags",
+        "hasPriceInfo", "area", "images", "tags",
     }  # fmt: skip
     assert set(restaurant["area"]) == {
         "id", "slug", "nameVi", "nameEn", "coverImageUrl", "coverImageAlt", "coverImageCredit",
