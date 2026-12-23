@@ -89,7 +89,7 @@ export async function Dusk({
           className="object-cover opacity-25 mix-blend-multiply"
           fill
           quality={60}
-          sizes="100vw"
+          sizes="60vw"
           src="/images/day/dusk-cu-vo.jpg"
         />
       </div>

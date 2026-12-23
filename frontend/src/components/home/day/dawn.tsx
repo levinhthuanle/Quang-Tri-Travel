@@ -22,7 +22,7 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
               className="object-cover"
               fill
               priority
-              quality={75}
+              quality={85}
               sizes="100vw"
               src="/images/day/dawn-hero.jpg"
             />
