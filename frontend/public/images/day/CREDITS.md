@@ -5,5 +5,5 @@ From the owner's data (`Data/Du lich/Hinh anh cac dia danh/`), resized to max 20
 
 | File | Place | Original |
 | --- | --- | --- |
-| dawn-rao-quan.jpg | Hồ Rào Quán (Cây cô đơn) | data_clean/images/places/cay-co-don-ho-rao-quan/02.jpg |
+| dawn-hero.jpg | Fishing village at sunrise (owner's photo, location to confirm) | data_clean/Background/Hero.jpg (6127 px, resized to 2560 px) |
 | dusk-cu-vo.jpg | Đỉnh Cu Vơ | data_clean/images/places/dinh-cu-vo/01.jpg |

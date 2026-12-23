@@ -24,7 +24,7 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
               priority
               quality={75}
               sizes="100vw"
-              src="/images/day/dawn-rao-quan.jpg"
+              src="/images/day/dawn-hero.jpg"
             />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(28_37_48/0.45)_0%,rgb(28_37_48/0)_30%,rgb(28_37_48/0.1)_55%,rgb(28_37_48/0.7)_100%)]" />
