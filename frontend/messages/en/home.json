@@ -109,6 +109,8 @@
     "noPhone": "No phone number yet",
     "count": "{count, plural, one {# place to stay} other {# places to stay}}",
     "more": "Show more",
-    "less": "Show less"
+    "less": "Show less",
+    "maps": "See on Google Maps",
+    "mapsLabel": "Open {name} on Google Maps (new tab)"
   }
 }

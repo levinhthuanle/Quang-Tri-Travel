@@ -31,7 +31,8 @@ export async function Evening({ stays }: { stays: StayCard[] }) {
       kind: kindOf(stay.name),
       phone: stay.phones[0] ?? null,
       dining: stay.services.includes("dining"),
-      image: stay.image
+      image: stay.image,
+      mapsUrl: googleMapsUrl(stay)
     }))
     // Places with a photo first, then homestays before resorts, guest houses and hotels.
     .sort((a, b) => Number(!a.image) - Number(!b.image) || KIND_ORDER.indexOf(a.kind) - KIND_ORDER.indexOf(b.kind));
@@ -76,11 +77,22 @@ export async function Evening({ stays }: { stays: StayCard[] }) {
             call: t("call", { phone: "{phone}" }),
             noPhone: t("noPhone"),
             more: t("more"),
-            less: t("less")
+            less: t("less"),
+            maps: t("maps"),
+            mapsLabel: t("mapsLabel", { name: "{name}" })
           }}
           stays={views}
         />
       </div>
     </section>
   );
+}
+
+/** Google Maps at the exact coordinates of the record (names alone are often too generic); name + address otherwise. */
+function googleMapsUrl(stay: StayCard) {
+  const query =
+    stay.latitude != null && stay.longitude != null
+      ? `${stay.latitude},${stay.longitude}`
+      : [stay.name, stay.address, "Quảng Trị"].filter(Boolean).join(", ");
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

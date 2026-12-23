@@ -109,6 +109,8 @@
     "noPhone": "Chưa có số điện thoại",
     "count": "{count, plural, other {# nơi nghỉ}}",
     "more": "Xem thêm",
-    "less": "Thu gọn"
+    "less": "Thu gọn",
+    "maps": "Xem trên Google Maps",
+    "mapsLabel": "Mở {name} trên Google Maps (tab mới)"
   }
 }

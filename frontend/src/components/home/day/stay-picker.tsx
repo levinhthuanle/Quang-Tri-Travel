@@ -2,7 +2,7 @@
 
 import { useGSAP } from "@gsap/react";
 import gsap from "gsap";
-import { Phone, UtensilsCrossed } from "lucide-react";
+import { MapPin, Phone, UtensilsCrossed } from "lucide-react";
 import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -17,6 +17,7 @@ export type StayView = {
   phone: string | null;
   dining: boolean;
   image: { url: string; alt: string } | null;
+  mapsUrl: string;
 };
 
 type Labels = {
@@ -28,6 +29,8 @@ type Labels = {
   noPhone: string;
   more: string;
   less: string;
+  maps: string;
+  mapsLabel: string;
 };
 
 const FIRST = 10;
@@ -128,11 +131,17 @@ export function StayPicker({
 function StayCardBody({ stay, labels }: { stay: StayView; labels: Labels }) {
   return (
     <>
-      <div className="relative aspect-[3/2] bg-[#353a8a]">
+      <a
+        aria-label={labels.mapsLabel.replace("{name}", stay.name)}
+        className="group relative block aspect-[3/2] overflow-hidden bg-[#353a8a]"
+        href={stay.mapsUrl}
+        rel="noopener noreferrer"
+        target="_blank"
+      >
         {stay.image ? (
           <Image
             alt={stay.image.alt}
-            className="object-cover"
+            className="object-cover transition-transform duration-500 group-hover:scale-105"
             fill
             sizes="(min-width: 1024px) 22vw, (min-width: 640px) 36vw, 90vw"
             src={stay.image.url}
@@ -141,11 +150,29 @@ function StayCardBody({ stay, labels }: { stay: StayView; labels: Labels }) {
         <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold text-[var(--d-ink)]">
           {labels.kinds[stay.kind]}
         </span>
-      </div>
+      </a>
       <div className="p-4">
         <p className="text-xs text-white/70">{stay.areaName}</p>
-        <h3 className="d-title mt-1 text-xl leading-snug">{stay.name}</h3>
+        <h3 className="d-title mt-1 text-xl leading-snug">
+          <a
+            className="underline-offset-4 hover:underline"
+            href={stay.mapsUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            {stay.name}
+          </a>
+        </h3>
         <p className="mt-1 line-clamp-1 text-sm text-white/75">{stay.address}</p>
+        <a
+          className="mt-2 inline-flex items-center gap-1.5 text-xs font-semibold text-white underline-offset-4 hover:underline"
+          href={stay.mapsUrl}
+          rel="noopener noreferrer"
+          target="_blank"
+        >
+          <MapPin aria-hidden="true" size={13} />
+          {labels.maps}
+        </a>
         {stay.dining ? (
           <p className="mt-2 flex items-center gap-1.5 text-xs text-white/80">
             <UtensilsCrossed aria-hidden="true" size={13} />
