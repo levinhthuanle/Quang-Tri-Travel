@@ -65,6 +65,20 @@ def _description(name: str, category: str, area: Area) -> str:
     return f"{LABEL_BY_CATEGORY[category]} ở {area.name_vi}. Thông tin chi tiết đang được cập nhật."
 
 
+def _sharpest_first(root: Path, images: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Many source photos are small web images; the cover (first image) should be the one with the most pixels."""
+    from PIL import Image
+
+    def pixels(img: dict[str, Any]) -> int:
+        try:
+            with Image.open(root / img["file"]) as im:
+                return im.width * im.height
+        except OSError:
+            return 0
+
+    return sorted(images, key=pixels, reverse=True)
+
+
 def import_catalog(db: Session, directory: str | None = None) -> dict[str, Any]:
     root = catalog_root(directory)
     load = lambda name: json.loads((root / "catalog" / f"{name}.json").read_text(encoding="utf-8"))  # noqa: E731
@@ -92,7 +106,7 @@ def import_catalog(db: Session, directory: str | None = None) -> dict[str, Any]:
         place.is_active, place.is_demo = True, False
         place.images = [
             PlaceImage(url=media_url(img["file"]), alt=f"{record['nameVi']}, ảnh {i + 1}", sort_order=i)
-            for i, img in enumerate(record.get("images", []))
+            for i, img in enumerate(_sharpest_first(root, record.get("images", [])))
         ]
         summary["places"] += 1
         summary["created"] += created
@@ -112,7 +126,7 @@ def import_catalog(db: Session, directory: str | None = None) -> dict[str, Any]:
         stay.is_active, stay.is_demo = True, False
         stay.images = [
             StayImage(url=media_url(img["file"]), alt=f"{record['nameVi']}, ảnh {i + 1}", sort_order=i)
-            for i, img in enumerate(record.get("images", []))
+            for i, img in enumerate(_sharpest_first(root, record.get("images", [])))
         ]
         stays_by_slug[record["slug"]] = stay
         summary["stays"] += 1

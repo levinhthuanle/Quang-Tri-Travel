@@ -90,8 +90,8 @@ def find_catalog_image(path: str) -> Path | None:
 
 # Resized WebP copies of catalog images, made on first request and kept on disk (the originals are phone photos of
 # 0.5–7 MB). Widths are snapped to a fixed set so the cache stays bounded whatever a client asks for.
-CATALOG_WIDTHS = (256, 384, 640, 828, 1080, 1600)
-CATALOG_QUALITY = 72
+CATALOG_WIDTHS = (256, 384, 640, 828, 1080, 1600, 1920)
+CATALOG_QUALITY = 82
 
 
 def snap_width(width: int) -> int:
@@ -105,7 +105,7 @@ def resized_catalog_image(source: Path, width: int) -> Path:
 
     width = snap_width(width)
     root = catalog_images_root()
-    key = hashlib.sha256(f"{source.relative_to(root)}|{source.stat().st_mtime_ns}|{width}".encode()).hexdigest()[:32]
+    key = hashlib.sha256(f"{source.relative_to(root)}|{source.stat().st_mtime_ns}|{width}|q{CATALOG_QUALITY}".encode()).hexdigest()[:32]
     cache_dir = Path(get_settings().media_cache_dir)
     if not cache_dir.is_absolute():
         cache_dir = BACKEND_ROOT / cache_dir

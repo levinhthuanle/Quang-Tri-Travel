@@ -57,7 +57,7 @@ export function TripPicker({ days, labels }: { days: TripDay[]; labels: { choice
                   <span className="flex items-center gap-3">
                     <span className="d-hour w-12 shrink-0 text-lg text-white/80">{stop.time}</span>
                     <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-white/20">
-                      {stop.image ? <Image alt="" className="object-cover" fill sizes="48px" src={stop.image.url} /> : null}
+                      {stop.image ? <Image alt="" className="object-cover" fill sizes="96px" src={stop.image.url} /> : null}
                     </span>
                     <span className={cn("text-sm leading-5", stop.kind === "meal" && "italic")}>{stop.name}</span>
                   </span>

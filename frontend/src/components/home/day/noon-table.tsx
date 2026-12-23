@@ -94,7 +94,7 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
                     <Link className="group block" href={{ pathname: "/restaurants/[slug]", params: { slug: place.slug } }} prefetch={false}>
                       <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-white/60">
                         {place.image ? (
-                          <Image alt={place.image.alt} className="object-cover transition-transform duration-500 group-hover:scale-105" fill sizes="(min-width: 640px) 16vw, 45vw" src={place.image.url} />
+                          <Image alt={place.image.alt} className="object-cover transition-transform duration-500 group-hover:scale-105" fill sizes="(min-width: 640px) 24vw, 60vw" src={place.image.url} />
                         ) : null}
                       </span>
                       <span className="mt-2 block text-sm font-semibold leading-5">{place.name}</span>

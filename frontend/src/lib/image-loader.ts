@@ -7,7 +7,7 @@
 type LoaderProps = { src: string; width: number; quality?: number };
 
 /** Must match next.config.ts `images.qualities`; the optimizer rejects any other value with a 400. */
-const QUALITIES = [40, 60, 75];
+const QUALITIES = [40, 60, 75, 85];
 const snapQuality = (q = 75) => QUALITIES.reduce((best, x) => (Math.abs(x - q) < Math.abs(best - q) ? x : best));
 
 export default function imageLoader({ src, width, quality }: LoaderProps): string {

@@ -47,7 +47,7 @@ export async function Dusk({
     <section aria-labelledby="dusk-title" className="day-dusk relative isolate overflow-hidden px-[var(--d-gutter)] py-20 md:py-28" data-hour="dusk" id="chieu">
       {/* The sunset itself, under the dusk sky: present but quiet, so the trip stays readable. */}
       <div aria-hidden="true" className="absolute inset-0 -z-10">
-        <Image alt="" className="object-cover opacity-30 mix-blend-soft-light" fill quality={50} sizes="100vw" src="/images/day/dusk-cu-vo.jpg" />
+        <Image alt="" className="object-cover opacity-30 mix-blend-soft-light" fill quality={60} sizes="100vw" src="/images/day/dusk-cu-vo.jpg" />
       </div>
       <div className="max-w-5xl" data-reveal>
         <p className="flex items-baseline gap-3">

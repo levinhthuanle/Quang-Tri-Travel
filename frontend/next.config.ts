@@ -12,7 +12,7 @@ const nextConfig: NextConfig = {
     // WebP only: AVIF is ~10x slower to encode on demand (1–4 s per photo on the server), which made a cold homepage
     // wait tens of seconds for its images. Qualities must be allow-listed in Next 16, otherwise 75 is used.
     formats: ["image/webp"],
-    qualities: [40, 60, 75],
+    qualities: [40, 60, 75, 85],
     // No 2048/3840 variants: full-bleed photos at 1920 px are sharp enough and a third of the bytes.
     deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
     minimumCacheTTL: 2592000,

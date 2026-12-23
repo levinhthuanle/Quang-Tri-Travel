@@ -17,7 +17,7 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
       <div className="relative isolate flex min-h-[92svh] flex-col overflow-hidden text-white">
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute inset-x-0 -top-[6%] h-[112%]" data-drift>
-            <Image alt={t("photo")} className="object-cover" fill priority quality={60} sizes="100vw" src="/images/day/dawn-rao-quan.jpg" />
+            <Image alt={t("photo")} className="object-cover" fill priority quality={75} sizes="100vw" src="/images/day/dawn-rao-quan.jpg" />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(28_37_48/0.45)_0%,rgb(28_37_48/0)_30%,rgb(28_37_48/0.1)_55%,rgb(28_37_48/0.7)_100%)]" />
         </div>
@@ -76,7 +76,7 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
                         alt={place.image.alt}
                         className="object-cover transition-transform duration-700 group-hover:scale-105"
                         fill
-                        sizes="(min-width: 1024px) 23vw, (min-width: 640px) 44vw, 72vw"
+                        sizes="(min-width: 1024px) 42vw, (min-width: 640px) 80vw, 130vw"
                         src={place.image.url}
                       />
                     ) : null}

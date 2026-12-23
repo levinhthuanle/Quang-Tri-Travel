@@ -38,7 +38,7 @@ export default async function PlaceDetailPage({ params }: Props) {
         <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.65] shadow-panel">
           {cover ? (
             <div className="relative aspect-[16/9] max-h-[520px] w-full">
-              <Image alt={cover.alt} className="object-cover" fill priority sizes="(min-width: 1280px) 1100px, 100vw" src={cover.url} />
+              <Image alt={cover.alt} className="object-cover" fill priority quality={75} sizes="(min-width: 1280px) 1200px, 100vw" src={cover.url} />
             </div>
           ) : null}
           <div className="p-5 md:p-8">
@@ -83,7 +83,7 @@ export default async function PlaceDetailPage({ params }: Props) {
                 <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
                   {rest.map((image) => (
                     <li className="relative aspect-[4/3] overflow-hidden rounded-app" key={image.url}>
-                      <Image alt={image.alt} className="object-cover" fill sizes="(min-width: 768px) 22vw, 45vw" src={image.url} />
+                      <Image alt={image.alt} className="object-cover" fill sizes="(min-width: 768px) 30vw, 60vw" src={image.url} />
                     </li>
                   ))}
                 </ul>
