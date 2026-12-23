@@ -219,3 +219,39 @@ export type HomePayload = {
   mapPins: Array<{ latitude: number; longitude: number }>;
   personal: PersonalBoard | null;
 };
+
+/** GET /api/places (real tourist sites, data_clean import). */
+export type PlaceCard = {
+  slug: string;
+  nameVi: string;
+  nameEn: string | null;
+  subtitleVi: string | null;
+  excerptVi: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  area: AreaSummary;
+  image: { url: string; alt: string } | null;
+  imageCount: number;
+  isDemo: boolean;
+};
+
+export type StayCard = {
+  slug: string;
+  name: string;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  phones: string[];
+  services: string[];
+  area: AreaSummary;
+  image: { url: string; alt: string } | null;
+  isDemo: boolean;
+};
+
+export type PlaceDetail = PlaceCard & {
+  code: string | null;
+  descriptionVi: string;
+  images: Array<{ url: string; alt: string }>;
+  nearbyStays: StayCard[];
+};

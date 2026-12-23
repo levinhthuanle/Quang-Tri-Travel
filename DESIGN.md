@@ -111,6 +111,12 @@ components:
     rounded: "{rounded.none}"
     padding: "24px"
 ---
+> **Superseded on 2026-12-23.** The homepage no longer uses the "Sơn mài" world below. It is now "Một ngày ở
+> Quảng Trị": one day from dawn to night (06:00 where to go, 11:30 what to eat, 17:30 plan, 21:00 close), a scroll-driven
+> sky (GSAP ScrollTrigger), real places and places to eat. Code: `frontend/src/components/home/day/` (tokens in
+> `day.css`). This file is kept as a record until the new system is documented.
+
+
 
 # Design System: Về Quảng Trị
 

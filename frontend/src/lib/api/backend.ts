@@ -3,6 +3,8 @@ import { apiGet, apiGetOrNull } from "./server";
 import { withFoodTourUiMetadata, withRestaurantUiMetadata } from "./ui-metadata";
 import type {
   ActiveArea,
+  PlaceCard,
+  PlaceDetail,
   FavoriteEntry,
   HomePayload,
   Paginated,
@@ -26,6 +28,10 @@ export const backend = {
   me: cache(async () => (await apiGet<{ user: SafeUser }>("/auth/me")).user),
   home: cache(() => apiGet<HomePayload>("/home")),
   areas: cache(() => apiGet<ActiveArea[]>("/areas")),
+  places: {
+    list: cache((area?: string) => apiGet<PlaceCard[]>("/places", area ? { area } : undefined)),
+    get: cache((slug: string) => apiGetOrNull<PlaceDetail>(`/places/${encodeURIComponent(slug)}`))
+  },
   restaurants: {
     list: async (params: RestaurantListParams) => {
       const page = await apiGet<Paginated<RestaurantCard>>("/restaurants", params);

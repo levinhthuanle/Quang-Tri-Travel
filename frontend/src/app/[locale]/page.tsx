@@ -1,64 +1,58 @@
-import { getLocale, getTranslations } from "next-intl/server";
-import { Atlas } from "@/components/home/editorial/atlas";
-import { Chronicle } from "@/components/home/editorial/chronicle";
-import { Colophon } from "@/components/home/editorial/colophon";
-import { FoldingScreen } from "@/components/home/editorial/folding-screen";
-import { Hero } from "@/components/home/editorial/hero";
-import { Journey } from "@/components/home/editorial/journey";
-import { Land } from "@/components/home/editorial/land";
-import { People } from "@/components/home/editorial/people";
-import "@/components/home/editorial/lacquer.css";
-import type { AppLocale } from "@/i18n/routing";
+import { getTranslations } from "next-intl/server";
+import { Dawn } from "@/components/home/day/dawn";
+import { DayMotion } from "@/components/home/day/day-motion";
+import { Dusk } from "@/components/home/day/dusk";
+import { Night } from "@/components/home/day/night";
+import { Noon } from "@/components/home/day/noon";
+import "@/components/home/day/day.css";
+import { backend } from "@/lib/api/backend";
+import type { AreaSummary, RestaurantCard } from "@/lib/api/types";
 import { getCurrentUser } from "@/modules/identity";
-import { getAreaCards, getHeroArea, isShowingDemoData } from "@/modules/home";
-
+import { isShowingDemoData } from "@/modules/home";
+import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
 
 /**
- * The homepage as one journey across Quảng Trị, from the mountains to the sea ("Sơn mài" redesign, 2026-12-14):
- * opening frame, 01 the land, 02 the regions, 03 memory, 04 people, 05 the atlas, 06 set out, closing frame.
- * Open to everyone (guest mode). All data comes from one GET /api/home call (memoized), plus the visitor's session.
+ * The homepage as one day in Quảng Trị (redesign 2026-12-23): 06:00 where to go, 11:30 what to eat, 17:30 plan the
+ * trip, 21:00 close. Real data only for places and places to eat (GET /api/places, /api/restaurants).
  */
-const CLOSING_SEAS = ["dong-hoi-nhat-le", "cua-viet-gio-linh", "vung-chua-dao-yen"];
-
 export default async function HomePage() {
-  const locale = (await getLocale()) as AppLocale;
-  const [tNav, user, hero, areas, showDemoData] = await Promise.all([
-    getTranslations("nav"),
+  const foodAreas = [...new Set<string>([...DISHES.map((d) => d.area), ...TRIP_DAYS.map((d) => d.area)])];
+  const [tDawn, tNoon, tDusk, tNight, user, places, showDemoData, ...menus] = await Promise.all([
+    getTranslations("home.dawn"),
+    getTranslations("home.noon"),
+    getTranslations("home.dusk"),
+    getTranslations("home.night"),
     getCurrentUser(),
-    getHeroArea(locale),
-    getAreaCards(locale),
-    isShowingDemoData()
+    backend.places.list(),
+    isShowingDemoData(),
+    ...foodAreas.map((area) => backend.restaurants.list({ area, limit: 48 }))
   ]);
-  const isSignedIn = Boolean(user && !user.isGuest);
-  // The journey ends at the sea; never repeat the day's hero photograph.
-  const closingArea = CLOSING_SEAS.map((slug) => areas.find((area) => area.slug === slug)).find(
-    (area) => area && area.slug !== hero?.slug
+
+  // Real places to eat first: the demo restaurants are fictional and only fill the trip planner for now.
+  const restaurantsByArea: Record<string, RestaurantCard[]> = Object.fromEntries(
+    foodAreas.map((area, i) => [area, menus[i].items.filter((r) => !r.isDemo)])
   );
+  const bySlug = new Map(places.map((place) => [place.slug, place]));
+  const areas = new Map<string, AreaSummary>(places.map((place) => [place.area.slug, place.area]));
+  const dawnPlaces = DAWN_PLACES.flatMap((slug) => {
+    const place = bySlug.get(slug);
+    return place?.image ? [place] : [];
+  });
+  const clock = {
+    dawn: { time: tDawn("time"), label: tDawn("label") },
+    noon: { time: tNoon("time"), label: tNoon("label") },
+    dusk: { time: tDusk("time"), label: tDusk("label") },
+    night: { time: tNight("time"), label: "" }
+  };
 
   return (
-    <div className="lacquer min-h-screen">
-      <a
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-[var(--sm-ivory)] focus:px-4 focus:py-2 focus:text-[var(--sm-ink)]"
-        href="#dai-dat"
-      >
-        {tNav("skipToContent")}
-      </a>
-
-      <Hero areas={areas} hero={hero} isSignedIn={isSignedIn} showProfile={Boolean(user)} />
-
+    <DayMotion clock={clock}>
+      <Dawn isSignedIn={Boolean(user && !user.isGuest)} places={dawnPlaces} />
       <main id="main-content">
-        <Land caveArea={areas.find((area) => area.slug === "phong-nha-ke-bang")} />
-        <FoldingScreen areas={areas} />
-        <Chronicle areas={areas} />
-        <People />
-        <Atlas areas={areas} />
-        <Journey />
+        <Noon restaurantsByArea={restaurantsByArea} />
+        <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />
       </main>
-
-      <Colophon
-        closing={closingArea ? { src: closingArea.image.src, credit: closingArea.image.credit } : null}
-        showDemoNote={showDemoData}
-      />
-    </div>
+      <Night showDemoNote={showDemoData} />
+    </DayMotion>
   );
 }

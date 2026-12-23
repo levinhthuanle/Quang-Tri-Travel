@@ -51,5 +51,18 @@
     "phone": "Điện thoại",
     "menuPhotos": "Ảnh menu",
     "menuPhotosNote": "Ảnh chụp menu do quán cung cấp. Giá có thể đã thay đổi."
+  },
+  "place": {
+    "back": "Về trang chủ",
+    "photos": "Ảnh",
+    "about": "Giới thiệu",
+    "address": "Địa chỉ",
+    "area": "Vị trí",
+    "openMap": "Mở trên bản đồ",
+    "stays": "Nơi lưu trú gần đây",
+    "call": "Gọi",
+    "notFound": "Không tìm thấy địa điểm",
+    "noDescription": "Chưa có bài giới thiệu cho địa điểm này.",
+    "rights": "Ảnh do nhóm dự án tổng hợp; quyền sử dụng đang được xác minh."
   }
 }
