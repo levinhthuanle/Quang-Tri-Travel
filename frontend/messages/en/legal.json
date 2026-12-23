@@ -1,0 +1,112 @@
+{
+  "footer": {
+    "label": "Footer",
+    "about": "Discover places, local food and stays, and plan your trip to Quảng Trị.",
+    "explore": "Explore",
+    "areas": "Areas",
+    "yours": "Yours",
+    "contact": "Contact",
+    "places": "Places",
+    "restaurants": "Food",
+    "map": "Map",
+    "planner": "Trip planner",
+    "samples": "Sample trips",
+    "trips": "Saved trips",
+    "favorites": "Favorites",
+    "email": "Email",
+    "phone": "Phone / Zalo",
+    "social": "Social media",
+    "pending": "Coming soon",
+    "report": "Report wrong information",
+    "reportHint": "A place closed, a wrong address or a wrong photo? Tell us.",
+    "copyright": "© {year} {brand}",
+    "privacy": "Privacy",
+    "terms": "Terms of use",
+    "credits": "Photo credits",
+    "osm": "Map © OpenStreetMap contributors"
+  },
+  "page": {
+    "draft": "Summary, still being finalised. Last updated: {date}.",
+    "contactPending": "Official contact channels are coming soon."
+  },
+  "privacy": {
+    "metaTitle": "Privacy",
+    "title": "Privacy",
+    "lead": "Về Quảng Trị works without an account. We only keep what the site needs to remember your choices.",
+    "sections": [
+      {
+        "title": "What is stored",
+        "items": [
+          "Session cookie (vqt_session): the site creates an anonymous guest id to keep your favorites and saved trips, for up to 365 days. With an account, a sign-in lasts 7 days.",
+          "Language cookie (NEXT_LOCALE), only when you switch language.",
+          "In your browser (localStorage): background music on/off and volume.",
+          "On our server: favorites and saved trips linked to the guest id or account. If you register: email, name and a hashed password."
+        ]
+      },
+      {
+        "title": "What we don't do",
+        "items": [
+          "No ads, no third-party analytics or tracking.",
+          "We don't sell or share your data for marketing."
+        ]
+      },
+      {
+        "title": "Outside services",
+        "items": [
+          "Maps load tiles from OpenStreetMap servers, so OpenStreetMap sees your IP address when you view a map.",
+          "\"Open in Google Maps\" links only open Google Maps when you click them."
+        ]
+      },
+      {
+        "title": "Your rights",
+        "items": [
+          "Clear your browser cookies to remove the guest id; favorites and trips linked to it will no longer be reachable.",
+          "You can ask to see or delete your account data through the contact channels in the footer."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "metaTitle": "Terms of use",
+    "title": "Terms of use",
+    "lead": "Về Quảng Trị is a travel information site. By using it you agree to the following.",
+    "sections": [
+      {
+        "title": "Information for reference",
+        "items": [
+          "Details of places, food and stays are compiled and may have changed. Check opening hours, prices and directions before you go.",
+          "Trips from the planner are suggestions; times and distances are estimates."
+        ]
+      },
+      {
+        "title": "Your content",
+        "items": [
+          "Reviews and feedback must be honest, not abusive and not advertising. We may hide content that breaks these rules.",
+          "You are responsible for what you post."
+        ]
+      },
+      {
+        "title": "Photos",
+        "items": [
+          "Photos belong to their authors. See Photo credits for sources and how to reach us if you are an author."
+        ]
+      },
+      {
+        "title": "Changes",
+        "items": [
+          "These terms may be updated; the date at the top of the page shows the last update."
+        ]
+      }
+    ]
+  },
+  "credits": {
+    "metaTitle": "Photo credits",
+    "title": "Photo credits",
+    "lead": "Photos on Về Quảng Trị were gathered by the team from their own photos, photos sent by locals and food places, and the news and travel sites below. Usage rights for some photos are still being verified.",
+    "sourcesTitle": "Sources of place photos",
+    "mapTitle": "Map",
+    "map": "Map data © OpenStreetMap contributors, licensed under ODbL.",
+    "authorTitle": "Is one of these photos yours?",
+    "author": "Contact us through the channels in the footer. We will credit you or remove the photo, as you prefer."
+  }
+}

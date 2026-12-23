@@ -34,7 +34,7 @@ describe("sitemap", () => {
       throw new Error("ECONNREFUSED");
     };
     const sitemap = await buildSitemap({ placeSlugs: failing, restaurantSlugs: failing }, base);
-    expect(sitemap).toHaveLength(10);
+    expect(sitemap).toHaveLength(16); // 8 static pages × 2 locales
     expect(warn).toHaveBeenCalled();
     warn.mockRestore();
   });

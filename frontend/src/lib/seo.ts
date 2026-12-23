@@ -14,12 +14,15 @@ export type SitemapSource = {
   restaurantSlugs: () => Promise<string[]>;
 };
 
-const STATIC_PAGES: ReadonlyArray<{ href: Href; priority: number; changeFrequency: "daily" | "weekly" }> = [
+const STATIC_PAGES: ReadonlyArray<{ href: Href; priority: number; changeFrequency: "daily" | "weekly" | "monthly" }> = [
   { href: "/", priority: 1, changeFrequency: "daily" },
   { href: "/places", priority: 0.9, changeFrequency: "weekly" },
   { href: "/restaurants", priority: 0.9, changeFrequency: "weekly" },
   { href: "/map", priority: 0.7, changeFrequency: "weekly" },
-  { href: "/tour-generator", priority: 0.7, changeFrequency: "weekly" }
+  { href: "/tour-generator", priority: 0.7, changeFrequency: "weekly" },
+  { href: "/photo-credits", priority: 0.2, changeFrequency: "monthly" },
+  { href: "/privacy", priority: 0.1, changeFrequency: "monthly" },
+  { href: "/terms", priority: 0.1, changeFrequency: "monthly" }
 ];
 
 /** Pages search engines should not index (account, staff, API); listed for every locale's public path. */

@@ -12,6 +12,7 @@ import { ClientMessages, type ExtraClientNamespace } from "@/i18n/client-message
 import { Link } from "@/i18n/navigation";
 import type { AppLocale, StaticPathname } from "@/i18n/routing";
 import { getCurrentUser } from "@/modules/identity";
+import { SiteFooter } from "@/components/layout/site-footer";
 import { cn } from "@/lib/utils";
 
 type AppShellProps = {
@@ -76,7 +77,7 @@ export async function AppShell({ children, className, clientNamespaces = [] }: A
           />
           <main
             className={cn(
-              "px-4 pb-[calc(11.5rem+env(safe-area-inset-bottom))] pt-4 sm:pb-[calc(6.5rem+env(safe-area-inset-bottom))] md:px-6 md:pb-10 lg:px-8",
+              "px-4 pb-10 pt-4 md:px-6 lg:px-8",
               "lg:pt-8",
               className
             )}
@@ -84,6 +85,7 @@ export async function AppShell({ children, className, clientNamespaces = [] }: A
           >
             {clientNamespaces.length > 0 ? <ClientMessages extra={clientNamespaces}>{children}</ClientMessages> : children}
           </main>
+          <SiteFooter className="mb-[calc(11.5rem+env(safe-area-inset-bottom))] sm:mb-[calc(6.5rem+env(safe-area-inset-bottom))] md:mb-0" />
         </div>
       </div>
 

@@ -18,6 +18,7 @@ import vi_reviews from "./vi/reviews.json";
 import vi_admin from "./vi/admin.json";
 import vi_music from "./vi/music.json";
 import vi_enums from "./vi/enums.json";
+import vi_legal from "./vi/legal.json";
 import en_common from "./en/common.json";
 import en_meta from "./en/meta.json";
 import en_nav from "./en/nav.json";
@@ -34,6 +35,7 @@ import en_reviews from "./en/reviews.json";
 import en_admin from "./en/admin.json";
 import en_music from "./en/music.json";
 import en_enums from "./en/enums.json";
+import en_legal from "./en/legal.json";
 
 export const viMessages = {
   common: vi_common,
@@ -51,7 +53,8 @@ export const viMessages = {
   reviews: vi_reviews,
   admin: vi_admin,
   music: vi_music,
-  enums: vi_enums
+  enums: vi_enums,
+  legal: vi_legal
 };
 
 export type Messages = typeof viMessages;
@@ -73,7 +76,8 @@ export const enMessages: Record<keyof Messages, unknown> = {
   reviews: en_reviews,
   admin: en_admin,
   music: en_music,
-  enums: en_enums
+  enums: en_enums,
+  legal: en_legal
 };
 
 export const NAMESPACES = Object.keys(viMessages) as Array<keyof Messages>;
