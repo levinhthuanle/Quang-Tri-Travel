@@ -5,6 +5,7 @@ import type {
   ActiveArea,
   PlaceCard,
   PlaceDetail,
+  StayCard,
   FavoriteEntry,
   HomePayload,
   Paginated,
@@ -32,6 +33,7 @@ export const backend = {
     list: cache((area?: string) => apiGet<PlaceCard[]>("/places", area ? { area } : undefined)),
     get: cache((slug: string) => apiGetOrNull<PlaceDetail>(`/places/${encodeURIComponent(slug)}`))
   },
+  stays: cache(() => apiGet<StayCard[]>("/stays")),
   restaurants: {
     list: async (params: RestaurantListParams) => {
       const page = await apiGet<Paginated<RestaurantCard>>("/restaurants", params);

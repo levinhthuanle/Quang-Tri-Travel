@@ -8,7 +8,8 @@
     "places": "Quán ăn",
     "map": "Bản đồ",
     "clock": "Giờ trong hành trình",
-    "closeMenu": "Đóng menu"
+    "closeMenu": "Đóng menu",
+    "evening": "Ở đâu"
   },
   "dawn": {
     "time": "06:00",
@@ -87,5 +88,25 @@
     "slogan": "Đi để nhớ, về để thương",
     "note": "Ảnh địa điểm do nhóm dự án tổng hợp từ nhiều nguồn; quyền sử dụng đang được xác minh.",
     "backToTop": "Về đầu ngày"
+  },
+  "evening": {
+    "time": "19:30",
+    "label": "Chạng vạng",
+    "title": "Tối nay ngủ ở đâu?",
+    "lead": "Homestay cạnh biển, khách sạn giữa phố hay nhà nghỉ trên núi. Gọi thẳng cho chủ nhà, không qua trung gian.",
+    "all": "Tất cả",
+    "filter": "Lọc theo vùng",
+    "kinds": {
+      "homestay": "Homestay",
+      "resort": "Resort",
+      "guesthouse": "Nhà nghỉ",
+      "hotel": "Khách sạn"
+    },
+    "dining": "Có nhà hàng",
+    "call": "Gọi {phone}",
+    "noPhone": "Chưa có số điện thoại",
+    "count": "{count, plural, other {# nơi nghỉ}}",
+    "more": "Xem thêm",
+    "less": "Thu gọn"
   }
 }

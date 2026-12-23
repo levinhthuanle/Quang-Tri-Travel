@@ -2,6 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { Dawn } from "@/components/home/day/dawn";
 import { DayMotion } from "@/components/home/day/day-motion";
 import { Dusk } from "@/components/home/day/dusk";
+import { Evening } from "@/components/home/day/evening";
 import { HomeTopBar } from "@/components/home/day/home-top-bar";
 import { Night } from "@/components/home/day/night";
 import { Noon } from "@/components/home/day/noon";
@@ -15,19 +16,21 @@ import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
 
 /**
  * The homepage as one day in Quảng Trị (redesign 2026-12-23): 06:00 where to go, 11:30 what to eat, 17:30 plan the
- * trip, 21:00 close. Real data only for places and places to eat (GET /api/places, /api/restaurants).
+ * trip, 19:30 where to stay, 21:00 close. Real data only for places and places to eat (GET /api/places, /api/restaurants).
  */
 export default async function HomePage() {
   const foodAreas = [...new Set<string>([...DISHES.map((d) => d.area), ...TRIP_DAYS.map((d) => d.area)])];
-  const [tNav, tAppNav, tDawn, tNoon, tDusk, tNight, user, places, showDemoData, ...menus] = await Promise.all([
+  const [tNav, tAppNav, tDawn, tNoon, tDusk, tEvening, tNight, user, places, stays, showDemoData, ...menus] = await Promise.all([
     getTranslations("home.nav"),
     getTranslations("nav"),
     getTranslations("home.dawn"),
     getTranslations("home.noon"),
     getTranslations("home.dusk"),
+    getTranslations("home.evening"),
     getTranslations("home.night"),
     getCurrentUser(),
     backend.places.list(),
+    backend.stays(),
     isShowingDemoData(),
     ...foodAreas.map((area) => backend.restaurants.list({ area, limit: 48 }))
   ]);
@@ -46,6 +49,7 @@ export default async function HomePage() {
     dawn: { time: tDawn("time"), label: tDawn("label") },
     noon: { time: tNoon("time"), label: tNoon("label") },
     dusk: { time: tDusk("time"), label: tDusk("label") },
+    evening: { time: tEvening("time"), label: tEvening("label") },
     night: { time: tNight("time"), label: "" }
   };
 
@@ -62,7 +66,8 @@ export default async function HomePage() {
           sections: [
             { href: "#sang", label: tNav("dawn") },
             { href: "#trua", label: tNav("noon") },
-            { href: "#chieu", label: tNav("dusk") }
+            { href: "#chieu", label: tNav("dusk") },
+            { href: "#toi", label: tNav("evening") }
           ],
           pages: [
             { href: "/restaurants", label: tAppNav("restaurants") },
@@ -77,6 +82,7 @@ export default async function HomePage() {
       <main id="main-content">
         <Noon restaurantsByArea={restaurantsByArea} />
         <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />
+        <Evening stays={stays} />
       </main>
       <Night showDemoNote={showDemoData} />
     </DayMotion>

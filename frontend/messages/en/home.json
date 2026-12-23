@@ -8,7 +8,8 @@
     "places": "Places to eat",
     "map": "Map",
     "clock": "Time of day in the journey",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "evening": "Where to stay"
   },
   "dawn": {
     "time": "06:00",
@@ -87,5 +88,25 @@
     "slogan": "Travel to remember, return to cherish",
     "note": "Place photos are compiled by the project team from several sources; usage rights are being verified.",
     "backToTop": "Back to the start of the day"
+  },
+  "evening": {
+    "time": "19:30",
+    "label": "Twilight",
+    "title": "Where will you sleep tonight?",
+    "lead": "A homestay by the sea, a hotel in town or a guest house in the hills. Call the hosts directly, no middleman.",
+    "all": "All",
+    "filter": "Filter by region",
+    "kinds": {
+      "homestay": "Homestay",
+      "resort": "Resort",
+      "guesthouse": "Guest house",
+      "hotel": "Hotel"
+    },
+    "dining": "Has a restaurant",
+    "call": "Call {phone}",
+    "noPhone": "No phone number yet",
+    "count": "{count, plural, one {# place to stay} other {# places to stay}}",
+    "more": "Show more",
+    "less": "Show less"
   }
 }
