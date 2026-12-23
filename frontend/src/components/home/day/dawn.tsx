@@ -1,15 +1,18 @@
-import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { PlaceCard } from "@/lib/api/types";
+import { PROVINCE_OUTLINE, ROUTE_BOUNDS } from "@/modules/home";
+import { haversineDistanceKm } from "@/modules/routing/shared";
 import { areaName } from "@/modules/areas/shared";
-import { StripControls } from "./strip-controls";
+import { PlaceRoute, type RouteStop } from "./place-route";
 
 /** 06:00 · Where to go. The opening frame (LCP photo, working search) and the places you will pass. */
 export async function Dawn({ places }: { places: PlaceCard[] }) {
   const locale = (await getLocale()) as AppLocale;
   const t = await getTranslations("home.dawn");
+  const route = projectRoute();
+  const stops = buildStops(places, route.project, (area) => areaName(area, locale));
   const searchAction = getPathname({ href: "/restaurants", locale });
 
   return (
@@ -84,52 +87,79 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
         <p className="absolute bottom-2 right-[var(--d-gutter)] text-[11px] text-white/70">{t("photo")}</p>
       </div>
 
-      {places.length > 0 ? (
-        <div className="py-14 md:py-20">
-          <div className="flex items-end justify-between gap-6 px-[var(--d-gutter)]">
-            <div>
-              <h2 className="d-title text-[clamp(2rem,4.2vw,3.5rem)]">{t("placesTitle")}</h2>
-              <p className="mt-1 text-sm text-[var(--d-ink-soft)] md:hidden">{t("placesHint")}</p>
-            </div>
-            <StripControls next={t("stripNext")} previous={t("stripPrevious")} target="dawn-places" />
+      {stops.length > 1 ? (
+        <div className="px-[var(--d-gutter)] py-14 md:py-20">
+          <h2 className="d-title text-[clamp(2rem,4.2vw,3.5rem)]">{t("placesTitle")}</h2>
+          <p className="mt-2 max-w-[52ch] text-base leading-7 text-[var(--d-ink-soft)]">
+            {t("routeLead", { km: stops[stops.length - 1].km })}
+          </p>
+          <div className="mt-6">
+            <PlaceRoute
+              height={route.height}
+              labels={{
+                km: t("routeKm", { km: "{km}" }),
+                open: t("routeOpen"),
+                map: t("allPlaces"),
+                mapLabel: t("routeMapLabel"),
+                hint: t("placesHint")
+              }}
+              outline={route.outline}
+              stops={stops}
+              width={route.width}
+            />
           </div>
-          <ul
-            className="d-strip mt-8 flex gap-4 overflow-x-auto px-[var(--d-gutter)] pb-2"
-            data-reveal
-            id="dawn-places"
+          <Link
+            className="mt-6 inline-block text-sm font-semibold text-[var(--d-sea)] underline underline-offset-4"
+            href="/map"
           >
-            {places.map((place) => (
-              <li className="w-[46vw] shrink-0 sm:w-[30vw] lg:w-[15.5vw]" key={place.slug}>
-                <Link
-                  className="group relative block aspect-[3/4] overflow-hidden rounded-lg bg-black/10"
-                  href={{ pathname: "/places/[slug]", params: { slug: place.slug } }}
-                  prefetch={false}
-                >
-                  {place.image ? (
-                    <Image
-                      alt={place.image.alt}
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      fill
-                      sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 70vw"
-                      src={place.image.url}
-                    />
-                  ) : null}
-                  <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_19_26/0)_45%,rgb(16_19_26/0.75)_100%)]" />
-                  <span className="absolute inset-x-0 bottom-0 p-3 text-white">
-                    <span className="block text-[11px] text-white/80">{areaName(place.area, locale)}</span>
-                    <span className="d-title mt-0.5 block text-lg leading-tight">{place.nameVi}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <div className="mt-6 px-[var(--d-gutter)]">
-            <Link className="text-sm font-semibold text-[var(--d-sea)] underline underline-offset-4" href="/map">
-              {t("allPlaces")}
-            </Link>
-          </div>
+            {t("allPlaces")}
+          </Link>
         </div>
       ) : null}
     </section>
   );
+}
+
+/** Equirectangular projection of the route frame into an SVG box 1000 units wide. */
+function projectRoute() {
+  const { minLat, maxLat, minLng, maxLng } = ROUTE_BOUNDS;
+  const k = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
+  const width = 1000;
+  const scale = width / ((maxLng - minLng) * k);
+  const height = Math.round((maxLat - minLat) * scale);
+  const project = (lat: number, lng: number) => ({ x: (lng - minLng) * k * scale, y: (maxLat - lat) * scale });
+  const outline = PROVINCE_OUTLINE.map(([lat, lng]) => {
+    const { x, y } = project(lat, lng);
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(" ");
+  return { width, height, project, outline };
+}
+
+/** Stops with straight-line distance travelled so far (km, rounded). Places without coordinates are skipped. */
+function buildStops(
+  places: PlaceCard[],
+  project: (lat: number, lng: number) => { x: number; y: number },
+  area: (a: PlaceCard["area"]) => string
+): RouteStop[] {
+  const located = places.filter(
+    (p): p is PlaceCard & { latitude: number; longitude: number } => p.latitude != null && p.longitude != null
+  );
+  return located
+    .reduce<RouteStop[]>((stops, place, i) => {
+      const previous = located[i - 1];
+      const km = (stops[i - 1]?.km ?? 0) + (previous ? haversineDistanceKm(previous, place) : 0);
+      const { x, y } = project(place.latitude, place.longitude);
+      stops.push({
+        slug: place.slug,
+        name: place.nameVi,
+        area: area(place.area),
+        excerpt: place.excerptVi,
+        km,
+        x,
+        y,
+        image: place.image
+      });
+      return stops;
+    }, [])
+    .map((stop) => ({ ...stop, km: Math.round(stop.km) }));
 }

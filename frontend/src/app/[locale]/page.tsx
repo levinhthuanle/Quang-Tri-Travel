@@ -16,7 +16,7 @@ import { backend } from "@/lib/api/backend";
 import type { AreaSummary, RestaurantCard } from "@/lib/api/types";
 import { getCurrentUser } from "@/modules/identity";
 import { isShowingDemoData } from "@/modules/home";
-import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
+import { DAWN_ROUTE, DISHES, TRIP_DAYS } from "@/modules/home";
 
 /**
  * The homepage as one day in Quảng Trị (redesign 2026-12-23): 06:00 where to go, 11:30 what to eat, 17:30 plan the
@@ -52,7 +52,7 @@ export default async function HomePage() {
   );
   const bySlug = new Map(places.map((place) => [place.slug, place]));
   const areas = new Map<string, AreaSummary>(places.map((place) => [place.area.slug, place.area]));
-  const dawnPlaces = DAWN_PLACES.flatMap((slug) => {
+  const dawnPlaces = DAWN_ROUTE.flatMap((slug) => {
     const place = bySlug.get(slug);
     return place?.image ? [place] : [];
   });

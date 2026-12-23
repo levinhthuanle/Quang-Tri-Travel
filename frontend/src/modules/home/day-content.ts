@@ -4,21 +4,24 @@
  * Quảng Trị only (owner decision, 2026-12-22).
  */
 
-/** The places of the dawn chapter, in the order a visitor meets them from the coast to the mountains. */
-export const DAWN_PLACES = [
-  "cau-hien-luong",
-  "dia-dao-vinh-moc",
-  "mui-treo",
-  "bien-cua-tung",
+/**
+ * The route of the dawn chapter, in travel order: from Cồn Cỏ island to the coast of Vĩnh Linh, down across the
+ * 17th parallel to Đông Hà and the Citadel, then west along Highway 9 to Khe Sanh and Cu Vơ peak.
+ */
+export const DAWN_ROUTE = [
   "dao-con-co",
+  "mui-treo",
+  "dia-dao-vinh-moc",
+  "cau-hien-luong",
+  "nghia-trang-liet-si-duong-9",
   "thanh-co-quang-tri",
   "thanh-dia-la-vang",
-  "tram-tra-loc",
-  "rung-phong-huong",
-  "dinh-cu-vo",
-  "cay-co-don-ho-rao-quan",
-  "deo-sa-mu"
+  "san-bay-ta-con",
+  "dinh-cu-vo"
 ] as const;
+
+/** The map frame of the route: former Quảng Trị (the outline continues north, off frame). */
+export const ROUTE_BOUNDS = { minLat: 16.5, maxLat: 17.28, minLng: 106.45, maxLng: 107.45 } as const;
 
 /**
  * Dishes of the noon chapter. Each links to the places to eat of the area it comes from (facts, owner to review):

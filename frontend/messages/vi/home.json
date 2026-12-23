@@ -21,12 +21,14 @@
     "searchButton": "Tìm",
     "photo": "Bình minh ở một làng chài ven biển Quảng Trị",
     "placesTitle": "Nơi bạn sẽ đi qua",
-    "placesHint": "Vuốt để xem thêm",
+    "placesHint": "Vuốt để xem các điểm dừng",
     "allPlaces": "Xem tất cả trên bản đồ",
     "photos": "{count, plural, other {# ảnh}}",
-    "stripPrevious": "Xem địa điểm trước",
-    "stripNext": "Xem địa điểm tiếp",
-    "loading": "Đang tải ảnh"
+    "loading": "Đang tải ảnh",
+    "routeLead": "Từ đảo Cồn Cỏ vào bờ biển Vĩnh Linh, qua vĩ tuyến 17 xuống Đông Hà, rồi theo đường 9 lên Khe Sanh. Khoảng {km} km đường chim bay. Cuộn để đi cùng.",
+    "routeKm": "km {km}",
+    "routeOpen": "Xem địa điểm",
+    "routeMapLabel": "Bản đồ tuyến đường qua các địa điểm của Quảng Trị"
   },
   "noon": {
     "time": "11:30",
