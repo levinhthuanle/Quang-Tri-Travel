@@ -95,32 +95,25 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
             id="dawn-places"
           >
             {places.map((place) => (
-              <li className="w-[72vw] shrink-0 sm:w-[44vw] lg:w-[23vw]" key={place.slug}>
+              <li className="w-[46vw] shrink-0 sm:w-[30vw] lg:w-[15.5vw]" key={place.slug}>
                 <Link
-                  className="group block"
-                  href={{
-                    pathname: "/places/[slug]",
-                    params: { slug: place.slug }
-                  }}
+                  className="group relative block aspect-[3/4] overflow-hidden rounded-lg bg-black/10"
+                  href={{ pathname: "/places/[slug]", params: { slug: place.slug } }}
                   prefetch={false}
                 >
-                  <span className="relative block aspect-[4/5] overflow-hidden rounded-lg bg-white/50">
-                    {place.image ? (
-                      <Image
-                        alt={place.image.alt}
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                        fill
-                        sizes="(min-width: 1024px) 42vw, (min-width: 640px) 80vw, 130vw"
-                        src={place.image.url}
-                      />
-                    ) : null}
-                    <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-semibold">
-                      {areaName(place.area, locale)}
-                    </span>
-                  </span>
-                  <span className="d-title mt-3 block text-xl">{place.nameVi}</span>
-                  <span className="mt-1 line-clamp-2 block text-sm leading-6 text-[var(--d-ink-soft)]">
-                    {place.excerptVi}
+                  {place.image ? (
+                    <Image
+                      alt={place.image.alt}
+                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      fill
+                      sizes="(min-width: 1024px) 24vw, (min-width: 640px) 45vw, 70vw"
+                      src={place.image.url}
+                    />
+                  ) : null}
+                  <span className="absolute inset-0 bg-[linear-gradient(180deg,rgb(16_19_26/0)_45%,rgb(16_19_26/0.75)_100%)]" />
+                  <span className="absolute inset-x-0 bottom-0 p-3 text-white">
+                    <span className="block text-[11px] text-white/80">{areaName(place.area, locale)}</span>
+                    <span className="d-title mt-0.5 block text-lg leading-tight">{place.nameVi}</span>
                   </span>
                 </Link>
               </li>

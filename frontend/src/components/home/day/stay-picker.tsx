@@ -30,7 +30,7 @@ type Labels = {
   less: string;
 };
 
-const FIRST = 8;
+const FIRST = 10;
 
 /** Places to stay, filtered by region; each card calls the host directly (tel:), the way people book here. */
 export function StayPicker({
@@ -99,14 +99,14 @@ export function StayPicker({
         ))}
       </div>
 
-      <ul className="d-strip -mx-[var(--d-gutter)] mt-8 flex gap-4 overflow-x-auto px-[var(--d-gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-2 sm:overflow-visible sm:px-0 lg:grid-cols-4">
+      <ul className="d-strip -mx-[var(--d-gutter)] mt-8 flex gap-4 overflow-x-auto px-[var(--d-gutter)] pb-2 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-5">
         {visible.map((stay) => (
-          <li className="w-[78vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:w-auto" data-stay key={stay.slug}>
+          <li className="w-[64vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:w-auto" data-stay key={stay.slug}>
             <StayCardBody labels={labels} stay={stay} />
           </li>
         ))}
         {rest.map((stay) => (
-          <li className="w-[78vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:hidden" key={stay.slug}>
+          <li className="w-[64vw] shrink-0 overflow-hidden rounded-lg bg-[#2f3380] sm:hidden" key={stay.slug}>
             <StayCardBody labels={labels} stay={stay} />
           </li>
         ))}
@@ -128,13 +128,13 @@ export function StayPicker({
 function StayCardBody({ stay, labels }: { stay: StayView; labels: Labels }) {
   return (
     <>
-      <div className="relative aspect-[4/3] bg-[#353a8a]">
+      <div className="relative aspect-[3/2] bg-[#353a8a]">
         {stay.image ? (
           <Image
             alt={stay.image.alt}
             className="object-cover"
             fill
-            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 60vw, 100vw"
+            sizes="(min-width: 1024px) 22vw, (min-width: 640px) 36vw, 90vw"
             src={stay.image.url}
           />
         ) : null}

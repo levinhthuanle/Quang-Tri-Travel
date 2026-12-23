@@ -60,6 +60,8 @@
   scroll-snap-type: x mandatory;
   scrollbar-width: none;
   overscroll-behavior-x: contain;
+  /* Snap to the page gutter, not the screen edge, so the first card is never cut off. */
+  scroll-padding-inline: var(--d-gutter);
 }
 .d-strip::-webkit-scrollbar { display: none; }
 .d-strip > * { scroll-snap-align: start; }
