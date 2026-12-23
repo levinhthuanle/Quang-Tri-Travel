@@ -78,6 +78,7 @@ export default async function HomePage() {
               { href: "#tro-ly", label: tNav("late") }
             ],
             pages: [
+              { href: "/places", label: tAppNav("places") },
               { href: "/restaurants", label: tAppNav("restaurants") },
               { href: "/map", label: tAppNav("map") },
               { href: "/tour-generator", label: tAppNav("planTour") },

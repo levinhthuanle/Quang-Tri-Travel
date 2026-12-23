@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Heart, History, House, MapPinned, Shield, Store } from "lucide-react";
+import { CalendarDays, Heart, History, House, Landmark, MapPinned, Shield, Store } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { brand } from "@/config/brand";
@@ -8,13 +8,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-type NavKey = "home" | "planTour" | "restaurants" | "map" | "tours" | "favorites" | "adminPanel" | "moderation";
+type NavKey = "home" | "planTour" | "places" | "restaurants" | "map" | "tours" | "favorites" | "adminPanel" | "moderation";
 
 type NavItem = { key: NavKey; href: StaticPathname; icon: typeof Shield };
 
 const primaryNavItems: NavItem[] = [
   { key: "home", href: "/", icon: House },
   { key: "planTour", href: "/tour-generator", icon: CalendarDays },
+  { key: "places", href: "/places", icon: Landmark },
   { key: "restaurants", href: "/restaurants", icon: Store },
   { key: "map", href: "/map", icon: MapPinned },
   { key: "tours", href: "/tours", icon: History },

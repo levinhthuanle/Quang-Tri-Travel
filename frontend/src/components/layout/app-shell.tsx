@@ -21,11 +21,12 @@ type AppShellProps = {
   clientNamespaces?: readonly ExtraClientNamespace[];
 };
 
-type MenuLink = { key: "home" | "planTour" | "restaurants" | "map" | "savedTours" | "favorites" | "adminPanel" | "moderation"; href: StaticPathname };
+type MenuLink = { key: "home" | "planTour" | "places" | "restaurants" | "map" | "savedTours" | "favorites" | "adminPanel" | "moderation"; href: StaticPathname };
 
 const baseMobileMenuLinks: MenuLink[] = [
   { key: "home", href: "/" },
   { key: "planTour", href: "/tour-generator" },
+  { key: "places", href: "/places" },
   { key: "restaurants", href: "/restaurants" },
   { key: "map", href: "/map" },
   { key: "savedTours", href: "/tours" },

@@ -53,7 +53,7 @@
     "menuPhotosNote": "Ảnh chụp menu do quán cung cấp. Giá có thể đã thay đổi."
   },
   "place": {
-    "back": "Về trang chủ",
+    "back": "Tất cả địa điểm",
     "photos": "Ảnh",
     "about": "Giới thiệu",
     "address": "Địa chỉ",
@@ -64,5 +64,24 @@
     "notFound": "Không tìm thấy địa điểm",
     "noDescription": "Chưa có bài giới thiệu cho địa điểm này.",
     "rights": "Ảnh do nhóm dự án tổng hợp; quyền sử dụng đang được xác minh."
+  },
+  "places": {
+    "metaTitle": "Địa điểm du lịch Quảng Trị",
+    "eyebrow": "Khám phá",
+    "title": "Địa điểm du lịch",
+    "intro": "Di tích, bãi biển và cảnh đẹp ở Quảng Trị, từ đảo Cồn Cỏ đến Khe Sanh. Chọn một điểm trên bản đồ hoặc lọc theo khu vực.",
+    "planTrip": "Lập tour",
+    "home": "Về trang chủ",
+    "search": "Tìm địa điểm",
+    "searchPlaceholder": "Tên địa điểm, ví dụ: Hiền Lương",
+    "area": "Khu vực",
+    "allAreas": "Tất cả khu vực",
+    "summary": "{count} địa điểm",
+    "emptyTitle": "Không có địa điểm phù hợp",
+    "emptyBody": "Thử bỏ bớt bộ lọc hoặc tìm bằng tên khác.",
+    "clear": "Xoá bộ lọc",
+    "showOnMap": "Xem trên bản đồ",
+    "open": "Xem chi tiết",
+    "mapLabel": "Bản đồ các địa điểm"
   }
 }

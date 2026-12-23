@@ -17,6 +17,7 @@ export const routing = defineRouting({
     "/": "/",
     "/restaurants": { vi: "/quan-an", en: "/restaurants" },
     "/restaurants/[slug]": { vi: "/quan-an/[slug]", en: "/restaurants/[slug]" },
+    "/places": { vi: "/dia-diem", en: "/places" },
     "/places/[slug]": { vi: "/dia-diem/[slug]", en: "/places/[slug]" },
     "/map": { vi: "/ban-do", en: "/map" },
     "/login": { vi: "/dang-nhap", en: "/login" },

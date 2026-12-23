@@ -31,7 +31,7 @@ export default async function PlaceDetailPage({ params }: Props) {
   return (
     <AppShell>
       <PageContainer size="6xl">
-        <Link className="text-sm font-bold text-brand-strong" href="/">
+        <Link className="text-sm font-bold text-brand-strong" href="/places">
           {t("back")}
         </Link>
 
