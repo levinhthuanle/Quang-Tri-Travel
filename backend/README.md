@@ -22,6 +22,8 @@ uv run uvicorn app.main:app --reload --port 8000    # docs: http://localhost:800
 | `seed` | Wipes and loads demo data. Refuses `APP_ENV=production` (unless `ALLOW_DEMO_SEED=true`) and non-local hosts (unless `ALLOW_REMOTE_SEED=true`). |
 | `preflight` | Readiness checks: env, database, migrations, seed counts, music files. Exit code 1 on failure. |
 | `prune-guests --days N` | Deletes guest rows older than N days (default 30) that saved nothing. Run periodically. |
+| `index-knowledge` | Rebuilds the trip-assistant search index (Weaviate collection `KnowledgeChunk`) from the catalog in Postgres: chunks + e5-small vectors. Idempotent (drops and recreates). Run after catalog changes. |
+| `prune-assistant --days N` | Deletes assistant conversations idle for N days (default `ASSISTANT_RETENTION_DAYS`, 30). Also runs opportunistically once an hour. |
 
 New schema changes: edit `app/models/entities.py`, then `uv run alembic revision --autogenerate -m "..."`, review the
 file, and `uv run python -m app.cli migrate`.
@@ -33,6 +35,23 @@ docker compose up -d postgres
 uv run pytest            # uses database vqt_test (created automatically); each test runs in a rolled-back transaction
 uv run ruff check . && uv run ruff format --check .
 ```
+
+## Trip assistant (feature 007)
+
+`app/modules/assistant/`: RAG chatbot. `POST /api/assistant/chat` streams SSE (`conversation`, `status`, `text`,
+`sources`, `itinerary`, `done`, `error`); a manual tool loop over `search_catalog` (Weaviate hybrid: BM25 on
+accent-folded text + e5-small vectors), `get_place`, `list_areas` and `plan_trip` (recommendations engine, 1-3 days,
+must-visit places; the result is stored as a draft and saved with `POST /api/assistant/drafts/{id}/save`).
+
+```bash
+docker compose up -d weaviate                        # from the repo root (ports 8080 / 50051)
+uv sync --extra aicore                               # only for ASSISTANT_PROVIDER=sap_aicore
+uv run python -m app.cli index-knowledge             # first run downloads e5-small (~120 MB) into .embedding-cache
+```
+
+Provider: `ASSISTANT_PROVIDER=anthropic` + `ANTHROPIC_API_KEY` (production, default model `claude-opus-5-6`, effort
+`medium`, server-side refusal fallbacks) or `sap_aicore` + `AICORE_SERVICE_KEY` (local testing). Tests use a fake
+provider and retriever (no network). Kill switch: `ASSISTANT_ENABLED=false`.
 
 ## Sessions and guest mode
 

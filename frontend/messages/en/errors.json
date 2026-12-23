@@ -31,6 +31,9 @@
     "MIN_PRICE_GT_MAX_PRICE": "Minimum price cannot be greater than maximum price.",
     "CANNOT_LOCK_SELF": "You cannot lock your own account.",
     "CANNOT_DEMOTE_SELF": "You cannot remove your own admin role.",
-    "INTERNAL": "The server ran into a problem. Please try again in a few minutes."
+    "INTERNAL": "The server ran into a problem. Please try again in a few minutes.",
+    "INVALID_IMAGE": "The file is not a valid image (JPEG, PNG or WebP only).",
+    "IMAGE_TOO_LARGE": "The image is larger than 10 MB.",
+    "IMAGE_ORDER_MISMATCH": "The photo list changed. Reload the page and try again."
   }
 }

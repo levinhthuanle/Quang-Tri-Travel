@@ -88,6 +88,9 @@ class AdminListQuery(ApiModel):
     q: Annotated[str, StringConstraints(strip_whitespace=True, max_length=100)] = ""
     page: Annotated[int, Field(ge=1)] = 1
     limit: Annotated[int, Field(ge=1, le=50)] = 12
+    # Restaurants only (content admin, 2026-12-23): filter by area id and by active status.
+    area_id: str | None = None
+    active: bool | None = None
 
 
 class AdminReviewListQuery(AdminListQuery):
@@ -123,6 +126,8 @@ class AdminCreateRestaurantInput(_NoNulls):
     is_vegetarian_friendly: bool = False
     is_spicy: bool = False
     is_active: bool = True
+    has_price_info: bool = True
+    phone: Text120 = None
 
     @field_validator("area_id")
     @classmethod
@@ -152,6 +157,10 @@ class AdminUpdateRestaurantInput(_NoNulls):
     is_vegetarian_friendly: bool | None = None
     is_spicy: bool | None = None
     is_active: bool | None = None
+    # Content admin (2026-12-23). `phone: ""` clears the phone number.
+    area_id: str | None = None
+    has_price_info: bool | None = None
+    phone: Annotated[str, StringConstraints(strip_whitespace=True, max_length=120)] | None = None
 
     @model_validator(mode="after")
     def _at_least_one(self) -> "AdminUpdateRestaurantInput":  # noqa: N804

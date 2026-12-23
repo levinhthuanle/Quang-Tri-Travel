@@ -5,6 +5,7 @@
 #   Seed demo data (once, wipes catalog data):            docker compose --profile seed run --rm seed
 #   Load the real catalog from ./data_clean (idempotent):  docker compose --profile seed run --rm catalog
 #   Backend CLI (preflight, prune-guests):                docker compose run --rm backend python -m app.cli preflight
+#   Trip assistant search index (after catalog changes):   docker compose exec backend python -m app.cli index-knowledge
 #   Stop:                                                 docker compose down        (add -v to wipe the database)
 #
 # Values can be overridden in a `.env` file next to this file (AUTH_SECRET, APP_PORT, API_PORT, SHOW_DEMO_DATA, ...).
@@ -18,7 +19,16 @@ x-auth-secret: &auth-secret ${AUTH_SECRET:-change-this-development-secret}
 x-backend: &backend
   build:
     context: ./backend
+    args:
+      # Optional dependency groups baked into the image: "aicore" adds the SAP AI Core SDK (local assistant testing).
+      EXTRAS: ${BACKEND_EXTRAS:-aicore}
   image: vequangtri-backend
+  # Assistant settings and secrets (ASSISTANT_*, AICORE_*, ANTHROPIC_API_KEY) come from backend/.env (gitignored).
+  # The `environment` block below wins for the keys it sets (DATABASE_URL, AUTH_SECRET, ...).
+  env_file:
+    - path: ./backend/.env
+      required: false
+      format: raw  # no $-interpolation: the AI Core service key is JSON with "$" in it
   environment:
     DATABASE_URL: *db-url
     AUTH_SECRET: *auth-secret
@@ -29,9 +39,16 @@ x-backend: &backend
     ENABLE_EXTERNAL_ROUTING: ${ENABLE_EXTERNAL_ROUTING:-false}
     # Real catalog (places, stays, restaurants, images); gitignored, mounted read-only.
     CATALOG_DIR: /data_clean
+    # Trip assistant: vector index + embedding model cache (the model is downloaded on first use).
+    WEAVIATE_URL: http://weaviate:8080
+    WEAVIATE_GRPC_PORT: "50051"
+    EMBEDDING_CACHE_DIR: /app/.embedding-cache
   volumes:
     - ./data_clean:/data_clean:ro
     - media-cache:/app/.media-cache
+    - embedding-cache:/app/.embedding-cache
+    # Photos uploaded from the admin panel (writable; the default UPLOADS_DIR "uploads" resolves to /app/uploads).
+    - uploads:/app/uploads
 
 services:
   postgres:
@@ -51,6 +68,31 @@ services:
       interval: 5s
       timeout: 5s
       retries: 10
+
+  # Vector index of the catalog for the trip assistant (vectors are computed by the backend: e5-small).
+  # Rebuild after catalog changes:  docker compose exec backend python -m app.cli index-knowledge
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.41.3
+    restart: unless-stopped
+    command: ["--host", "0.0.0.0", "--port", "8080", "--scheme", "http"]
+    environment:
+      DEFAULT_VECTORIZER_MODULE: none
+      ENABLE_MODULES: ""
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"  # local only
+      PERSISTENCE_DATA_PATH: /var/lib/weaviate
+      CLUSTER_HOSTNAME: node1
+      DISABLE_TELEMETRY: "true"
+      QUERY_DEFAULTS_LIMIT: "25"
+    ports:
+      - "${WEAVIATE_PORT:-8080}:8080"
+      - "${WEAVIATE_GRPC_PORT:-50051}:50051"
+    volumes:
+      - weaviate-data:/var/lib/weaviate
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8080/v1/.well-known/ready || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
 
   # Alembic upgrade; adopts a database previously migrated by Prisma (stamps the baseline first).
   migrate:
@@ -87,6 +129,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+      weaviate:
+        condition: service_healthy
 
   frontend:
     build:
@@ -111,4 +155,7 @@ services:
 volumes:
   foodtour-postgres-data:
   media-cache:
+  uploads:
+  embedding-cache:
+  weaviate-data:
   next-image-cache:

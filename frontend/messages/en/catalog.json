@@ -63,7 +63,9 @@
     "call": "Call",
     "notFound": "Place not found",
     "noDescription": "No description for this place yet.",
-    "rights": "Photos compiled by the project team; usage rights are being verified."
+    "rights": "Photos compiled by the project team; usage rights are being verified.",
+    "openingHours": "Opening hours",
+    "ticketPrice": "Tickets"
   },
   "places": {
     "metaTitle": "Places to visit in Quảng Trị",

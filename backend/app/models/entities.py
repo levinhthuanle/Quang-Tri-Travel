@@ -1,10 +1,10 @@
 from __future__ import annotations
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 from typing import Any
 
 from cuid2 import cuid_wrapper
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Integer, Text, UniqueConstraint
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Integer, Text, UniqueConstraint, text
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -158,6 +158,13 @@ class Restaurant(Base):
     phone: Mapped[str | None] = mapped_column(Text)
     has_price_info: Mapped[bool] = mapped_column("hasPriceInfo", Boolean, default=True, server_default="true")
     stay_id: Mapped[str | None] = mapped_column("stayId", Text, ForeignKey("Stay.id", ondelete="SET NULL"))
+    # Admin edits (migration 0005): camelCase names of fields an admin changed (+ "images"); the catalog importer
+    # never overwrites them.
+    edited_fields: Mapped[list[str]] = mapped_column(
+        "editedFields", JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    edited_at: Mapped[datetime | None] = mapped_column("editedAt", DateTime)
+    edited_by_id: Mapped[str | None] = mapped_column("editedById", Text, ForeignKey("User.id", ondelete="SET NULL"))
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
     updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)
     deleted_at: Mapped[datetime | None] = mapped_column("deletedAt", DateTime)
@@ -402,6 +409,16 @@ class Place(Base):
     longitude: Mapped[float | None] = mapped_column(Float)
     sources: Mapped[list[str]] = mapped_column(JSONB, default=list)
     flags: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    # Optional visitor info (migration 0005), free text, e.g. "7:00–17:00 hằng ngày" / "Miễn phí".
+    opening_hours_vi: Mapped[str | None] = mapped_column("openingHoursVi", Text)
+    ticket_price_vi: Mapped[str | None] = mapped_column("ticketPriceVi", Text)
+    # Admin edits (migration 0005): camelCase names of fields an admin changed (+ "images"); the catalog importer
+    # never overwrites them.
+    edited_fields: Mapped[list[str]] = mapped_column(
+        "editedFields", JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    edited_at: Mapped[datetime | None] = mapped_column("editedAt", DateTime)
+    edited_by_id: Mapped[str | None] = mapped_column("editedById", Text, ForeignKey("User.id", ondelete="SET NULL"))
     sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
     is_active: Mapped[bool] = mapped_column("isActive", Boolean, default=True)
     is_demo: Mapped[bool] = mapped_column("isDemo", Boolean, default=False)
@@ -443,6 +460,13 @@ class Stay(Base):
     services: Mapped[list[str]] = mapped_column(JSONB, default=list)
     sources: Mapped[list[str]] = mapped_column(JSONB, default=list)
     flags: Mapped[list[str]] = mapped_column(JSONB, default=list)
+    # Admin edits (migration 0005): camelCase names of fields an admin changed (+ "images"); the catalog importer
+    # never overwrites them.
+    edited_fields: Mapped[list[str]] = mapped_column(
+        "editedFields", JSONB, default=list, server_default=text("'[]'::jsonb")
+    )
+    edited_at: Mapped[datetime | None] = mapped_column("editedAt", DateTime)
+    edited_by_id: Mapped[str | None] = mapped_column("editedById", Text, ForeignKey("User.id", ondelete="SET NULL"))
     is_active: Mapped[bool] = mapped_column("isActive", Boolean, default=True)
     is_demo: Mapped[bool] = mapped_column("isDemo", Boolean, default=False)
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
@@ -465,3 +489,78 @@ class StayImage(Base):
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
 
     stay: Mapped[Stay] = relationship(back_populates="images")
+
+
+class AssistantConversation(Base):
+    """A trip-assistant chat (feature 007). Owner = the actor (guest or account). Purged after the retention period."""
+
+    __tablename__ = "AssistantConversation"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column("userId", Text, ForeignKey("User.id", ondelete="CASCADE"), index=True)
+    title: Mapped[str] = mapped_column(Text, default="")
+    locale: Mapped[str] = mapped_column(Text, default="vi")
+    provider: Mapped[str] = mapped_column(Text)
+    model: Mapped[str] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+    updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)
+
+    messages: Mapped[list[AssistantMessage]] = relationship(
+        back_populates="conversation", cascade="all, delete-orphan", order_by="AssistantMessage.seq"
+    )
+
+
+class AssistantMessage(Base):
+    """One Messages-API message, stored exactly as sent/received (`content` blocks, incl. thinking and tool use) so
+    the conversation can be replayed append-only. `display` is what the UI shows for that turn (None for internal
+    tool-result messages): {"text", "sources"?, "itinerary"?}."""
+
+    __tablename__ = "AssistantMessage"
+    __table_args__ = (UniqueConstraint("conversationId", "seq"),)
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    conversation_id: Mapped[str] = mapped_column(
+        "conversationId", Text, ForeignKey("AssistantConversation.id", ondelete="CASCADE")
+    )
+    seq: Mapped[int] = mapped_column(Integer)
+    turn: Mapped[int] = mapped_column(Integer)
+    role: Mapped[str] = mapped_column(Text)  # "user" | "assistant" (Messages API roles)
+    content: Mapped[Any] = mapped_column(JSONB)
+    display: Mapped[Any | None] = mapped_column(JSONB(none_as_null=True))
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+
+    conversation: Mapped[AssistantConversation] = relationship(back_populates="messages")
+
+
+class AssistantDraft(Base):
+    """A trip planned by the assistant's plan_trip tool, validated and computed on the server. `plan` holds what
+    itineraries.save_planned_trip needs; `card` is the `itinerary` SSE payload."""
+
+    __tablename__ = "AssistantDraft"
+
+    id: Mapped[str] = mapped_column(Text, primary_key=True, default=new_id)
+    user_id: Mapped[str] = mapped_column("userId", Text, ForeignKey("User.id", ondelete="CASCADE"), index=True)
+    conversation_id: Mapped[str | None] = mapped_column(
+        "conversationId", Text, ForeignKey("AssistantConversation.id", ondelete="CASCADE"), index=True
+    )
+    plan: Mapped[Any] = mapped_column(JSONB)
+    card: Mapped[Any] = mapped_column(JSONB)
+    saved_tour_id: Mapped[str | None] = mapped_column(
+        "savedTourId", Text, ForeignKey("FoodTour.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
+
+
+class AssistantUsage(Base):
+    """Per-actor daily counters (Vietnam calendar day) for rate limits and spend tracking. Kept when a conversation
+    is deleted, so deleting chats does not reset the limit."""
+
+    __tablename__ = "AssistantUsage"
+
+    day: Mapped[date] = mapped_column(Date, primary_key=True)
+    actor_id: Mapped[str] = mapped_column("actorId", Text, primary_key=True)
+    messages: Mapped[int] = mapped_column(Integer, default=0)
+    input_tokens: Mapped[int] = mapped_column("inputTokens", Integer, default=0)
+    output_tokens: Mapped[int] = mapped_column("outputTokens", Integer, default=0)
+    cache_read_tokens: Mapped[int] = mapped_column("cacheReadTokens", Integer, default=0)
+    updated_at: Mapped[datetime] = mapped_column("updatedAt", DateTime, default=utcnow, onupdate=utcnow)

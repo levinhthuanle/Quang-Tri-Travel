@@ -19,7 +19,7 @@ export default async function TourGeneratorPage({
 }) {
   const [locale, t, params] = await Promise.all([getLocale(), getTranslations("tours.generator"), searchParams]);
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
-  const question = raw?.trim().slice(0, 300) || null;
+  const question = raw?.trim().slice(0, 1000) || null;
   const activeAreas = await backend.areas();
   const areas = activeAreas.map((area) => ({
     id: area.id,

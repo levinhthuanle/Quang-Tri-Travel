@@ -2,7 +2,7 @@
 
 from .budget import estimate_stop_cost_per_person, fits_remaining_budget
 from .domain import PlaceCandidate, RecommendationCandidate, RecommendationInput, ScoredCandidate
-from .engine import ENGINE_NAME, PLACE_VISIT_MINUTES, generate_recommendation
+from .engine import ENGINE_NAME, PLACE_VISIT_MINUTES, WARNING_MESSAGES, generate_recommendation, generate_trip
 from .opening_hours import VIETNAM_TZ, is_open_at, to_vietnam_time
 from .router import router
 from .schemas import CoercedDate, RecommendationRequest
@@ -12,6 +12,7 @@ from .service import (
     generate_for_request,
     list_place_candidates,
     list_recommendation_candidates,
+    place_candidate,
     recommendation_input,
 )
 
@@ -20,6 +21,7 @@ __all__ = [
     "PLACE_VISIT_MINUTES",
     "CoercedDate",
     "VIETNAM_TZ",
+    "WARNING_MESSAGES",
     "PlaceCandidate",
     "RecommendationCandidate",
     "RecommendationInput",
@@ -30,9 +32,11 @@ __all__ = [
     "fits_remaining_budget",
     "generate_for_request",
     "generate_recommendation",
+    "generate_trip",
     "has_allergy_conflict",
     "is_open_at",
     "list_place_candidates",
+    "place_candidate",
     "list_recommendation_candidates",
     "matches_meal_type",
     "recommendation_input",

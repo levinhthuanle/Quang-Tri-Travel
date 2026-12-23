@@ -136,15 +136,61 @@
   "assistant": {
     "label": "Trợ lý lịch trình",
     "name": "Trợ lý Về Quảng Trị",
-    "soon": "Đang xây dựng",
     "you": "Bạn",
-    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, cùng ai, và thích biển, núi hay di tích?",
-    "notReady": "Trợ lý AI đang được xây dựng nên chưa trả lời được câu hỏi này. Khi ra mắt, trợ lý sẽ chỉ trả lời từ dữ liệu thật của Về Quảng Trị và luôn ghi nguồn.",
-    "useForm": "Trong lúc chờ, bạn chọn khu vực và sở thích ở bộ lập lịch trình bên dưới, hoặc",
-    "samples": "xem lịch trình mẫu 1–3 ngày",
-    "askLabel": "Hỏi trợ lý",
+    "assistant": "Trợ lý",
+    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, cùng ai, và thích biển, núi hay di tích? Kể cho mình nghe, mình sẽ lập lịch trình từ địa điểm và quán ăn thật.",
+    "examplesLabel": "Gợi ý câu hỏi",
+    "askLabel": "Nhập câu hỏi cho trợ lý",
     "placeholder": "Ví dụ: 2 ngày ở Vĩnh Linh cùng trẻ nhỏ",
-    "ask": "Gửi"
+    "send": "Gửi",
+    "stop": "Dừng",
+    "newChat": "Cuộc trò chuyện mới",
+    "messages": "Cuộc trò chuyện với trợ lý",
+    "remaining": "Còn {count, plural, other {# lượt hỏi}} hôm nay",
+    "stopped": "Đã dừng câu trả lời.",
+    "privacy": "Cuộc trò chuyện được lưu 30 ngày để bạn hỏi tiếp (<link>quyền riêng tư</link>). Trợ lý có thể sai, bạn kiểm tra lại giờ mở cửa và giá trước khi đi nhé.",
+    "disabled": {
+      "badge": "Đang bảo trì",
+      "title": "Trợ lý AI đang tạm nghỉ",
+      "body": "Trợ lý chưa được bật hoặc đang bảo trì. Bạn vẫn có thể tự lập lịch trình bằng bộ chọn bên dưới."
+    },
+    "status": {
+      "thinking": "Đang suy nghĩ…",
+      "search_catalog": "Đang tìm địa điểm…",
+      "get_place": "Đang xem chi tiết địa điểm…",
+      "list_areas": "Đang xem các khu vực…",
+      "plan_trip": "Đang lập lịch trình…"
+    },
+    "errors": {
+      "RATE_LIMITED": "Bạn đã hỏi nhiều quá rồi. Nghỉ một lát rồi hỏi tiếp nhé.",
+      "ASSISTANT_DISABLED": "Trợ lý đang tạm nghỉ. Bạn dùng bộ lập lịch trình bên dưới nhé.",
+      "PROVIDER_ERROR": "Trợ lý đang gặp trục trặc nên chưa trả lời được. Bạn thử lại sau ít phút nhé.",
+      "BAD_REQUEST": "Câu hỏi chưa hợp lệ (tối đa 1000 ký tự). Bạn sửa lại rồi gửi nhé.",
+      "NETWORK": "Mất kết nối giữa chừng. Bạn kiểm tra mạng rồi thử lại nhé."
+    },
+    "retry": "Gửi lại",
+    "sources": "Nguồn",
+    "openMaps": "Mở trên Google Maps (tab mới)",
+    "kind": {
+      "place": "Địa điểm",
+      "restaurant": "Quán ăn",
+      "stay": "Chỗ nghỉ"
+    },
+    "itinerary": {
+      "label": "Lịch trình gợi ý",
+      "days": "{count, plural, other {# ngày}}",
+      "day": "Ngày {day}",
+      "minutes": "{count} phút",
+      "totalCost": "Tổng chi phí",
+      "distance": "Quãng đường",
+      "km": "~ {value} km",
+      "unknownCostNote": "Chưa tính {count} điểm chưa rõ giá",
+      "save": "Lưu thành chuyến đi",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu vào chuyến đi của bạn.",
+      "viewTour": "Xem chuyến đi",
+      "saveFailed": "Không lưu được lịch trình này. Bạn thử lại nhé."
+    }
   },
   "stop": {
     "sightseeing": "Tham quan",

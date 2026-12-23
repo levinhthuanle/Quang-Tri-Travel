@@ -40,7 +40,8 @@
           "Session cookie (vqt_session): the site creates an anonymous guest id to keep your favorites and saved trips, for up to 365 days. With an account, a sign-in lasts 7 days.",
           "Language cookie (NEXT_LOCALE), only when you switch language.",
           "In your browser (localStorage): background music on/off and volume.",
-          "On our server: favorites and saved trips linked to the guest id or account. If you register: email, name and a hashed password."
+          "On our server: favorites and saved trips linked to the guest id or account. If you register: email, name and a hashed password.",
+          "Trip assistant: your questions and the answers are stored on the server for 30 days, linked to your guest ID or account, so you can continue after a reload. Press \"New conversation\" to delete the current one sooner."
         ]
       },
       {
@@ -54,7 +55,8 @@
         "title": "Outside services",
         "items": [
           "Maps load tiles from OpenStreetMap servers, so OpenStreetMap sees your IP address when you view a map.",
-          "\"Open in Google Maps\" links only open Google Maps when you click them."
+          "\"Open in Google Maps\" links only open Google Maps when you click them.",
+          "When you ask the trip assistant, your message (with the related place and restaurant data) is sent to an AI model provider to generate the answer. Please don't include sensitive personal information in your messages."
         ]
       },
       {

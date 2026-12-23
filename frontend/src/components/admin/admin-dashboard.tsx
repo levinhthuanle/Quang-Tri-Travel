@@ -19,6 +19,7 @@ import {
 import type { PriceRange, RestaurantType, ReviewStatus, UserRole } from "@/lib/domain";
 import { useLocale, useTranslations } from "next-intl";
 import { FormEvent, useEffect, useMemo, useRef, useState, useTransition } from "react";
+import { AdminSectionNav } from "@/components/admin/content/admin-section-nav";
 import { AppImage } from "@/components/common/app-image";
 import { Link } from "@/i18n/navigation";
 import { formatNumber, formatRating, formatVnd } from "@/lib/format";
@@ -547,6 +548,7 @@ export function AdminDashboard({ initialData }: { initialData: AdminPayload }) {
   return (
     <main className="min-h-screen p-4 text-ink md:p-6">
       <section className="mx-auto max-w-7xl space-y-5">
+        {isModeratorOnly ? null : <AdminSectionNav />}
         <header className="rounded-[24px] bg-white/90 p-5 shadow-panel">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
             <div>

@@ -31,6 +31,9 @@
     "MIN_PRICE_GT_MAX_PRICE": "Giá thấp nhất không được lớn hơn giá cao nhất.",
     "CANNOT_LOCK_SELF": "Bạn không thể tự khoá tài khoản của mình.",
     "CANNOT_DEMOTE_SELF": "Bạn không thể tự hạ quyền quản trị của mình.",
-    "INTERNAL": "Máy chủ gặp sự cố. Bạn thử lại sau ít phút nhé."
+    "INTERNAL": "Máy chủ gặp sự cố. Bạn thử lại sau ít phút nhé.",
+    "INVALID_IMAGE": "Tệp không phải ảnh hợp lệ (chỉ nhận JPEG, PNG, WebP).",
+    "IMAGE_TOO_LARGE": "Ảnh lớn hơn 10 MB.",
+    "IMAGE_ORDER_MISMATCH": "Danh sách ảnh đã thay đổi. Bạn tải lại trang rồi thử lại nhé."
   }
 }

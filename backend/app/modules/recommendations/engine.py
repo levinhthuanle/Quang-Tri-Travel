@@ -9,7 +9,7 @@ from app.modules.routing import estimate_travel_minutes, haversine_distance_km, 
 
 from .budget import fits_remaining_budget
 from .domain import PlaceCandidate, RecommendationCandidate, RecommendationInput, ScoredCandidate
-from .opening_hours import is_open_at
+from .opening_hours import is_open_at, to_vietnam_time
 from .scoring import has_allergy_conflict, score_candidate
 
 ENGINE_NAME = "rule-based-weighted-recommendation"
@@ -40,6 +40,7 @@ WARNING_MESSAGES = {
     "NO_RESTAURANTS_IN_AREA": "This area has no restaurants yet; the trip only visits tourist places.",
     "NOT_ENOUGH_RESTAURANTS": "Not enough eligible restaurants matched all constraints.",
     "UNKNOWN_PRICES": "Some restaurants have no price information yet; they are not counted in the total cost.",
+    "MUST_VISIT_NOT_SCHEDULED": "Some requested places did not fit between the meals of this trip.",
 }
 
 
@@ -100,12 +101,15 @@ def _select_restaurants(
 
 
 def _eligible_places(data: RecommendationInput, places: list[PlaceCandidate]) -> list[PlaceCandidate]:
+    """Places with a location within reach of the start; places the traveller asked for are kept at any distance
+    (whether they fit in the day is decided by the gap check)."""
+    wanted = set(data.must_visit_place_ids)
     return [
         place
         for place in places
         if place.get("latitude") is not None
         and place.get("longitude") is not None
-        and haversine_distance_km(data.start, place) <= data.max_distance_km
+        and (place["id"] in wanted or haversine_distance_km(data.start, place) <= data.max_distance_km)
     ]
 
 
@@ -119,6 +123,7 @@ def _plan_entries(
 ) -> list[tuple[str, Any, datetime, int]]:
     """The day as `(kind, item, planned_at, meal slot)` entries: meals at their slot times, places in the gaps."""
     remaining = list(places)
+    wanted = set(data.must_visit_place_ids)
     entries: list[tuple[str, Any, datetime, int]] = []
 
     if not selected:
@@ -126,7 +131,9 @@ def _plan_entries(
         current: Any = data.start
         moment = data.start_at
         for _ in range(min(data.desired_stops, MAX_PLACE_ONLY_STOPS, len(remaining))):
-            remaining.sort(key=lambda place, here=current: haversine_distance_km(here, place))
+            remaining.sort(
+                key=lambda place, here=current: (place["id"] not in wanted, haversine_distance_km(here, place))
+            )
             place = remaining.pop(0)
             if entries:
                 moment += timedelta(minutes=_travel(current, place, data.transport_mode)[1])
@@ -149,13 +156,28 @@ def _plan_entries(
         def detour(place: PlaceCandidate, here: Any = meal.candidate, there: Any = following) -> float:
             return haversine_distance_km(here, place) + haversine_distance_km(place, there)
 
+        def fits(
+            place: PlaceCandidate, here: Any = meal.candidate, there: Any = following, budget: float = free_minutes
+        ) -> int | None:
+            """Minutes from the meal to the place when the visit fits in the gap, else None."""
+            to_place = _travel(here, place, data.transport_mode)[1]
+            to_next = _travel(place, there, data.transport_mode)[1]
+            return to_place if to_place + PLACE_VISIT_MINUTES + to_next <= budget else None
+
         remaining.sort(key=detour)
-        place = remaining[0]
-        to_place = _travel(meal.candidate, place, data.transport_mode)[1]
-        to_next = _travel(place, following, data.transport_mode)[1]
-        if to_place + PLACE_VISIT_MINUTES + to_next > free_minutes:
-            continue
-        remaining.pop(0)
+        # Requested places first (any that fits this gap), otherwise the place with the smallest detour.
+        choice = next(
+            ((place, minutes) for place in remaining if place["id"] in wanted and (minutes := fits(place)) is not None),
+            None,
+        )
+        if choice is None:
+            nearest = next((place for place in remaining if place["id"] not in wanted), None)
+            minutes = fits(nearest) if nearest is not None else None
+            if minutes is None:
+                continue
+            choice = (nearest, minutes)
+        place, to_place = choice
+        remaining.remove(place)
         place_count += 1
         visit_at = meal_at + timedelta(minutes=meal.candidate["averageMealMinutes"] + to_place)
         entries.append(("place", place, visit_at, -1))
@@ -256,4 +278,73 @@ def generate_recommendation(
         },
         "warnings": [WARNING_MESSAGES[code] for code in warning_codes],
         "warningCodes": warning_codes,
+    }
+
+
+def generate_trip(
+    data: RecommendationInput,
+    number_of_days: int,
+    candidates: list[RecommendationCandidate],
+    places: list[PlaceCandidate] | None = None,
+) -> dict[str, Any]:
+    """A 1-3 day trip: one `generate_recommendation` per day (same clock time, next calendar day).
+
+    Restaurants and places already used on an earlier day are not repeated (restaurants are reused only when the
+    area has fewer than one per meal), requested places still missing are carried to the next day, and the budget
+    is shared by the whole trip. All times, distances and costs come from the single-day engine.
+    """
+    places = places or []
+    used_restaurants: set[str] = set()
+    used_places: set[str] = set()
+    spent = 0
+    days: list[dict[str, Any]] = []
+    codes: list[str] = []
+    for index in range(number_of_days):
+        fresh = [candidate for candidate in candidates if candidate["id"] not in used_restaurants]
+        day_candidates = fresh if len(fresh) >= len(data.meal_types) else candidates
+        day_data = replace(
+            data,
+            start_at=data.start_at + timedelta(days=index),
+            budget=max(0, data.budget - spent),
+            must_visit_place_ids=tuple(pid for pid in data.must_visit_place_ids if pid not in used_places),
+        )
+        result = generate_recommendation(
+            day_data, day_candidates, [place for place in places if place["id"] not in used_places]
+        )
+        for stop in result["stops"]:
+            if stop["restaurant"]:
+                used_restaurants.add(stop["restaurant"]["id"])
+            if stop["place"]:
+                used_places.add(stop["place"]["id"])
+        spent += result["summary"]["totalCost"]
+        codes.extend(code for code in result["warningCodes"] if code not in codes)
+        days.append(
+            {
+                "day": index + 1,
+                "date": to_vietnam_time(day_data.start_at).date().isoformat(),
+                "stops": result["stops"],
+                "summary": result["summary"],
+                "warningCodes": result["warningCodes"],
+            }
+        )
+
+    if any(pid not in used_places for pid in data.must_visit_place_ids):
+        codes.append("MUST_VISIT_NOT_SCHEDULED")
+    summaries = [day["summary"] for day in days]
+    return {
+        "days": days,
+        "summary": {
+            "numberOfDays": number_of_days,
+            "selectedStops": sum(item["selectedStops"] for item in summaries),
+            "restaurantStops": sum(item["restaurantStops"] for item in summaries),
+            "placeStops": sum(item["placeStops"] for item in summaries),
+            "unknownCostStops": sum(item["unknownCostStops"] for item in summaries),
+            "totalCost": sum(item["totalCost"] for item in summaries),
+            "totalDistanceKm": to_fixed(sum(item["totalDistanceKm"] for item in summaries), 2),
+            "totalTravelMinutes": sum(item["totalTravelMinutes"] for item in summaries),
+            "isRouteEstimated": True,
+        },
+        "missingMustVisitPlaceIds": [pid for pid in data.must_visit_place_ids if pid not in used_places],
+        "warnings": [WARNING_MESSAGES[code] for code in codes],
+        "warningCodes": codes,
     }

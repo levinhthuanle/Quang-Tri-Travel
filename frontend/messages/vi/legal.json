@@ -40,7 +40,8 @@
           "Cookie phiên đăng nhập (vqt_session): web tự tạo một mã khách ẩn danh để giữ quán yêu thích và chuyến đi bạn đã lưu, tối đa 365 ngày. Nếu bạn đăng ký tài khoản, phiên đăng nhập kéo dài 7 ngày.",
           "Cookie ngôn ngữ (NEXT_LOCALE), chỉ khi bạn đổi ngôn ngữ.",
           "Trong trình duyệt (localStorage): lựa chọn bật/tắt và âm lượng nhạc nền.",
-          "Trên máy chủ: quán yêu thích và chuyến đi đã lưu gắn với mã khách hoặc tài khoản. Nếu bạn đăng ký: email, họ tên và mật khẩu đã được mã hoá."
+          "Trên máy chủ: quán yêu thích và chuyến đi đã lưu gắn với mã khách hoặc tài khoản. Nếu bạn đăng ký: email, họ tên và mật khẩu đã được mã hoá.",
+          "Trợ lý lịch trình: câu hỏi và câu trả lời được lưu trên máy chủ 30 ngày, gắn với mã khách hoặc tài khoản, để bạn tải lại trang vẫn hỏi tiếp được. Bấm \"Cuộc trò chuyện mới\" để xoá cuộc trò chuyện hiện tại sớm hơn."
         ]
       },
       {
@@ -54,7 +55,8 @@
         "title": "Dịch vụ bên ngoài",
         "items": [
           "Bản đồ tải ô bản đồ từ máy chủ OpenStreetMap, nên OpenStreetMap nhận được địa chỉ IP của bạn khi bạn xem bản đồ.",
-          "Link \"Mở trên Google Maps\" chỉ mở Google Maps khi bạn bấm vào."
+          "Link \"Mở trên Google Maps\" chỉ mở Google Maps khi bạn bấm vào.",
+          "Khi bạn hỏi trợ lý lịch trình, nội dung tin nhắn (cùng dữ liệu địa điểm, quán ăn liên quan) được gửi tới nhà cung cấp mô hình AI để tạo câu trả lời. Đừng gửi thông tin cá nhân nhạy cảm trong tin nhắn."
         ]
       },
       {

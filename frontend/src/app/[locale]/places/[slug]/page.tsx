@@ -50,6 +50,18 @@ export default async function PlaceDetailPage({ params }: Props) {
                 <dt className="text-content-muted">{t("address")}</dt>
                 <dd className="font-semibold">{place.address}</dd>
               </div>
+              {place.openingHoursVi ? (
+                <div>
+                  <dt className="text-content-muted">{t("openingHours")}</dt>
+                  <dd className="font-semibold">{place.openingHoursVi}</dd>
+                </div>
+              ) : null}
+              {place.ticketPriceVi ? (
+                <div>
+                  <dt className="text-content-muted">{t("ticketPrice")}</dt>
+                  <dd className="font-semibold">{place.ticketPriceVi}</dd>
+                </div>
+              ) : null}
               {mapHref ? (
                 <div>
                   <dt className="text-content-muted">{t("area")}</dt>

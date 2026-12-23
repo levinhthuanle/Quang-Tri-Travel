@@ -307,6 +307,9 @@ export type StayCard = {
 export type PlaceDetail = PlaceCard & {
   code: string | null;
   descriptionVi: string;
+  /** Free text set from the admin panel; null when unknown. */
+  openingHoursVi: string | null;
+  ticketPriceVi: string | null;
   images: Array<{ url: string; alt: string }>;
   nearbyStays: StayCard[];
 };

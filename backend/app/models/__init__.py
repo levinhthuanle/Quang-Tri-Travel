@@ -6,6 +6,10 @@ Timestamps are stored as `timestamp(3)` without time zone, in UTC.
 
 from app.models.entities import (
     Area,
+    AssistantConversation,
+    AssistantDraft,
+    AssistantMessage,
+    AssistantUsage,
     AuthAccount,
     Favorite,
     FoodTour,
@@ -41,6 +45,10 @@ from app.models.enums import (
 
 __all__ = [
     "Area",
+    "AssistantConversation",
+    "AssistantDraft",
+    "AssistantMessage",
+    "AssistantUsage",
     "AuthAccount",
     "AuthProvider",
     "Favorite",

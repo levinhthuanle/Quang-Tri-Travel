@@ -262,6 +262,54 @@ def generate_and_save_food_tour(db: Session, user_id: str, data: CreateFoodTour)
     return {"tour": get_user_food_tour(db, user_id, tour.id), "result": result}
 
 
+def save_planned_trip(db: Session, user_id: str, plan: dict[str, Any]) -> dict[str, Any]:
+    """Save an already planned (server-validated) trip, e.g. a trip-assistant draft, as a SAVED tour.
+
+    `plan`: areaId, title, startAddress, startLatitude, startLongitude, startAt (aware datetime), durationHours,
+    numberOfDays, numberOfPeople, budget, transportMode, preferences (dict), summary (totalCost, totalDistanceKm,
+    totalTravelMinutes) and `stops`: engine stops (generate_recommendation shape) of every day, in visiting order.
+    Returns the tour detail payload.
+    """
+    summary = plan["summary"]
+    tour = FoodTour(
+        user_id=user_id,
+        area_id=plan["areaId"],
+        title=plan["title"],
+        start_address=plan["startAddress"],
+        start_latitude=plan["startLatitude"],
+        start_longitude=plan["startLongitude"],
+        start_at=_db_time(plan["startAt"]),
+        duration_hours=plan["durationHours"],
+        number_of_days=plan["numberOfDays"],
+        number_of_people=plan["numberOfPeople"],
+        budget=plan["budget"],
+        transport_mode=plan["transportMode"],
+        preferences=plan["preferences"],
+        total_cost=summary["totalCost"],
+        total_distance_km=summary["totalDistanceKm"],
+        total_travel_minutes=summary["totalTravelMinutes"],
+        status=TourStatus.SAVED,
+        stops=[
+            FoodTourStop(
+                restaurant_id=stop["restaurant"]["id"] if stop["restaurant"] else None,
+                place_id=stop["place"]["id"] if stop["place"] else None,
+                stop_order=order,
+                meal_type=stop["mealType"],
+                planned_arrival_at=_db_time(datetime.fromisoformat(stop["plannedArrivalAt"].replace("Z", "+00:00"))),
+                estimated_meal_minutes=stop["estimatedMealMinutes"],
+                estimated_travel_minutes=stop["estimatedTravelMinutes"],
+                distance_from_previous_km=stop["distanceFromPreviousKm"],
+                estimated_cost=stop["estimatedCost"],
+                reason=stop["reason"] or "Trip assistant",
+            )
+            for order, stop in enumerate(plan["stops"], start=1)
+        ],
+    )
+    db.add(tour)
+    db.commit()
+    return get_user_food_tour(db, user_id, tour.id)
+
+
 def list_user_food_tours(db: Session, user_id: str) -> list[dict[str, Any]]:
     """listUserFoodTours: the list `select` + `_count`, with `summary.stopCount` = `_count.stops`."""
     tours = db.scalars(

@@ -18,7 +18,15 @@ dependencies = [
   "cuid2>=2.0",
   "httpx>=0.28",
   "pillow>=13.0.0",
+  # Trip assistant (feature 007): Claude via the official SDK, Weaviate vector index, local e5-small embeddings.
+  "anthropic>=2.25",
+  "weaviate-client>=4.25",
+  "fastembed>=0.10",
 ]
+
+[project.optional-dependencies]
+# SAP AI Core (Generative AI Hub) client, only for local assistant testing (ASSISTANT_PROVIDER=sap_aicore).
+aicore = ["sap-ai-sdk-gen[amazon]>=7.6"]
 
 [dependency-groups]
 dev = ["pytest>=8.3", "ruff>=0.8"]

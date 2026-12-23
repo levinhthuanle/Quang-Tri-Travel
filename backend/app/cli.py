@@ -1,4 +1,4 @@
-"""Backend command line: `uv run python -m app.cli migrate|seed|preflight|prune-guests`."""
+"""Backend command line: `uv run python -m app.cli migrate|seed|preflight|prune-guests|index-knowledge|...`."""
 
 import argparse
 import json
@@ -109,6 +109,31 @@ def cmd_prune_guests(days: int) -> int:
     return 0
 
 
+def cmd_index_knowledge() -> int:
+    """Rebuild the trip-assistant search index (Weaviate) from the catalog in Postgres. Reads the database only,
+    but keeps the local-database guard so an index is never built from (or pointed at) a remote database by mistake."""
+    from app.modules.assistant.retrieval import index_knowledge
+    from app.seed.seed import assert_local_database
+
+    assert_local_database()
+    with SessionLocal() as db:
+        summary = index_knowledge(db, recreate=True)
+    for key, value in summary.items():
+        print(f"{key:14s} {value}")
+    print("Knowledge index rebuilt.")
+    return 0
+
+
+def cmd_prune_assistant(days: int | None) -> int:
+    """Delete trip-assistant conversations (and their drafts) idle for longer than the retention period."""
+    from app.modules.assistant.service import purge_expired
+
+    with SessionLocal() as db:
+        deleted = purge_expired(db, days)
+    print(f"Deleted {deleted} assistant conversation(s).")
+    return 0
+
+
 def cmd_preflight() -> int:
     """Deployment readiness checks (port of frontend/scripts/preflight.ts, adapted to Alembic)."""
     settings = get_settings()
@@ -168,12 +193,29 @@ def cmd_preflight() -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="python -m app.cli")
-    parser.add_argument("command", choices=["migrate", "seed", "import-catalog", "preflight", "prune-guests"])
-    parser.add_argument("--days", type=int, default=30, help="prune-guests: minimum age in days (default 30)")
+    parser.add_argument(
+        "command",
+        choices=[
+            "migrate",
+            "seed",
+            "import-catalog",
+            "preflight",
+            "prune-guests",
+            "index-knowledge",
+            "prune-assistant",
+        ],
+    )
+    parser.add_argument(
+        "--days", type=int, default=None, help="prune-guests / prune-assistant: minimum age in days (default 30)"
+    )
     parser.add_argument("--dir", default=None, help="import-catalog: data_clean directory (default CATALOG_DIR)")
     args = parser.parse_args(argv)
     if args.command == "prune-guests":
-        return cmd_prune_guests(args.days)
+        return cmd_prune_guests(args.days if args.days is not None else 30)
+    if args.command == "prune-assistant":
+        return cmd_prune_assistant(args.days)
+    if args.command == "index-knowledge":
+        return cmd_index_knowledge()
     if args.command == "import-catalog":
         return cmd_import_catalog(args.dir)
     return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()

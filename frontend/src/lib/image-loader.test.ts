@@ -8,6 +8,12 @@ describe("imageLoader", () => {
     );
   });
 
+  it("sends admin uploads to the backend resizer", () => {
+    expect(imageLoader({ src: "/api/media/uploads/places/abc/f00.webp", width: 384 })).toBe(
+      "/api/media/uploads/places/abc/f00.webp?w=384"
+    );
+  });
+
   it("uses the built-in optimizer with an allowed quality", () => {
     expect(imageLoader({ src: "/images/areas/x/cover.jpg", width: 750, quality: 55 })).toBe(
       "/_next/image?url=%2Fimages%2Fareas%2Fx%2Fcover.jpg&w=750&q=60"

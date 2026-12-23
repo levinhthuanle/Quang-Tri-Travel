@@ -32,6 +32,9 @@ class RecommendationInput:
     desired_stops: int
     max_distance_km: float
     meal_types: list[str]
+    # Places the traveller asked for by name: tried first in every gap between meals (and may lie outside
+    # `max_distance_km`). Empty = the original behaviour.
+    must_visit_place_ids: tuple[str, ...] = ()
 
 
 @dataclass
