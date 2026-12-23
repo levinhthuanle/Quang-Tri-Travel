@@ -48,11 +48,16 @@ export function HomeTopBar({ labels, isSignedIn }: { labels: Labels; isSignedIn:
     <header
       className={cn(
         "fixed inset-x-0 top-0 z-40 transition-[background-color,box-shadow,color] duration-300",
-        light ? "bg-[#fffaf1]/95 text-[var(--d-ink)] shadow-[0_1px_0_rgb(28_37_48/0.08)] backdrop-blur" : "text-white"
+        light ? "bg-[#fffaf1]/95 text-[var(--d-ink)] shadow-[0_1px_0_rgb(28_37_48/0.08)]" : "text-white"
       )}
     >
       <nav aria-label={labels.nav} className="flex h-16 items-center gap-3 px-[var(--d-gutter)]">
-        <Link aria-label={labels.home} className="flex shrink-0 items-center gap-2.5" href="/" onClick={() => setOpen(false)}>
+        <Link
+          aria-label={labels.home}
+          className="flex shrink-0 items-center gap-2.5"
+          href="/"
+          onClick={() => setOpen(false)}
+        >
           <BrandLogo className="size-9" priority />
           <span className="d-title hidden text-lg sm:inline">{labels.brand}</span>
         </Link>
@@ -97,7 +102,11 @@ export function HomeTopBar({ labels, isSignedIn }: { labels: Labels; isSignedIn:
           <ul className="grid gap-1 py-3 text-base">
             {labels.sections.map((item) => (
               <li key={item.href}>
-                <a className="block rounded-xl px-3 py-2.5 hover:bg-[var(--d-ink)]/5" href={item.href} onClick={() => setOpen(false)}>
+                <a
+                  className="block rounded-xl px-3 py-2.5 hover:bg-[var(--d-ink)]/5"
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </a>
               </li>
@@ -106,7 +115,11 @@ export function HomeTopBar({ labels, isSignedIn }: { labels: Labels; isSignedIn:
           <ul className="grid gap-1 border-t border-[var(--d-ink)]/10 pt-3 text-base font-semibold">
             {labels.pages.map((item) => (
               <li key={item.href}>
-                <Link className="block rounded-xl px-3 py-2.5 hover:bg-[var(--d-ink)]/5" href={item.href} onClick={() => setOpen(false)}>
+                <Link
+                  className="block rounded-xl px-3 py-2.5 hover:bg-[var(--d-ink)]/5"
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                >
                   {item.label}
                 </Link>
               </li>

@@ -14,16 +14,27 @@ export type Dish = {
   line: string;
   area: string;
   q?: string;
-  places: Array<{ slug: string; name: string; address: string; image: { url: string; alt: string } | null }>;
+  places: Array<{
+    slug: string;
+    name: string;
+    address: string;
+    image: { url: string; alt: string } | null;
+  }>;
 };
 
-const TINTS = ["#e0952b", "#c4573a", "#2f6f86", "#6b8f4e", "#7a4a2e"];
+const TINTS = ["#10131a", "#b23a1e", "#1f5b70", "#3f6b2f", "#5a3220"];
 
 /**
  * Noon: a tray seen from above (mâm cơm). Dishes sit around it; picking one turns the tray and opens the real
  * places to eat in the area the dish comes from. On small screens the dishes are a simple list of buttons.
  */
-export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: string; real: string; realLead: string } }) {
+export function NoonTable({
+  dishes,
+  labels
+}: {
+  dishes: Dish[];
+  labels: { see: string; real: string; realLead: string };
+}) {
   const [active, setActive] = useState(0);
   const scope = useRef<HTMLDivElement>(null);
   const { contextSafe } = useGSAP({ scope });
@@ -35,14 +46,24 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
     const turn = { duration: 1.1, ease: "power3.inOut" };
     // The tray turns so the chosen dish comes to the top; labels turn back so they stay upright.
     gsap.to("[data-tray]", { rotate: (-360 / dishes.length) * index, ...turn });
-    gsap.to("[data-dish-label]", { rotate: (360 / dishes.length) * index, ...turn });
-    gsap.fromTo("[data-dish-detail] > *", { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: "power2.out" });
+    gsap.to("[data-dish-label]", {
+      rotate: (360 / dishes.length) * index,
+      ...turn
+    });
+    gsap.fromTo(
+      "[data-dish-detail] > *",
+      { y: 16, autoAlpha: 0 },
+      { y: 0, autoAlpha: 1, duration: 0.6, stagger: 0.05, ease: "power2.out" }
+    );
   });
 
   return (
     <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,30rem)_1fr]" ref={scope}>
       <div className="relative mx-auto hidden aspect-square w-full max-w-[30rem] lg:block">
-        <div aria-hidden="true" className="absolute inset-[14%] rounded-full bg-[radial-gradient(circle,#fffdf7_0%,#f3dfb6_70%,#e8c98f_100%)] shadow-[inset_0_0_0_10px_rgb(122_74_46/0.12)]" />
+        <div
+          aria-hidden="true"
+          className="absolute inset-[14%] rounded-full bg-[#fff4d1] shadow-[inset_0_0_0_14px_rgb(16_19_26/0.08)]"
+        />
         <div className="absolute inset-0" data-tray>
           {dishes.map((item, index) => {
             const angle = (index / dishes.length) * Math.PI * 2 - Math.PI / 2;
@@ -55,7 +76,11 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
                 )}
                 key={item.key}
                 onClick={() => choose(index)}
-                style={{ left: `${50 + Math.cos(angle) * 38}%`, top: `${50 + Math.sin(angle) * 38}%`, background: TINTS[index % TINTS.length] }}
+                style={{
+                  left: `${50 + Math.cos(angle) * 38}%`,
+                  top: `${50 + Math.sin(angle) * 38}%`,
+                  background: TINTS[index % TINTS.length]
+                }}
                 type="button"
               >
                 <span data-dish-label>{item.name}</span>
@@ -70,7 +95,10 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
           {dishes.map((item, index) => (
             <button
               aria-pressed={index === active}
-              className={cn("min-h-11 rounded-full px-4 text-sm font-semibold", index === active ? "bg-[var(--d-ink)] text-white" : "bg-white/70")}
+              className={cn(
+                "min-h-11 rounded-full px-4 text-sm font-semibold",
+                index === active ? "bg-[var(--d-ink)] text-white" : "bg-white/70"
+              )}
               key={item.key}
               onClick={() => choose(index)}
               type="button"
@@ -91,10 +119,23 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
               <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
                 {dish.places.map((place) => (
                   <li key={place.slug}>
-                    <Link className="group block" href={{ pathname: "/restaurants/[slug]", params: { slug: place.slug } }} prefetch={false}>
-                      <span className="relative block aspect-[4/3] overflow-hidden rounded-2xl bg-white/60">
+                    <Link
+                      className="group block"
+                      href={{
+                        pathname: "/restaurants/[slug]",
+                        params: { slug: place.slug }
+                      }}
+                      prefetch={false}
+                    >
+                      <span className="relative block aspect-[4/3] overflow-hidden rounded-md bg-white/60">
                         {place.image ? (
-                          <Image alt={place.image.alt} className="object-cover transition-transform duration-500 group-hover:scale-105" fill sizes="(min-width: 640px) 24vw, 60vw" src={place.image.url} />
+                          <Image
+                            alt={place.image.alt}
+                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                            fill
+                            sizes="(min-width: 640px) 24vw, 60vw"
+                            src={place.image.url}
+                          />
                         ) : null}
                       </span>
                       <span className="mt-2 block text-sm font-semibold leading-5">{place.name}</span>
@@ -106,7 +147,10 @@ export function NoonTable({ dishes, labels }: { dishes: Dish[]; labels: { see: s
           ) : null}
           <Link
             className="mt-6 inline-flex min-h-11 items-center rounded-full bg-[var(--d-ink)] px-5 text-sm font-semibold text-white"
-            href={{ pathname: "/restaurants", query: dish.q ? { q: dish.q } : { area: dish.area } }}
+            href={{
+              pathname: "/restaurants",
+              query: dish.q ? { q: dish.q } : { area: dish.area }
+            }}
           >
             {labels.see}
           </Link>

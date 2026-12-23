@@ -7,6 +7,7 @@ import { HomeTopBar } from "@/components/home/day/home-top-bar";
 import { Night } from "@/components/home/day/night";
 import { Noon } from "@/components/home/day/noon";
 import "@/components/home/day/day.css";
+import { displaySans } from "@/components/home/day/fonts";
 import { brand } from "@/config/brand";
 import { backend } from "@/lib/api/backend";
 import type { AreaSummary, RestaurantCard } from "@/lib/api/types";
@@ -20,14 +21,9 @@ import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
  */
 export default async function HomePage() {
   const foodAreas = [...new Set<string>([...DISHES.map((d) => d.area), ...TRIP_DAYS.map((d) => d.area)])];
-  const [tNav, tAppNav, tDawn, tNoon, tDusk, tEvening, tNight, user, places, stays, showDemoData, ...menus] = await Promise.all([
+  const [tNav, tAppNav, user, places, stays, showDemoData, ...menus] = await Promise.all([
     getTranslations("home.nav"),
     getTranslations("nav"),
-    getTranslations("home.dawn"),
-    getTranslations("home.noon"),
-    getTranslations("home.dusk"),
-    getTranslations("home.evening"),
-    getTranslations("home.night"),
     getCurrentUser(),
     backend.places.list(),
     backend.stays(),
@@ -45,46 +41,41 @@ export default async function HomePage() {
     const place = bySlug.get(slug);
     return place?.image ? [place] : [];
   });
-  const clock = {
-    dawn: { time: tDawn("time"), label: tDawn("label") },
-    noon: { time: tNoon("time"), label: tNoon("label") },
-    dusk: { time: tDusk("time"), label: tDusk("label") },
-    evening: { time: tEvening("time"), label: tEvening("label") },
-    night: { time: tNight("time"), label: "" }
-  };
 
   return (
-    <DayMotion clock={clock}>
-      <HomeTopBar
-        isSignedIn={Boolean(user && !user.isGuest)}
-        labels={{
-          brand: brand.name,
-          home: tNav("home"),
-          nav: tAppNav("mainNavigation"),
-          menu: tAppNav("openMenu"),
-          close: tNav("closeMenu"),
-          sections: [
-            { href: "#sang", label: tNav("dawn") },
-            { href: "#trua", label: tNav("noon") },
-            { href: "#chieu", label: tNav("dusk") },
-            { href: "#toi", label: tNav("evening") }
-          ],
-          pages: [
-            { href: "/restaurants", label: tAppNav("restaurants") },
-            { href: "/map", label: tAppNav("map") },
-            { href: "/tour-generator", label: tAppNav("planTour") },
-            { href: "/tours", label: tAppNav("tours") },
-            { href: "/favorites", label: tAppNav("favorites") }
-          ]
-        }}
-      />
-      <Dawn places={dawnPlaces} />
-      <main id="main-content">
-        <Noon restaurantsByArea={restaurantsByArea} />
-        <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />
-        <Evening stays={stays} />
-      </main>
-      <Night showDemoNote={showDemoData} />
-    </DayMotion>
+    <div className={displaySans.variable}>
+      <DayMotion>
+        <HomeTopBar
+          isSignedIn={Boolean(user && !user.isGuest)}
+          labels={{
+            brand: brand.name,
+            home: tNav("home"),
+            nav: tAppNav("mainNavigation"),
+            menu: tAppNav("openMenu"),
+            close: tNav("closeMenu"),
+            sections: [
+              { href: "#sang", label: tNav("dawn") },
+              { href: "#trua", label: tNav("noon") },
+              { href: "#chieu", label: tNav("dusk") },
+              { href: "#toi", label: tNav("evening") }
+            ],
+            pages: [
+              { href: "/restaurants", label: tAppNav("restaurants") },
+              { href: "/map", label: tAppNav("map") },
+              { href: "/tour-generator", label: tAppNav("planTour") },
+              { href: "/tours", label: tAppNav("tours") },
+              { href: "/favorites", label: tAppNav("favorites") }
+            ]
+          }}
+        />
+        <Dawn places={dawnPlaces} />
+        <main id="main-content">
+          <Noon restaurantsByArea={restaurantsByArea} />
+          <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />
+          <Evening stays={stays} />
+        </main>
+        <Night showDemoNote={showDemoData} />
+      </DayMotion>
+    </div>
   );
 }
