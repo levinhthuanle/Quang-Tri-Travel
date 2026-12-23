@@ -24,7 +24,7 @@ x-backend: &backend
     AUTH_SECRET: *auth-secret
     APP_ENV: ${APP_ENV:-development}
     # The local stack is seeded with demo data; production deployments must leave this false.
-    SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-true}
+    SHOW_DEMO_DATA: ${SHOW_DEMO_DATA:-false}
     OPENROUTESERVICE_API_KEY: ${OPENROUTESERVICE_API_KEY:-}
     ENABLE_EXTERNAL_ROUTING: ${ENABLE_EXTERNAL_ROUTING:-false}
     # Real catalog (places, stays, restaurants, images); gitignored, mounted read-only.
