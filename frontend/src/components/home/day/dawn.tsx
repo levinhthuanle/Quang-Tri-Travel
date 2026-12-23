@@ -1,8 +1,5 @@
 import Image from "next/image";
 import { getLocale, getTranslations } from "next-intl/server";
-import { BrandLogo } from "@/components/common/brand-logo";
-import { LanguageSwitcher } from "@/components/layout/language-switcher";
-import { brand } from "@/config/brand";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { PlaceCard } from "@/lib/api/types";
@@ -10,9 +7,9 @@ import { areaName } from "@/modules/areas/shared";
 import { StripControls } from "./strip-controls";
 
 /** 06:00 · Where to go. The opening frame (LCP photo, working search) and the places you will pass. */
-export async function Dawn({ places, isSignedIn }: { places: PlaceCard[]; isSignedIn: boolean }) {
+export async function Dawn({ places }: { places: PlaceCard[] }) {
   const locale = (await getLocale()) as AppLocale;
-  const [t, tNav] = await Promise.all([getTranslations("home.dawn"), getTranslations("home.nav")]);
+  const t = await getTranslations("home.dawn");
   const searchAction = getPathname({ href: "/restaurants", locale });
 
   return (
@@ -25,32 +22,8 @@ export async function Dawn({ places, isSignedIn }: { places: PlaceCard[]; isSign
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(28_37_48/0.45)_0%,rgb(28_37_48/0)_30%,rgb(28_37_48/0.1)_55%,rgb(28_37_48/0.7)_100%)]" />
         </div>
 
-        <nav aria-label={tNav("label")} className="flex items-center gap-5 px-[var(--d-gutter)] py-5">
-          <Link aria-label={tNav("home")} className="flex items-center gap-3" href="/">
-            <BrandLogo className="size-9" priority />
-            <span className="d-title hidden text-xl sm:inline">{brand.name}</span>
-          </Link>
-          <ol className="ml-auto hidden items-center gap-6 text-sm md:flex">
-            {(["dawn", "noon", "dusk"] as const).map((hour, i) => (
-              <li key={hour}>
-                <a className="underline-offset-4 hover:underline" href={["#sang", "#trua", "#chieu"][i]}>
-                  {tNav(hour)}
-                </a>
-              </li>
-            ))}
-          </ol>
-          <div className="ml-auto flex items-center gap-4 text-sm md:ml-4">
-            <Link className="hidden underline-offset-4 hover:underline sm:inline" href="/restaurants">
-              {tNav("places")}
-            </Link>
-            <Link className="hidden underline-offset-4 hover:underline sm:inline" href="/map">
-              {tNav("map")}
-            </Link>
-            <LanguageSwitcher className="text-content" isSignedIn={isSignedIn} />
-          </div>
-        </nav>
 
-        <div className="mt-auto grid gap-8 px-[var(--d-gutter)] pb-12 md:grid-cols-[1fr_minmax(0,24rem)] md:items-end md:pb-16">
+        <div className="mt-auto grid gap-8 px-[var(--d-gutter)] pb-12 pt-24 md:grid-cols-[1fr_minmax(0,24rem)] md:items-end md:pb-16">
           <div>
             <p className="d-rise flex items-baseline gap-3">
               <span className="d-hour text-5xl md:text-6xl">{t("time")}</span>

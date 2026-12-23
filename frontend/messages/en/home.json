@@ -7,7 +7,8 @@
     "dusk": "Plan",
     "places": "Places to eat",
     "map": "Map",
-    "clock": "Time of day in the journey"
+    "clock": "Time of day in the journey",
+    "closeMenu": "Close menu"
   },
   "dawn": {
     "time": "06:00",

@@ -2,9 +2,11 @@ import { getTranslations } from "next-intl/server";
 import { Dawn } from "@/components/home/day/dawn";
 import { DayMotion } from "@/components/home/day/day-motion";
 import { Dusk } from "@/components/home/day/dusk";
+import { HomeTopBar } from "@/components/home/day/home-top-bar";
 import { Night } from "@/components/home/day/night";
 import { Noon } from "@/components/home/day/noon";
 import "@/components/home/day/day.css";
+import { brand } from "@/config/brand";
 import { backend } from "@/lib/api/backend";
 import type { AreaSummary, RestaurantCard } from "@/lib/api/types";
 import { getCurrentUser } from "@/modules/identity";
@@ -17,7 +19,9 @@ import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
  */
 export default async function HomePage() {
   const foodAreas = [...new Set<string>([...DISHES.map((d) => d.area), ...TRIP_DAYS.map((d) => d.area)])];
-  const [tDawn, tNoon, tDusk, tNight, user, places, showDemoData, ...menus] = await Promise.all([
+  const [tNav, tAppNav, tDawn, tNoon, tDusk, tNight, user, places, showDemoData, ...menus] = await Promise.all([
+    getTranslations("home.nav"),
+    getTranslations("nav"),
     getTranslations("home.dawn"),
     getTranslations("home.noon"),
     getTranslations("home.dusk"),
@@ -47,7 +51,29 @@ export default async function HomePage() {
 
   return (
     <DayMotion clock={clock}>
-      <Dawn isSignedIn={Boolean(user && !user.isGuest)} places={dawnPlaces} />
+      <HomeTopBar
+        isSignedIn={Boolean(user && !user.isGuest)}
+        labels={{
+          brand: brand.name,
+          home: tNav("home"),
+          nav: tAppNav("mainNavigation"),
+          menu: tAppNav("openMenu"),
+          close: tNav("closeMenu"),
+          sections: [
+            { href: "#sang", label: tNav("dawn") },
+            { href: "#trua", label: tNav("noon") },
+            { href: "#chieu", label: tNav("dusk") }
+          ],
+          pages: [
+            { href: "/restaurants", label: tAppNav("restaurants") },
+            { href: "/map", label: tAppNav("map") },
+            { href: "/tour-generator", label: tAppNav("planTour") },
+            { href: "/tours", label: tAppNav("tours") },
+            { href: "/favorites", label: tAppNav("favorites") }
+          ]
+        }}
+      />
+      <Dawn places={dawnPlaces} />
       <main id="main-content">
         <Noon restaurantsByArea={restaurantsByArea} />
         <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />

@@ -103,6 +103,8 @@
 .d-strip::-webkit-scrollbar { display: none; }
 .d-strip > * { scroll-snap-align: start; }
 
+.day [data-hour] { scroll-margin-top: 4rem; }
+
 .day :focus-visible { outline: 2px solid var(--d-sea); outline-offset: 3px; }
 .day-dusk :focus-visible, .day-night :focus-visible { outline-color: #fff; }
 
