@@ -75,10 +75,12 @@ export async function Evening({ stays }: { stays: StayCard[] }) {
             },
             dining: t("dining"),
             call: t("call", { phone: "{phone}" }),
+            callShort: t("callShort"),
             noPhone: t("noPhone"),
             more: t("more"),
             less: t("less"),
             maps: t("maps"),
+            mapsShort: t("mapsShort"),
             mapsLabel: t("mapsLabel", { name: "{name}" })
           }}
           stays={views}
