@@ -7,7 +7,7 @@ import { useRef, type ReactNode } from "react";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-export const HOURS = ["dawn", "noon", "dusk", "evening", "night"] as const;
+export const HOURS = ["dawn", "noon", "dusk", "evening", "late", "night"] as const;
 export type Hour = (typeof HOURS)[number];
 
 /**
@@ -80,6 +80,7 @@ export function DayMotion({ children }: { children: ReactNode }) {
         <div className="day-noon" data-sky="noon" />
         <div className="day-dusk" data-sky="dusk" />
         <div className="day-evening" data-sky="evening" />
+        <div className="day-late" data-sky="late" />
         <div className="day-night" data-sky="night" />
       </div>
       {children}

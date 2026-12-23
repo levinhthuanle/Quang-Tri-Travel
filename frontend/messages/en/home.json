@@ -9,7 +9,8 @@
     "map": "Map",
     "clock": "Time of day in the journey",
     "closeMenu": "Close menu",
-    "evening": "Where to stay"
+    "evening": "Where to stay",
+    "late": "Assistant"
   },
   "dawn": {
     "time": "06:00",
@@ -112,5 +113,24 @@
     "less": "Show less",
     "maps": "See on Google Maps",
     "mapsLabel": "Open {name} on Google Maps (new tab)"
+  },
+  "late": {
+    "time": "20:30",
+    "label": "Before bed",
+    "title": "Where to tomorrow? Ask the assistant.",
+    "lead": "Tell the assistant how many days you have, who you travel with and what you like. It builds a trip from real places, places to eat and stays in Quảng Trị.",
+    "inputLabel": "Ask the trip assistant",
+    "placeholder": "For example: 2 days in Vĩnh Linh with small kids",
+    "send": "Send",
+    "examplesLabel": "Suggested questions",
+    "examples": [
+      "2 days in Vĩnh Linh with small kids",
+      "A day of eating in Đông Hà, breakfast to dinner",
+      "Cloud hunting in Khe Sanh: where to sleep?",
+      "The memorials in one day"
+    ],
+    "assistantName": "Về Quảng Trị assistant",
+    "greeting": "Hi! How many days will you spend in Quảng Trị, and do you prefer the sea, the mountains or history?",
+    "soon": "In development"
   }
 }

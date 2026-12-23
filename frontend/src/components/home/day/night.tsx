@@ -32,6 +32,9 @@ export async function Night({ showDemoNote }: { showDemoNote: boolean }) {
         <a className="underline-offset-4 hover:underline" href="#toi">
           {tNav("evening")}
         </a>
+        <a className="underline-offset-4 hover:underline" href="#tro-ly">
+          {tNav("late")}
+        </a>
         <Link className="underline-offset-4 hover:underline" href="/restaurants">
           {tNav("places")}
         </Link>

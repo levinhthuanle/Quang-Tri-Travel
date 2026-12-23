@@ -24,6 +24,7 @@
 .day-noon { background: #ffc93c; }
 .day-dusk { background: #e4572e; color: #fff; }
 .day-evening { background: #24276b; color: #fff; }
+.day-late { background: #151842; color: #fff; }
 .day-night { background: #0b0d1a; color: #e9e6f2; }
 
 .day-sky { position: fixed; inset: 0; z-index: -1; display: none; pointer-events: none; }
@@ -69,7 +70,7 @@
 .day [data-hour] { scroll-margin-top: 4rem; }
 
 .day :focus-visible { outline: 2px solid var(--d-sea); outline-offset: 3px; }
-.day-dusk :focus-visible, .day-evening :focus-visible, .day-night :focus-visible { outline-color: #fff; }
+.day-dusk :focus-visible, .day-evening :focus-visible, .day-late :focus-visible, .day-night :focus-visible { outline-color: #fff; }
 
 @media (prefers-reduced-motion: no-preference) {
   .d-rise { animation: d-rise 1.1s cubic-bezier(0.16, 1, 0.3, 1) both; }

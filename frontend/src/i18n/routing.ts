@@ -24,6 +24,7 @@ export const routing = defineRouting({
     "/tours": { vi: "/chuyen-di", en: "/trips" },
     "/tours/[id]": { vi: "/chuyen-di/[id]", en: "/trips/[id]" },
     "/tour-generator": { vi: "/tao-tour", en: "/tour-generator" },
+    "/assistant": { vi: "/tro-ly", en: "/assistant" },
     "/favorites": { vi: "/yeu-thich", en: "/favorites" },
     "/profile": { vi: "/ho-so", en: "/profile" },
     "/admin": "/admin"

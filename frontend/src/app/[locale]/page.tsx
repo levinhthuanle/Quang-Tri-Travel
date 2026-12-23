@@ -5,6 +5,7 @@ import { Dawn } from "@/components/home/day/dawn";
 import { DayMotion } from "@/components/home/day/day-motion";
 import { Dusk } from "@/components/home/day/dusk";
 import { Evening } from "@/components/home/day/evening";
+import { Late } from "@/components/home/day/late";
 import { HeroLoader } from "@/components/home/day/hero-loader";
 import { HomeTopBar } from "@/components/home/day/home-top-bar";
 import { Night } from "@/components/home/day/night";
@@ -73,7 +74,8 @@ export default async function HomePage() {
               { href: "#sang", label: tNav("dawn") },
               { href: "#trua", label: tNav("noon") },
               { href: "#chieu", label: tNav("dusk") },
-              { href: "#toi", label: tNav("evening") }
+              { href: "#toi", label: tNav("evening") },
+              { href: "#tro-ly", label: tNav("late") }
             ],
             pages: [
               { href: "/restaurants", label: tAppNav("restaurants") },
@@ -89,6 +91,7 @@ export default async function HomePage() {
           <Noon restaurantsByArea={restaurantsByArea} />
           <Dusk areas={areas} places={bySlug} restaurantsByArea={restaurantsByArea} />
           <Evening stays={stays} />
+          <Late />
         </main>
         <Night showDemoNote={showDemoData} />
       </DayMotion>
