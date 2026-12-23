@@ -118,8 +118,8 @@ export function PlaceRoute({ stops, labels }: { stops: RouteStop[]; labels: Labe
   return (
     <div className="day-route" ref={scope}>
       {live ? (
-        <div className="relative -mx-[var(--d-gutter)] h-[100svh] pt-16" data-route-pin>
-          <div className="grid h-full grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <div className="relative -mx-[var(--d-gutter)] h-[100svh] w-[calc(100%+2*var(--d-gutter))] pt-16" data-route-pin>
+          <div className="grid h-full grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
             <div className="relative h-full overflow-hidden">
               <RouteMap className="route-map h-full w-full" live onReady={setApi} stops={mapStops} />
               <p
@@ -132,14 +132,14 @@ export function PlaceRoute({ stops, labels }: { stops: RouteStop[]; labels: Labe
             <div className="relative h-full">
               {stops.map((stop) => (
                 <article
-                  className="invisible absolute inset-x-[var(--d-gutter)] top-1/2 -translate-y-1/2 opacity-0"
+                  className="invisible absolute inset-x-10 top-1/2 -translate-y-1/2 opacity-0"
                   data-stop-card
                   key={stop.slug}
                 >
                   <p className="d-hour text-6xl text-[#e4572e]">{km(stop.km)}</p>
-                  <div className="relative mt-5 aspect-[3/2] w-full overflow-hidden rounded-lg bg-black/10">
+                  <div className="relative mt-5 aspect-[3/2] max-h-[48svh] w-full overflow-hidden rounded-lg bg-black/10">
                     {stop.image ? (
-                      <Image alt={stop.image.alt} className="object-cover" fill sizes="40vw" src={stop.image.url} />
+                      <Image alt={stop.image.alt} className="object-cover" fill sizes="50vw" src={stop.image.url} />
                     ) : null}
                   </div>
                   <p className="mt-4 text-sm text-[var(--d-ink-soft)]">{stop.area}</p>
