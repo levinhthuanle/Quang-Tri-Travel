@@ -24,7 +24,7 @@ export async function LegalPage({
   return (
     <AppShell>
       <PageContainer size="5xl">
-        <article className="rounded-[28px] bg-surface-elevated/[0.65] p-6 shadow-panel md:p-10">
+        <article className="rounded-[28px] bg-surface-elevated/[0.88] p-6 shadow-panel md:p-10">
           <p className="text-sm font-semibold text-brand-strong">
             {t("draft", { date: formatDate(LEGAL_UPDATED_AT, locale) })}
           </p>

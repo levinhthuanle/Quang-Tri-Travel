@@ -29,7 +29,7 @@ export default async function TourHistoryPage() {
   return (
     <AppShell clientNamespaces={["tours"]}>
       <PageContainer size="6xl">
-        <header className="flex flex-col gap-4 rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-4 rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
             <h1 className="mt-2 text-page-title text-content">{t("title")}</h1>
@@ -44,15 +44,15 @@ export default async function TourHistoryPage() {
         {tours.length > 0 ? (
           <>
             <section className="grid gap-3 md:grid-cols-3">
-              <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+              <div className="rounded-[24px] bg-surface-elevated/[0.88] p-4 shadow-panel">
                 <p className="text-sm text-content-muted">{t("savedTours")}</p>
                 <p className="mt-1 text-2xl font-bold text-content">{tours.length}</p>
               </div>
-              <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+              <div className="rounded-[24px] bg-surface-elevated/[0.88] p-4 shadow-panel">
                 <p className="text-sm text-content-muted">{t("areas")}</p>
                 <p className="mt-1 text-2xl font-bold text-content">{new Set(areaNames).size}</p>
               </div>
-              <div className="rounded-[24px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+              <div className="rounded-[24px] bg-surface-elevated/[0.88] p-4 shadow-panel">
                 <p className="text-sm text-content-muted">{t("totalStops")}</p>
                 <p className="mt-1 text-2xl font-bold text-content">
                   {tours.reduce((total, tour) => total + tour.summary.stopCount, 0)}
@@ -66,7 +66,7 @@ export default async function TourHistoryPage() {
 
                 return (
                   <Link
-                    className="group overflow-hidden rounded-[28px] bg-surface-elevated/[0.65] shadow-panel transition motion-safe:hover:-translate-y-0.5"
+                    className="group overflow-hidden rounded-[28px] bg-surface-elevated/[0.88] shadow-panel transition motion-safe:hover:-translate-y-0.5"
                     href={{ pathname: "/tours/[id]", params: { id: tour.id } }}
                     key={tour.id}
                   >
@@ -129,7 +129,7 @@ export default async function TourHistoryPage() {
             </div>
           </>
         ) : (
-          <div className="grid gap-5 rounded-[28px] bg-surface-elevated/[0.65] p-8 text-center shadow-panel md:grid-cols-[1fr_auto] md:text-left">
+          <div className="grid gap-5 rounded-[28px] bg-surface-elevated/[0.88] p-8 text-center shadow-panel md:grid-cols-[1fr_auto] md:text-left">
             <div>
               <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-brand-soft text-brand-strong md:mx-0">
                 <MapPinned aria-hidden="true" size={24} />

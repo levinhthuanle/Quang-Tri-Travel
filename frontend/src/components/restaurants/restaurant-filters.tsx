@@ -26,7 +26,7 @@ export function RestaurantFilters({ areas, defaults, showPriceAndRating = true }
   const locale = useLocale();
 
   return (
-    <form className="rounded-[28px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+    <form className="rounded-[28px] bg-surface-elevated/[0.88] p-4 shadow-panel">
       <div className={`grid gap-3 md:grid-cols-2 ${showPriceAndRating ? "xl:grid-cols-7" : "xl:grid-cols-5"}`}>
         <label className="md:col-span-2 xl:col-span-2">
           <span className="text-xs font-bold uppercase text-content-subtle">{t("search")}</span>

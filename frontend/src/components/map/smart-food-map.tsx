@@ -130,7 +130,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
   return (
     <div className="grid gap-5 xl:grid-cols-[380px_1fr]">
       <aside className="space-y-4">
-        <section className="rounded-[28px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+        <section className="rounded-[28px] bg-surface-elevated/[0.88] p-4 shadow-panel">
           <div className="flex items-center justify-between gap-3">
             <div>
               <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
@@ -178,7 +178,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
           ) : null}
         </section>
 
-        <section className="rounded-[28px] bg-surface-elevated/[0.65] p-4 shadow-panel">
+        <section className="rounded-[28px] bg-surface-elevated/[0.88] p-4 shadow-panel">
           <div className="flex items-center justify-between">
             <h2 className="font-bold text-content">{t("panel.count", { count: filteredRestaurants.length })}</h2>
             <span className="text-xs font-semibold text-content-subtle">{t("panel.synced")}</span>
@@ -285,7 +285,7 @@ export function SmartFoodMap({ restaurants, areas }: SmartFoodMapProps) {
           </MapContainer>
         </div>
 
-        <div className="grid gap-3 rounded-[28px] bg-surface-elevated/[0.65] p-4 text-sm shadow-panel md:grid-cols-2">
+        <div className="grid gap-3 rounded-[28px] bg-surface-elevated/[0.88] p-4 text-sm shadow-panel md:grid-cols-2">
           <div>
             <p className="text-content-muted">{t("stats.visible")}</p>
             <p className="mt-1 text-lg font-bold">{filteredRestaurants.length}</p>

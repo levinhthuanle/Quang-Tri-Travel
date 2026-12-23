@@ -20,7 +20,7 @@ const SmartFoodMap = dynamic(
 function MapLoading() {
   const t = useTranslations("map");
   return (
-    <div className="grid min-h-[520px] place-items-center rounded-[28px] bg-surface-elevated/[0.65] p-6 shadow-panel md:min-h-[680px]">
+    <div className="grid min-h-[520px] place-items-center rounded-[28px] bg-surface-elevated/[0.88] p-6 shadow-panel md:min-h-[680px]">
       <p className="font-bold text-brand-strong">{t("loading")}</p>
     </div>
   );

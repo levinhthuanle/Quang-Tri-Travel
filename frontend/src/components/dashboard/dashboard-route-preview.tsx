@@ -19,7 +19,7 @@ type DashboardRoutePreviewProps = {
 export function DashboardRoutePreview({ points }: DashboardRoutePreviewProps) {
   const t = useTranslations("dashboard.preview");
   return (
-    <section className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+    <section className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel">
       <div className="flex items-center justify-between gap-3">
         <div>
           <p className="text-sm text-content-muted">{t("eyebrow")}</p>

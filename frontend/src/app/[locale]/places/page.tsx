@@ -57,7 +57,7 @@ export default async function PlacesPage({ searchParams }: Props) {
   return (
     <AppShell>
       <PageContainer>
-        <header className="flex flex-col gap-3 rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel md:flex-row md:items-end md:justify-between">
+        <header className="flex flex-col gap-3 rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel md:flex-row md:items-end md:justify-between">
           <div>
             <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
             <h1 className="mt-2 text-page-title text-content">{t("title")}</h1>

@@ -58,7 +58,7 @@ export default async function RestaurantsPage({ searchParams }: RestaurantsPageP
   return (
     <AppShell>
       <PageContainer>
-        <header className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+        <header className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel">
           <div className="flex flex-col gap-3 md:flex-row md:items-end md:justify-between">
             <div>
               <p className="text-sm font-semibold uppercase text-brand-strong">{t("eyebrow")}</p>
@@ -87,7 +87,7 @@ export default async function RestaurantsPage({ searchParams }: RestaurantsPageP
           }
         />
 
-        <div className="rounded-[24px] bg-surface-elevated/[0.65] px-4 py-3 text-sm font-semibold text-content-muted shadow-panel">
+        <div className="rounded-[24px] bg-surface-elevated/[0.88] px-4 py-3 text-sm font-semibold text-content-muted shadow-panel">
           {t("summary", {
             shown: items.length,
             total: pagination.total,
@@ -105,7 +105,7 @@ export default async function RestaurantsPage({ searchParams }: RestaurantsPageP
             ))}
           </div>
         ) : (
-          <div className="rounded-[28px] bg-surface-elevated/[0.65] p-8 text-center shadow-panel">
+          <div className="rounded-[28px] bg-surface-elevated/[0.88] p-8 text-center shadow-panel">
             <h2 className="text-section-title text-content">{t("emptyTitle")}</h2>
             <p className="mt-2 text-sm text-content-muted">{t("emptyBody")}</p>
           </div>
@@ -139,7 +139,7 @@ async function RestaurantPagination({
   return (
     <nav
       aria-label={t("paginationLabel")}
-      className="flex flex-col gap-3 rounded-[24px] bg-surface-elevated/[0.65] px-4 py-3 shadow-panel md:flex-row md:items-center md:justify-between"
+      className="flex flex-col gap-3 rounded-[24px] bg-surface-elevated/[0.88] px-4 py-3 shadow-panel md:flex-row md:items-center md:justify-between"
     >
       <p className="text-sm font-semibold text-content-muted">
         {t("pageOf", { page: pagination.page, totalPages: pagination.totalPages })}

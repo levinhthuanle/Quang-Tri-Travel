@@ -35,7 +35,7 @@ export default async function PlaceDetailPage({ params }: Props) {
           {t("back")}
         </Link>
 
-        <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.65] shadow-panel">
+        <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.88] shadow-panel">
           {cover ? (
             <div className="relative aspect-[16/9] max-h-[520px] w-full">
               <Image alt={cover.alt} className="object-cover" fill priority quality={75} sizes="(min-width: 1280px) 1200px, 100vw" src={cover.url} />
@@ -77,7 +77,7 @@ export default async function PlaceDetailPage({ params }: Props) {
         </header>
 
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-          <article className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel md:p-8">
+          <article className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel md:p-8">
             <h2 className="text-section-title">{t("about")}</h2>
             {paragraphs.length > 0 ? (
               <div className="mt-4 max-w-[70ch] space-y-4 text-base leading-8 text-content">
@@ -105,7 +105,7 @@ export default async function PlaceDetailPage({ params }: Props) {
           </article>
 
           {place.nearbyStays.length > 0 ? (
-            <aside className="h-fit rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+            <aside className="h-fit rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel">
               <h2 className="text-card-title">{t("stays")}</h2>
               <ul className="mt-4 space-y-4">
                 {place.nearbyStays.map((stay) => (

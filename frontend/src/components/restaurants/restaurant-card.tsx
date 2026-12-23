@@ -25,7 +25,7 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const phone = restaurant.phone?.split(",")[0]?.trim();
 
   return (
-    <article className="group grid gap-4 rounded-[28px] border border-line bg-surface-elevated/[0.65] p-4 shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 md:grid-cols-[172px_1fr]">
+    <article className="group grid gap-4 rounded-[28px] border border-line bg-surface-elevated/[0.88] p-4 shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 md:grid-cols-[172px_1fr]">
       <Link className="block" href={detailHref}>
         <RestaurantImage
           className="aspect-[4/3] rounded-app"

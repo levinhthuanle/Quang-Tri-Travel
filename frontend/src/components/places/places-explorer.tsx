@@ -84,7 +84,7 @@ export function PlacesExplorer({
   return (
     <>
       <form
-        className="grid gap-3 rounded-[28px] bg-surface-elevated/[0.65] p-4 shadow-panel md:grid-cols-[2fr_1fr]"
+        className="grid gap-3 rounded-[28px] bg-surface-elevated/[0.88] p-4 shadow-panel md:grid-cols-[2fr_1fr]"
         onSubmit={(e) => e.preventDefault()}
         role="search"
       >
@@ -115,7 +115,7 @@ export function PlacesExplorer({
         </label>
       </form>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[24px] bg-surface-elevated/[0.65] px-4 py-3 text-sm font-semibold text-content-muted shadow-panel">
+      <div className="flex flex-wrap items-center justify-between gap-2 rounded-[24px] bg-surface-elevated/[0.88] px-4 py-3 text-sm font-semibold text-content-muted shadow-panel">
         <p aria-live="polite">{labels.summary.replace("{count}", String(filtered.length))}</p>
         {area || q ? (
           <button
@@ -132,7 +132,7 @@ export function PlacesExplorer({
       </div>
 
       <div
-        className="relative z-0 h-[420px] overflow-hidden rounded-[28px] bg-surface-elevated/[0.65] shadow-panel md:h-[520px]"
+        className="relative z-0 h-[420px] overflow-hidden rounded-[28px] bg-surface-elevated/[0.88] shadow-panel md:h-[520px]"
         id="places-map"
       >
         <PlacesMap
@@ -144,7 +144,7 @@ export function PlacesExplorer({
       </div>
 
       {groups.length === 0 ? (
-        <div className="rounded-[28px] bg-surface-elevated/[0.65] p-8 text-center shadow-panel">
+        <div className="rounded-[28px] bg-surface-elevated/[0.88] p-8 text-center shadow-panel">
           <h2 className="text-section-title text-content">{labels.emptyTitle}</h2>
           <p className="mt-2 text-sm text-content-muted">{labels.emptyBody}</p>
         </div>
@@ -188,7 +188,7 @@ function PlaceCard({
   const href = { pathname: "/places/[slug]" as const, params: { slug: place.slug } };
   return (
     <article
-      className={`group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[28px] border bg-surface-elevated/[0.65] shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 ${
+      className={`group flex h-full scroll-mt-24 flex-col overflow-hidden rounded-[28px] border bg-surface-elevated/[0.88] shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 ${
         isSelected ? "border-brand-strong ring-2 ring-brand-strong" : "border-line"
       }`}
       id={`place-${place.slug}`}

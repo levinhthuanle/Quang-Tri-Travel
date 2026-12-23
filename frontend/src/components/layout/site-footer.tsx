@@ -11,7 +11,7 @@ type Tone = "light" | "dark";
 
 const TONES: Record<Tone, { root: string; muted: string; heading: string; link: string; rule: string }> = {
   light: {
-    root: "border-t border-line bg-surface-elevated/[0.65] text-content",
+    root: "border-t border-line bg-surface-elevated/[0.88] text-content",
     muted: "text-content-muted",
     heading: "text-content-subtle",
     link: "text-content hover:text-brand-strong",

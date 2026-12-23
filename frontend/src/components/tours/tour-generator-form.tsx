@@ -173,7 +173,7 @@ export function TourGeneratorForm({ areas, defaultAreaId }: TourGeneratorFormPro
     <div className="grid gap-5 xl:grid-cols-[430px_1fr]">
       <form
         aria-busy={isSubmitting}
-        className="space-y-4 rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel"
+        className="space-y-4 rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel"
         onSubmit={submitForm}
       >
         <div>
@@ -363,7 +363,7 @@ function TourResultPanel({
   warnings: WarningCode[];
 }) {
   return (
-    <section className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+    <section className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel">
       {isLoading ? (
         <GeneratingState />
       ) : result ? (
