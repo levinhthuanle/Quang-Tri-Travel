@@ -123,16 +123,16 @@
     "deleteNetwork": "Network error while deleting this trip."
   },
   "assistant": {
-    "metaTitle": "Trip assistant",
-    "title": "Trip assistant",
+    "label": "Trip assistant",
+    "name": "Về Quảng Trị assistant",
+    "soon": "In development",
     "you": "You",
+    "greeting": "Hi! How many days will you spend in Quảng Trị, with whom, and do you prefer the sea, the mountains or history?",
     "notReady": "The AI assistant is being built, so it cannot answer this yet. When it launches it will answer only from Về Quảng Trị's real data and always cite its sources.",
-    "meanwhile": "Meanwhile you can:",
-    "generator": "Use the trip planner",
-    "samples": "See 1–3 day sample trips",
-    "restaurants": "Find places to eat",
-    "askLabel": "Your question",
-    "ask": "Ask again",
-    "empty": "Where would you like to go, for how long, with whom?"
+    "useForm": "Meanwhile, pick an area and your preferences in the planner below, or",
+    "samples": "see 1–3 day sample trips",
+    "askLabel": "Ask the assistant",
+    "placeholder": "For example: 2 days in Vĩnh Linh with small kids",
+    "ask": "Send"
   }
 }

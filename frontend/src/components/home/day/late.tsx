@@ -7,7 +7,7 @@ export async function Late() {
   const locale = (await getLocale()) as AppLocale;
   const t = await getTranslations("home.late");
   const examples = t.raw("examples") as string[];
-  const action = getPathname({ href: "/assistant", locale });
+  const action = getPathname({ href: "/tour-generator", locale });
 
   return (
     <section
@@ -77,7 +77,7 @@ export async function Late() {
               <li key={q}>
                 <Link
                   className="block rounded-full px-4 py-2 text-sm ring-1 ring-white/25 transition hover:bg-white hover:text-[#151842]"
-                  href={{ pathname: "/assistant", query: { q } }}
+                  href={{ pathname: "/tour-generator", query: { q } }}
                 >
                   {q}
                 </Link>

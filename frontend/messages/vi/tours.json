@@ -123,16 +123,16 @@
     "deleteNetwork": "Lỗi mạng khi xóa chuyến đi này."
   },
   "assistant": {
-    "metaTitle": "Trợ lý lịch trình",
-    "title": "Trợ lý lịch trình",
+    "label": "Trợ lý lịch trình",
+    "name": "Trợ lý Về Quảng Trị",
+    "soon": "Đang xây dựng",
     "you": "Bạn",
+    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, cùng ai, và thích biển, núi hay di tích?",
     "notReady": "Trợ lý AI đang được xây dựng nên chưa trả lời được câu hỏi này. Khi ra mắt, trợ lý sẽ chỉ trả lời từ dữ liệu thật của Về Quảng Trị và luôn ghi nguồn.",
-    "meanwhile": "Trong lúc chờ, bạn có thể:",
-    "generator": "Dùng bộ lập lịch trình",
-    "samples": "Xem lịch trình mẫu 1–3 ngày",
-    "restaurants": "Tìm quán ăn",
-    "askLabel": "Câu hỏi của bạn",
-    "ask": "Hỏi lại",
-    "empty": "Bạn muốn đi đâu, mấy ngày, cùng ai?"
+    "useForm": "Trong lúc chờ, bạn chọn khu vực và sở thích ở bộ lập lịch trình bên dưới, hoặc",
+    "samples": "xem lịch trình mẫu 1–3 ngày",
+    "askLabel": "Hỏi trợ lý",
+    "placeholder": "Ví dụ: 2 ngày ở Vĩnh Linh cùng trẻ nhỏ",
+    "ask": "Gửi"
   }
 }
