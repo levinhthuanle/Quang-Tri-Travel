@@ -17,14 +17,18 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
       <div className="relative isolate flex min-h-[92svh] flex-col overflow-hidden text-white">
         <div className="absolute inset-0 -z-10 overflow-hidden">
           <div className="absolute inset-x-0 -top-[6%] h-[112%]" data-drift>
-            <Image
+            {/* The owner's photo at full fidelity: phones get a high-quality resize, larger screens the original file
+                untouched (no re-encoding). A loading screen covers the first second while it arrives. */}
+            {/* eslint-disable-next-line @next/next/no-img-element -- next/image would re-encode the original */}
+            <img
               alt={t("photo")}
-              className="object-cover"
-              fill
-              priority
-              quality={85}
+              className="absolute inset-0 h-full w-full object-cover"
+              data-hero-image
+              decoding="async"
+              fetchPriority="high"
               sizes="100vw"
-              src="/images/day/dawn-hero.jpg"
+              src="/images/day/dawn-hero-original.jpg"
+              srcSet="/images/day/dawn-hero-1280.jpg 1280w, /images/day/dawn-hero-2048.jpg 2048w, /images/day/dawn-hero-original.jpg 6127w"
             />
           </div>
           <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(28_37_48/0.45)_0%,rgb(28_37_48/0)_30%,rgb(28_37_48/0.1)_55%,rgb(28_37_48/0.7)_100%)]" />

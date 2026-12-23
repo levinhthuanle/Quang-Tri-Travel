@@ -25,7 +25,8 @@
     "allPlaces": "See everything on the map",
     "photos": "{count, plural, one {# photo} other {# photos}}",
     "stripPrevious": "Previous places",
-    "stripNext": "Next places"
+    "stripNext": "Next places",
+    "loading": "Loading photo"
   },
   "noon": {
     "time": "11:30",

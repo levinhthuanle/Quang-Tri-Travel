@@ -25,7 +25,8 @@
     "allPlaces": "Xem tất cả trên bản đồ",
     "photos": "{count, plural, other {# ảnh}}",
     "stripPrevious": "Xem địa điểm trước",
-    "stripNext": "Xem địa điểm tiếp"
+    "stripNext": "Xem địa điểm tiếp",
+    "loading": "Đang tải ảnh"
   },
   "noon": {
     "time": "11:30",

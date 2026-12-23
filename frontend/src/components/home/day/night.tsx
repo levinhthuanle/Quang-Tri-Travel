@@ -13,7 +13,11 @@ export async function Night({ showDemoNote }: { showDemoNote: boolean }) {
   ]);
   return (
     <footer className="day-night px-[var(--d-gutter)] pb-10 pt-20" data-hour="night">
-      <p aria-hidden="true" className="d-hour text-[clamp(5.5rem,19vw,16rem)] text-white/15 before:content-[attr(data-numeral)]" data-numeral={t("time")} />
+      <p
+        aria-hidden="true"
+        className="d-hour text-[clamp(5.5rem,19vw,16rem)] text-white/15 before:content-[attr(data-numeral)]"
+        data-numeral={t("time")}
+      />
       <p className="d-display -mt-[0.35em] max-w-[13ch] text-[clamp(3rem,8vw,7.5rem)]">{brand.slogan[locale]}</p>
       <nav aria-label={tNav("label")} className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
         <a className="underline-offset-4 hover:underline" href="#sang">

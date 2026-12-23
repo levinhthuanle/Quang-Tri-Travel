@@ -1,8 +1,11 @@
-import { getTranslations } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
+import { preload } from "react-dom";
+import type { AppLocale } from "@/i18n/routing";
 import { Dawn } from "@/components/home/day/dawn";
 import { DayMotion } from "@/components/home/day/day-motion";
 import { Dusk } from "@/components/home/day/dusk";
 import { Evening } from "@/components/home/day/evening";
+import { HeroLoader } from "@/components/home/day/hero-loader";
 import { HomeTopBar } from "@/components/home/day/home-top-bar";
 import { Night } from "@/components/home/day/night";
 import { Noon } from "@/components/home/day/noon";
@@ -19,11 +22,23 @@ import { DAWN_PLACES, DISHES, TRIP_DAYS } from "@/modules/home";
  * The homepage as one day in Quảng Trị (redesign 2026-12-23): 06:00 where to go, 11:30 what to eat, 17:30 plan the
  * trip, 19:30 where to stay, 21:00 close. Real data only for places and places to eat (GET /api/places, /api/restaurants).
  */
+const HERO_SRCSET =
+  "/images/day/dawn-hero-1280.jpg 1280w, /images/day/dawn-hero-2048.jpg 2048w, /images/day/dawn-hero-original.jpg 6127w";
+
 export default async function HomePage() {
+  // Start the hero download with the HTML, before the image tag is parsed.
+  preload("/images/day/dawn-hero-original.jpg", {
+    as: "image",
+    imageSrcSet: HERO_SRCSET,
+    imageSizes: "100vw",
+    fetchPriority: "high"
+  });
+  const locale = (await getLocale()) as AppLocale;
   const foodAreas = [...new Set<string>([...DISHES.map((d) => d.area), ...TRIP_DAYS.map((d) => d.area)])];
-  const [tNav, tAppNav, user, places, stays, showDemoData, ...menus] = await Promise.all([
+  const [tNav, tAppNav, tDawn, user, places, stays, showDemoData, ...menus] = await Promise.all([
     getTranslations("home.nav"),
     getTranslations("nav"),
+    getTranslations("home.dawn"),
     getCurrentUser(),
     backend.places.list(),
     backend.stays(),
@@ -45,6 +60,7 @@ export default async function HomePage() {
   return (
     <div className={displaySans.variable}>
       <DayMotion>
+        <HeroLoader brand={brand.name} label={tDawn("loading")} slogan={brand.slogan[locale]} />
         <HomeTopBar
           isSignedIn={Boolean(user && !user.isGuest)}
           labels={{
