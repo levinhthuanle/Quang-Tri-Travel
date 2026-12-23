@@ -2,7 +2,6 @@ import { getLocale, getTranslations } from "next-intl/server";
 import { getPathname, Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import type { PlaceCard } from "@/lib/api/types";
-import { PROVINCE_OUTLINE, ROUTE_BOUNDS } from "@/modules/home";
 import { haversineDistanceKm } from "@/modules/routing/shared";
 import { areaName } from "@/modules/areas/shared";
 import { PlaceRoute, type RouteStop } from "./place-route";
@@ -11,8 +10,7 @@ import { PlaceRoute, type RouteStop } from "./place-route";
 export async function Dawn({ places }: { places: PlaceCard[] }) {
   const locale = (await getLocale()) as AppLocale;
   const t = await getTranslations("home.dawn");
-  const route = projectRoute();
-  const stops = buildStops(places, route.project, (area) => areaName(area, locale));
+  const stops = buildStops(places, (area) => areaName(area, locale));
   const searchAction = getPathname({ href: "/restaurants", locale });
 
   return (
@@ -95,17 +93,8 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
           </p>
           <div className="mt-6">
             <PlaceRoute
-              height={route.height}
-              labels={{
-                km: t("routeKm", { km: "{km}" }),
-                open: t("routeOpen"),
-                map: t("allPlaces"),
-                mapLabel: t("routeMapLabel"),
-                hint: t("placesHint")
-              }}
-              outline={route.outline}
+              labels={{ km: t("routeKm", { km: "{km}" }), open: t("routeOpen"), hint: t("placesHint") }}
               stops={stops}
-              width={route.width}
             />
           </div>
           <Link
@@ -120,27 +109,8 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
   );
 }
 
-/** Equirectangular projection of the route frame into an SVG box 1000 units wide. */
-function projectRoute() {
-  const { minLat, maxLat, minLng, maxLng } = ROUTE_BOUNDS;
-  const k = Math.cos((((minLat + maxLat) / 2) * Math.PI) / 180);
-  const width = 1000;
-  const scale = width / ((maxLng - minLng) * k);
-  const height = Math.round((maxLat - minLat) * scale);
-  const project = (lat: number, lng: number) => ({ x: (lng - minLng) * k * scale, y: (maxLat - lat) * scale });
-  const outline = PROVINCE_OUTLINE.map(([lat, lng]) => {
-    const { x, y } = project(lat, lng);
-    return `${x.toFixed(1)},${y.toFixed(1)}`;
-  }).join(" ");
-  return { width, height, project, outline };
-}
-
 /** Stops with straight-line distance travelled so far (km, rounded). Places without coordinates are skipped. */
-function buildStops(
-  places: PlaceCard[],
-  project: (lat: number, lng: number) => { x: number; y: number },
-  area: (a: PlaceCard["area"]) => string
-): RouteStop[] {
+function buildStops(places: PlaceCard[], area: (a: PlaceCard["area"]) => string): RouteStop[] {
   const located = places.filter(
     (p): p is PlaceCard & { latitude: number; longitude: number } => p.latitude != null && p.longitude != null
   );
@@ -148,15 +118,14 @@ function buildStops(
     .reduce<RouteStop[]>((stops, place, i) => {
       const previous = located[i - 1];
       const km = (stops[i - 1]?.km ?? 0) + (previous ? haversineDistanceKm(previous, place) : 0);
-      const { x, y } = project(place.latitude, place.longitude);
       stops.push({
         slug: place.slug,
         name: place.nameVi,
         area: area(place.area),
         excerpt: place.excerptVi,
         km,
-        x,
-        y,
+        lat: place.latitude,
+        lng: place.longitude,
         image: place.image
       });
       return stops;

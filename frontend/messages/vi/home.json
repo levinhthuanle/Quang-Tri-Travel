@@ -27,8 +27,7 @@
     "loading": "Đang tải ảnh",
     "routeLead": "Từ đảo Cồn Cỏ vào bờ biển Vĩnh Linh, qua vĩ tuyến 17 xuống Đông Hà, rồi theo đường 9 lên Khe Sanh. Khoảng {km} km đường chim bay. Cuộn để đi cùng.",
     "routeKm": "km {km}",
-    "routeOpen": "Xem địa điểm",
-    "routeMapLabel": "Bản đồ tuyến đường qua các địa điểm của Quảng Trị"
+    "routeOpen": "Xem địa điểm"
   },
   "noon": {
     "time": "11:30",

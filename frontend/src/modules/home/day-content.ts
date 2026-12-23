@@ -20,8 +20,6 @@ export const DAWN_ROUTE = [
   "dinh-cu-vo"
 ] as const;
 
-/** The map frame of the route: former Quảng Trị (the outline continues north, off frame). */
-export const ROUTE_BOUNDS = { minLat: 16.5, maxLat: 17.28, minLng: 106.45, maxLng: 107.45 } as const;
 
 /**
  * Dishes of the noon chapter. Each links to the places to eat of the area it comes from (facts, owner to review):

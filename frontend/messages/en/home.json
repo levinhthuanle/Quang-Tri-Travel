@@ -27,8 +27,7 @@
     "loading": "Loading photo",
     "routeLead": "From Cồn Cỏ island to the Vĩnh Linh coast, across the 17th parallel to Đông Hà, then along Highway 9 to Khe Sanh. About {km} km as the crow flies. Scroll to come along.",
     "routeKm": "km {km}",
-    "routeOpen": "See this place",
-    "routeMapLabel": "Map of the route through Quảng Trị's places"
+    "routeOpen": "See this place"
   },
   "noon": {
     "time": "11:30",
