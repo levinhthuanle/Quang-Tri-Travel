@@ -87,7 +87,8 @@ export async function Dawn({ places }: { places: PlaceCard[] }) {
 
       {stops.length > 1 ? (
         <div className="px-[var(--d-gutter)] py-14 md:py-20">
-          <h2 className="d-title text-[clamp(2rem,4.2vw,3.5rem)]">{t("placesTitle")}</h2>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#e4572e]">{t("placesEyebrow")}</p>
+          <h2 className="d-title mt-2 text-[clamp(2rem,4.2vw,3.5rem)]">{t("placesTitle")}</h2>
           <p className="mt-2 max-w-[52ch] text-base leading-7 text-[var(--d-ink-soft)]">
             {t("routeLead", { km: stops[stops.length - 1].km })}
           </p>
