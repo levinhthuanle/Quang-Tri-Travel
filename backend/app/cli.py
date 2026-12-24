@@ -102,6 +102,24 @@ def cmd_import_wiki(dry_run: bool) -> int:
     return 0
 
 
+def cmd_import_wiki_images(dry_run: bool, per_place: int) -> int:
+    """Add Wikimedia Commons photos (with author and licence) to places imported by import-wiki."""
+    from app.seed.seed import assert_local_database
+    from app.seed.wiki_images import import_wiki_images
+
+    assert_local_database()
+    with SessionLocal() as db:
+        summary = import_wiki_images(db, per_place=per_place, dry_run=dry_run)
+    print(f"places         {summary['places']}")
+    print(f"photos         {summary['photos']}")
+    for key in ("withPhotos", "withoutPhotos"):
+        print(f"{key:14s} {len(summary[key])}")
+        for item in summary[key]:
+            print(f"  - {item}")
+    print("Dry run, nothing written." if dry_run else "Photos imported.")
+    return 0
+
+
 def cmd_prune_guests(days: int) -> int:
     """Delete guest rows older than `days` that never saved anything (spec 008: guest rows can pile up from bots)."""
     from datetime import timedelta
@@ -217,6 +235,7 @@ def main(argv: list[str] | None = None) -> int:
             "seed",
             "import-catalog",
             "import-wiki",
+            "import-wiki-images",
             "preflight",
             "prune-guests",
             "index-knowledge",
@@ -227,6 +246,7 @@ def main(argv: list[str] | None = None) -> int:
         "--days", type=int, default=None, help="prune-guests / prune-assistant: minimum age in days (default 30)"
     )
     parser.add_argument("--dry-run", action="store_true", help="import-wiki: show what would change, write nothing")
+    parser.add_argument("--per-place", type=int, default=4, help="import-wiki-images: photos per place (default 4)")
     parser.add_argument("--dir", default=None, help="import-catalog: data_clean directory (default CATALOG_DIR)")
     args = parser.parse_args(argv)
     if args.command == "prune-guests":
@@ -239,6 +259,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_import_catalog(args.dir)
     if args.command == "import-wiki":
         return cmd_import_wiki(args.dry_run)
+    if args.command == "import-wiki-images":
+        return cmd_import_wiki_images(args.dry_run, args.per_place)
     return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()
 
 

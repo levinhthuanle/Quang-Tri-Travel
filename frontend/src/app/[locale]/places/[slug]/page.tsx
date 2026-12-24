@@ -19,7 +19,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** A real tourist place (GET /api/places/{slug}): photos, the docx description, stays nearby. */
 export default async function PlaceDetailPage({ params }: Props) {
   const { slug } = await params;
-  const [place, t, locale] = await Promise.all([backend.places.get(slug), getTranslations("catalog.place"), getLocale()]);
+  const [place, t, locale] = await Promise.all([
+    backend.places.get(slug),
+    getTranslations("catalog.place"),
+    getLocale()
+  ]);
   if (!place) notFound();
   const [cover, ...rest] = place.images;
   const paragraphs = place.descriptionVi.split(/\n{2,}/).filter(Boolean);
@@ -38,7 +42,22 @@ export default async function PlaceDetailPage({ params }: Props) {
         <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.88] shadow-panel">
           {cover ? (
             <div className="relative aspect-[16/9] max-h-[520px] w-full">
-              <Image alt={cover.alt} className="object-cover" fill priority quality={75} sizes="(min-width: 1280px) 1200px, 100vw" src={cover.url} />
+              <Image
+                alt={cover.alt}
+                className="object-cover"
+                fill
+                priority
+                quality={75}
+                sizes="(min-width: 1280px) 1200px, 100vw"
+                src={cover.url}
+              />
+              {cover.credit ? (
+                <PhotoCredit
+                  className="absolute bottom-2 right-3 rounded-full bg-black/55 px-2.5 py-1 text-white"
+                  credit={cover.credit}
+                  label={t("photoBy")}
+                />
+              ) : null}
             </div>
           ) : null}
           <div className="p-5 md:p-8">
@@ -66,7 +85,12 @@ export default async function PlaceDetailPage({ params }: Props) {
                 <div>
                   <dt className="text-content-muted">{t("area")}</dt>
                   <dd>
-                    <a className="font-semibold text-brand-strong underline-offset-4 hover:underline" href={mapHref} rel="noreferrer" target="_blank">
+                    <a
+                      className="font-semibold text-brand-strong underline-offset-4 hover:underline"
+                      href={mapHref}
+                      rel="noreferrer"
+                      target="_blank"
+                    >
                       {t("openMap")}
                     </a>
                   </dd>
@@ -94,8 +118,19 @@ export default async function PlaceDetailPage({ params }: Props) {
                 <h2 className="mt-10 text-section-title">{t("photos")}</h2>
                 <ul className="mt-4 grid grid-cols-2 gap-3 md:grid-cols-3">
                   {rest.map((image) => (
-                    <li className="relative aspect-[4/3] overflow-hidden rounded-app" key={image.url}>
-                      <Image alt={image.alt} className="object-cover" fill sizes="(min-width: 768px) 30vw, 60vw" src={image.url} />
+                    <li key={image.url}>
+                      <div className="relative aspect-[4/3] overflow-hidden rounded-app">
+                        <Image
+                          alt={image.alt}
+                          className="object-cover"
+                          fill
+                          sizes="(min-width: 768px) 30vw, 60vw"
+                          src={image.url}
+                        />
+                      </div>
+                      {image.credit ? (
+                        <PhotoCredit className="mt-1 text-content-muted" credit={image.credit} label={t("photoBy")} />
+                      ) : null}
                     </li>
                   ))}
                 </ul>
@@ -111,7 +146,9 @@ export default async function PlaceDetailPage({ params }: Props) {
                 {place.nearbyStays.map((stay) => (
                   <li className="flex gap-3" key={stay.slug}>
                     <span className="relative size-14 shrink-0 overflow-hidden rounded-app-sm bg-surface-muted">
-                      {stay.image ? <Image alt="" className="object-cover" fill sizes="56px" src={stay.image.url} /> : null}
+                      {stay.image ? (
+                        <Image alt="" className="object-cover" fill sizes="56px" src={stay.image.url} />
+                      ) : null}
                     </span>
                     <span className="min-w-0 text-sm">
                       <span className="block font-semibold">{stay.name}</span>
@@ -130,5 +167,30 @@ export default async function PlaceDetailPage({ params }: Props) {
         </div>
       </PageContainer>
     </AppShell>
+  );
+}
+
+/** "Ảnh: Author · CC BY-SA 4.0" linking to the Commons file page (required attribution for imported photos). */
+function PhotoCredit({
+  credit,
+  label,
+  className
+}: {
+  credit: { author: string | null; license: string | null; sourceUrl: string | null };
+  label: string;
+  className?: string;
+}) {
+  const text = [credit.author, credit.license].filter(Boolean).join(" · ");
+  const body = `${label}: ${text}`;
+  return (
+    <p className={`line-clamp-1 text-[11px] leading-5 ${className ?? ""}`}>
+      {credit.sourceUrl ? (
+        <a className="underline-offset-2 hover:underline" href={credit.sourceUrl} rel="noreferrer" target="_blank">
+          {body}
+        </a>
+      ) : (
+        body
+      )}
+    </p>
   );
 }

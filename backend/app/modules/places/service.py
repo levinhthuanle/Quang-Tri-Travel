@@ -33,7 +33,13 @@ def _excerpt(text: str) -> str:
 
 
 def _images(images) -> list[dict[str, Any]]:
-    return [{"url": image.url, "alt": image.alt} for image in sorted(images, key=lambda image: image.sort_order)]
+    out = []
+    for image in sorted(images, key=lambda image: image.sort_order):
+        item: dict[str, Any] = {"url": image.url, "alt": image.alt}
+        if getattr(image, "credit", None) or getattr(image, "license", None):
+            item["credit"] = {"author": image.credit, "license": image.license, "sourceUrl": image.source_url}
+        out.append(item)
+    return out
 
 
 def _visible(model):

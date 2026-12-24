@@ -439,6 +439,10 @@ class PlaceImage(Base):
     url: Mapped[str] = mapped_column(Text)
     alt: Mapped[str] = mapped_column(Text)
     sort_order: Mapped[int] = mapped_column("sortOrder", Integer, default=0)
+    # Attribution for photos taken from elsewhere (e.g. Wikimedia Commons): author, licence, file page.
+    credit: Mapped[str | None] = mapped_column(Text)
+    license: Mapped[str | None] = mapped_column(Text)
+    source_url: Mapped[str | None] = mapped_column("sourceUrl", Text)
     created_at: Mapped[datetime] = mapped_column("createdAt", DateTime, default=utcnow)
 
     place: Mapped[Place] = relationship(back_populates="images")

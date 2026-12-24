@@ -310,6 +310,11 @@ export type PlaceDetail = PlaceCard & {
   /** Free text set from the admin panel; null when unknown. */
   openingHoursVi: string | null;
   ticketPriceVi: string | null;
-  images: Array<{ url: string; alt: string }>;
+  /** `credit` is set for photos taken from elsewhere (Wikimedia Commons): author, licence, file page. */
+  images: Array<{
+    url: string;
+    alt: string;
+    credit?: { author: string | null; license: string | null; sourceUrl: string | null };
+  }>;
   nearbyStays: StayCard[];
 };

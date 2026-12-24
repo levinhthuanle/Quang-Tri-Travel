@@ -3,6 +3,7 @@
  * Listed by domain so nothing is misattributed; the remaining photos came from the team and from locals.
  */
 export const PHOTO_SOURCE_DOMAINS = [
+  "commons.wikimedia.org",
   "dulich-media.quangtri.gov.vn",
   "nhandan.vn",
   "dantri.com.vn",
