@@ -1,0 +1,114 @@
+{
+  "footer": {
+    "label": "Chân trang",
+    "about": "Khám phá điểm đến, quán ăn, nơi lưu trú và lên lịch trình cho chuyến đi Quảng Trị.",
+    "explore": "Khám phá",
+    "areas": "Khu vực",
+    "yours": "Của bạn",
+    "contact": "Liên hệ",
+    "places": "Địa điểm",
+    "restaurants": "Quán ăn",
+    "map": "Bản đồ",
+    "planner": "Lập tour",
+    "samples": "Lịch trình mẫu",
+    "trips": "Chuyến đi đã lưu",
+    "favorites": "Yêu thích",
+    "email": "Email",
+    "phone": "Điện thoại / Zalo",
+    "social": "Mạng xã hội",
+    "pending": "Đang cập nhật",
+    "report": "Báo sai thông tin",
+    "reportHint": "Thấy quán đóng cửa, sai địa chỉ hay ảnh không đúng? Báo cho chúng tôi.",
+    "copyright": "© {year} {brand}",
+    "privacy": "Quyền riêng tư",
+    "terms": "Điều khoản sử dụng",
+    "credits": "Ghi công ảnh",
+    "osm": "Bản đồ © OpenStreetMap contributors"
+  },
+  "page": {
+    "draft": "Bản tóm tắt, đang được hoàn thiện. Cập nhật lần cuối: {date}.",
+    "contactPending": "Kênh liên hệ chính thức đang được cập nhật."
+  },
+  "privacy": {
+    "metaTitle": "Quyền riêng tư",
+    "title": "Quyền riêng tư",
+    "lead": "Về Quảng Trị dùng được mà không cần tài khoản. Chúng tôi chỉ lưu những gì cần để web nhớ lựa chọn của bạn.",
+    "sections": [
+      {
+        "title": "Dữ liệu được lưu",
+        "items": [
+          "Cookie phiên đăng nhập (vqt_session): web tự tạo một mã khách ẩn danh để giữ quán yêu thích và chuyến đi bạn đã lưu, tối đa 365 ngày. Nếu bạn đăng ký tài khoản, phiên đăng nhập kéo dài 7 ngày.",
+          "Cookie ngôn ngữ (NEXT_LOCALE), chỉ khi bạn đổi ngôn ngữ.",
+          "Trong trình duyệt (localStorage): lựa chọn bật/tắt và âm lượng nhạc nền.",
+          "Trên máy chủ: quán yêu thích và chuyến đi đã lưu gắn với mã khách hoặc tài khoản. Nếu bạn đăng ký: email, họ tên và mật khẩu đã được mã hoá.",
+          "Trợ lý lịch trình: câu hỏi và câu trả lời được lưu trên máy chủ 30 ngày, gắn với mã khách hoặc tài khoản, để bạn tải lại trang vẫn hỏi tiếp được. Bấm \"Cuộc trò chuyện mới\" để xoá cuộc trò chuyện hiện tại sớm hơn."
+        ]
+      },
+      {
+        "title": "Những gì chúng tôi không làm",
+        "items": [
+          "Không chạy quảng cáo, không dùng công cụ phân tích hay theo dõi của bên thứ ba.",
+          "Không bán hay chia sẻ dữ liệu của bạn để tiếp thị."
+        ]
+      },
+      {
+        "title": "Dịch vụ bên ngoài",
+        "items": [
+          "Bản đồ tải ô bản đồ từ máy chủ OpenStreetMap, nên OpenStreetMap nhận được địa chỉ IP của bạn khi bạn xem bản đồ.",
+          "Link \"Mở trên Google Maps\" chỉ mở Google Maps khi bạn bấm vào.",
+          "Khi bạn hỏi trợ lý lịch trình, nội dung tin nhắn (cùng dữ liệu địa điểm, quán ăn liên quan) được gửi tới nhà cung cấp mô hình AI để tạo câu trả lời. Đừng gửi thông tin cá nhân nhạy cảm trong tin nhắn."
+        ]
+      },
+      {
+        "title": "Quyền của bạn",
+        "items": [
+          "Xoá cookie trong trình duyệt để xoá mã khách; quán yêu thích và chuyến đi gắn với mã đó sẽ không còn truy cập được.",
+          "Bạn có thể yêu cầu xem hoặc xoá dữ liệu tài khoản qua kênh liên hệ ở chân trang."
+        ]
+      }
+    ]
+  },
+  "terms": {
+    "metaTitle": "Điều khoản sử dụng",
+    "title": "Điều khoản sử dụng",
+    "lead": "Về Quảng Trị là trang thông tin du lịch. Khi dùng web, bạn đồng ý với những điều sau.",
+    "sections": [
+      {
+        "title": "Thông tin để tham khảo",
+        "items": [
+          "Thông tin địa điểm, quán ăn và nơi lưu trú được tổng hợp và có thể đã thay đổi. Hãy kiểm tra giờ mở cửa, giá và đường đi trước khi đến.",
+          "Lịch trình do bộ lập tour tạo ra chỉ là gợi ý; thời gian và quãng đường là ước tính."
+        ]
+      },
+      {
+        "title": "Nội dung của bạn",
+        "items": [
+          "Đánh giá và góp ý bạn gửi phải trung thực, không xúc phạm, không quảng cáo. Chúng tôi có thể ẩn nội dung vi phạm.",
+          "Bạn chịu trách nhiệm về nội dung mình gửi."
+        ]
+      },
+      {
+        "title": "Hình ảnh",
+        "items": [
+          "Ảnh trên web thuộc về tác giả của chúng. Xem trang Ghi công ảnh để biết nguồn và cách liên hệ nếu bạn là tác giả."
+        ]
+      },
+      {
+        "title": "Thay đổi",
+        "items": [
+          "Điều khoản có thể được cập nhật; ngày cập nhật ghi ở đầu trang."
+        ]
+      }
+    ]
+  },
+  "credits": {
+    "metaTitle": "Ghi công ảnh",
+    "title": "Ghi công ảnh",
+    "lead": "Ảnh trên Về Quảng Trị do nhóm thực hiện tổng hợp từ ảnh tự chụp, ảnh do người dân và các quán gửi, và các trang tin, du lịch dưới đây. Quyền sử dụng một số ảnh vẫn đang được xác minh.",
+    "sourcesTitle": "Nguồn ảnh địa điểm",
+    "mapTitle": "Bản đồ",
+    "map": "Dữ liệu bản đồ © OpenStreetMap contributors, cấp phép ODbL.",
+    "authorTitle": "Bạn là tác giả của một bức ảnh?",
+    "author": "Liên hệ với chúng tôi qua kênh ở chân trang. Chúng tôi sẽ ghi tên bạn hoặc gỡ ảnh theo yêu cầu."
+  }
+}

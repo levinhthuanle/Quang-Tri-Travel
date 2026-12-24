@@ -22,7 +22,7 @@ export default async function ProfilePage() {
       <PageContainer size="6xl">
         {user.isGuest ? (
           // Guest mode (spec 008): no account to edit; invite the visitor to keep their data with one.
-          <section className="rounded-[28px] bg-surface-elevated/[0.65] p-6 shadow-panel backdrop-blur">
+          <section className="rounded-[28px] bg-surface-elevated/[0.88] p-6 shadow-panel backdrop-blur">
             <div className="flex flex-col gap-5 md:flex-row md:items-center">
               <span className="grid size-14 shrink-0 place-items-center rounded-full bg-brand-soft text-brand-strong">
                 <UserRound aria-hidden="true" size={26} />
@@ -50,7 +50,7 @@ export default async function ProfilePage() {
           </section>
         ) : (
           <>
-            <header className="flex flex-col gap-4 rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel backdrop-blur md:flex-row md:items-end md:justify-between">
+            <header className="flex flex-col gap-4 rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel backdrop-blur md:flex-row md:items-end md:justify-between">
               <div>
                 <p className="text-sm font-semibold uppercase text-brand-strong">{t("page.eyebrow")}</p>
                 <h1 className="mt-2 text-page-title text-content">{t("page.title", { brand: brand.name })}</h1>

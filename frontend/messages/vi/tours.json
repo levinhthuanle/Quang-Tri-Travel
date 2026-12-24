@@ -9,7 +9,9 @@
     "travelTime": "Thời gian di chuyển",
     "distance": "Quãng đường",
     "approxKm": "~ {value} km",
-    "stops": "Điểm dừng"
+    "stops": "Điểm dừng",
+    "priceUnknown": "Chưa rõ giá",
+    "unknownCostNote": "Chưa tính {count} quán chưa rõ giá"
   },
   "history": {
     "eyebrow": "Chuyến đi đã lưu",
@@ -29,7 +31,7 @@
   },
   "detail": {
     "backToHistory": "Quay lại lịch sử",
-    "startsAt": "Xuất phát tại {address}. Quãng đường chỉ là ước tính cho bản demo.",
+    "startsAt": "Xuất phát tại {address}. Quãng đường chỉ là ước tính.",
     "itinerary": "Lịch trình",
     "timeline": "Dòng thời gian",
     "orderedByArrival": "Sắp xếp theo giờ đến dự kiến",
@@ -50,8 +52,8 @@
       "defaultTitle": "Chuyến đi ẩm thực {area}",
       "area": "Khu vực",
       "startAddress": "Điểm xuất phát",
-      "defaultStartAddress": "Điểm xuất phát (demo) tại {area}",
-      "fallbackStartAddress": "Điểm xuất phát (demo)",
+      "defaultStartAddress": "Trung tâm {area}",
+      "fallbackStartAddress": "Trung tâm khu vực",
       "startTime": "Giờ xuất phát",
       "transport": "Phương tiện",
       "budgetAndGroup": "Ngân sách và nhóm",
@@ -81,7 +83,13 @@
         "estimate": "Đang ước tính lộ trình"
       },
       "emptyTitle": "Chuyến đi sẽ hiện ở đây",
-      "emptyBody": "Sau khi tạo, lộ trình đã lưu sẽ hiển thị các điểm dừng, chi phí và quãng đường."
+      "emptyBody": "Sau khi tạo, lộ trình đã lưu sẽ hiển thị các điểm dừng, chi phí và quãng đường.",
+      "warnings": {
+        "AREA_HAS_NO_STOPS": "Khu vực này chưa có quán ăn hay địa điểm tham quan nào.",
+        "NO_RESTAURANTS_IN_AREA": "Khu vực này chưa có quán ăn nên lịch trình chỉ gồm các điểm tham quan.",
+        "NOT_ENOUGH_RESTAURANTS": "Chưa đủ quán phù hợp cho mọi bữa bạn chọn.",
+        "UNKNOWN_PRICES": "Một số quán chưa rõ giá nên chưa được tính vào tổng chi phí."
+      }
     }
   },
   "editor": {
@@ -111,7 +119,10 @@
     "needsOneStop": "Chuyến đi cần ít nhất một điểm dừng.",
     "noMoreRestaurants": "Không còn quán ăn nào khác trong khu vực của chuyến đi này.",
     "saveFailed": "Không lưu được chuyến đi đã sửa.",
-    "saveNetwork": "Lỗi mạng khi lưu chuyến đi đã sửa."
+    "saveNetwork": "Lỗi mạng khi lưu chuyến đi đã sửa.",
+    "place": "Địa điểm tham quan",
+    "visitMinutes": "Thời gian tham quan (phút)",
+    "placeHint": "Điểm tham quan giữ nguyên; bạn có thể đổi giờ, thứ tự hoặc bỏ đi."
   },
   "actions": {
     "working": "Đang xử lý",
@@ -125,14 +136,77 @@
   "assistant": {
     "label": "Trợ lý lịch trình",
     "name": "Trợ lý Về Quảng Trị",
-    "soon": "Đang xây dựng",
     "you": "Bạn",
-    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, cùng ai, và thích biển, núi hay di tích?",
-    "notReady": "Trợ lý AI đang được xây dựng nên chưa trả lời được câu hỏi này. Khi ra mắt, trợ lý sẽ chỉ trả lời từ dữ liệu thật của Về Quảng Trị và luôn ghi nguồn.",
-    "useForm": "Trong lúc chờ, bạn chọn khu vực và sở thích ở bộ lập lịch trình bên dưới, hoặc",
-    "samples": "xem lịch trình mẫu 1–3 ngày",
-    "askLabel": "Hỏi trợ lý",
+    "assistant": "Trợ lý",
+    "greeting": "Chào bạn! Bạn muốn đi Quảng Trị mấy ngày, cùng ai, và thích biển, núi hay di tích? Kể cho mình nghe, mình sẽ lập lịch trình từ địa điểm và quán ăn thật.",
+    "examplesLabel": "Gợi ý câu hỏi",
+    "askLabel": "Nhập câu hỏi cho trợ lý",
     "placeholder": "Ví dụ: 2 ngày ở Vĩnh Linh cùng trẻ nhỏ",
-    "ask": "Gửi"
+    "send": "Gửi",
+    "stop": "Dừng",
+    "newChat": "Cuộc trò chuyện mới",
+    "messages": "Cuộc trò chuyện với trợ lý",
+    "remaining": "Còn {count, plural, other {# lượt hỏi}} hôm nay",
+    "stopped": "Đã dừng câu trả lời.",
+    "privacy": "Cuộc trò chuyện được lưu 30 ngày để bạn hỏi tiếp (<link>quyền riêng tư</link>). Trợ lý có thể sai, bạn kiểm tra lại giờ mở cửa và giá trước khi đi nhé.",
+    "disabled": {
+      "badge": "Đang bảo trì",
+      "title": "Trợ lý AI đang tạm nghỉ",
+      "body": "Trợ lý chưa được bật hoặc đang bảo trì. Bạn vẫn có thể tự lập lịch trình bằng bộ chọn bên dưới."
+    },
+    "status": {
+      "thinking": "Đang suy nghĩ…",
+      "search_catalog": "Đang tìm địa điểm…",
+      "get_place": "Đang xem chi tiết địa điểm…",
+      "list_areas": "Đang xem các khu vực…",
+      "plan_trip": "Đang lập lịch trình…"
+    },
+    "errors": {
+      "RATE_LIMITED": "Bạn đã hỏi nhiều quá rồi. Nghỉ một lát rồi hỏi tiếp nhé.",
+      "ASSISTANT_DISABLED": "Trợ lý đang tạm nghỉ. Bạn dùng bộ lập lịch trình bên dưới nhé.",
+      "PROVIDER_ERROR": "Trợ lý đang gặp trục trặc nên chưa trả lời được. Bạn thử lại sau ít phút nhé.",
+      "BAD_REQUEST": "Câu hỏi chưa hợp lệ (tối đa 1000 ký tự). Bạn sửa lại rồi gửi nhé.",
+      "NETWORK": "Mất kết nối giữa chừng. Bạn kiểm tra mạng rồi thử lại nhé."
+    },
+    "retry": "Gửi lại",
+    "sources": "Nguồn",
+    "openMaps": "Mở trên Google Maps (tab mới)",
+    "kind": {
+      "place": "Địa điểm",
+      "restaurant": "Quán ăn",
+      "stay": "Chỗ nghỉ"
+    },
+    "itinerary": {
+      "label": "Lịch trình gợi ý",
+      "days": "{count, plural, other {# ngày}}",
+      "day": "Ngày {day}",
+      "minutes": "{count} phút",
+      "totalCost": "Tổng chi phí",
+      "distance": "Quãng đường",
+      "km": "~ {value} km",
+      "unknownCostNote": "Chưa tính {count} điểm chưa rõ giá",
+      "save": "Lưu thành chuyến đi",
+      "saving": "Đang lưu…",
+      "saved": "Đã lưu vào chuyến đi của bạn.",
+      "viewTour": "Xem chuyến đi",
+      "saveFailed": "Không lưu được lịch trình này. Bạn thử lại nhé."
+    }
+  },
+  "stop": {
+    "sightseeing": "Tham quan",
+    "visitMinutes": "Tham quan {count} phút",
+    "place": "Địa điểm",
+    "reasons": {
+      "preferences": "Hợp sở thích: {tags}",
+      "vegetarian": "Có món chay",
+      "highlyRated": "Được đánh giá cao",
+      "withinKm": "Trong phạm vi {km} km",
+      "fitsBudget": "Vừa ngân sách",
+      "priceUnknown": "Chưa rõ giá",
+      "mealFit": "Hợp cho {meal}",
+      "spicy": "Có món cay như bạn thích",
+      "betweenMeals": "Tham quan giữa các bữa",
+      "sightseeing": "Điểm tham quan"
+    }
   }
 }

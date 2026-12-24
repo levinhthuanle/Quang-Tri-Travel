@@ -172,6 +172,9 @@ def test_stop_payload_shape_and_schedule():
     stop = result["stops"][0]
     assert set(stop) == {
         "order",
+        "kind",
+        "place",
+        "isCostKnown",
         "mealType",
         "plannedArrivalAt",
         "restaurant",
@@ -190,12 +193,16 @@ def test_stop_payload_shape_and_schedule():
     assert result["summary"] == {
         "requestedStops": 2,
         "selectedStops": 2,
+        "restaurantStops": 2,
+        "placeStops": 0,
+        "unknownCostStops": 0,
         "totalCost": 180_000,
         "totalDistanceKm": result["summary"]["totalDistanceKm"],
         "totalTravelMinutes": sum(s["estimatedTravelMinutes"] for s in result["stops"]),
         "isRouteEstimated": True,
     }
     assert result["warnings"] == []
+    assert result["warningCodes"] == []
 
 
 def test_diversity_penalty_prefers_a_different_second_stop():
@@ -207,7 +214,9 @@ def test_diversity_penalty_prefers_a_different_second_stop():
 
 
 def test_skips_closed_restaurants_and_far_ones():
-    closed = candidate(id="closed", openingHours=[])
+    closed = candidate(
+        id="closed", openingHours=[{"dayOfWeek": 1, "openTime": "07:00", "closeTime": "22:00", "isClosed": True}]
+    )
     far = candidate(id="far", latitude=17.5)
     result = generate_recommendation(make_input(desired_stops=1, meal_types=["BREAKFAST"]), [closed, far])
     assert result["stops"] == []
@@ -221,12 +230,22 @@ def test_vegetarian_filter():
     assert "Vegetarian friendly" in result["stops"][0]["reason"]
 
 
-def test_stops_are_ordered_by_nearest_neighbour():
-    near = candidate(id="near", tags=["lunch"], latitude=16.4640)
-    far = candidate(id="far", tags=["breakfast", "noodle", "local-food"], latitude=16.50, ratingAverage=5)
-    result = generate_recommendation(make_input(), [near, far])
-    assert [stop["restaurant"]["id"] for stop in result["stops"]] == ["near", "far"]
+def test_stops_follow_the_meal_slots_they_were_chosen_for():
+    # Each restaurant stays at the meal it was picked for (no re-ordering by distance after the pick).
+    lunch = candidate(id="lunch", tags=["lunch"], latitude=16.4640, ratingAverage=3)
+    breakfast = candidate(id="breakfast", tags=["breakfast", "noodle", "local-food"], latitude=16.47, ratingAverage=5)
+    result = generate_recommendation(make_input(), [lunch, breakfast])
+    assert [stop["restaurant"]["id"] for stop in result["stops"]] == ["breakfast", "lunch"]
     assert [stop["mealType"] for stop in result["stops"]] == ["BREAKFAST", "LUNCH"]
+
+
+def test_a_skipped_meal_keeps_the_next_meal_at_its_own_time():
+    lunch_only = candidate(
+        id="lunch", openingHours=[{"dayOfWeek": 1, "openTime": "11:00", "closeTime": "13:00", "isClosed": False}]
+    )
+    result = generate_recommendation(make_input(), [lunch_only])
+    assert [stop["mealType"] for stop in result["stops"]] == ["LUNCH"]
+    assert result["stops"][0]["plannedArrivalAt"] == "2026-07-27T04:30:00.000Z"
 
 
 # --- schema --------------------------------------------------------------------------------------------------
@@ -314,7 +333,7 @@ def test_generate_endpoint(client, db):
     assert response.status_code == 200
     data = response.json()["data"]
     assert data["engine"] == ENGINE_NAME
-    assert set(data) == {"engine", "stops", "summary", "warnings"}
+    assert set(data) == {"engine", "stops", "summary", "warnings", "warningCodes"}
     assert data["summary"]["selectedStops"] == 4
     assert seafood.id not in {stop["restaurant"]["id"] for stop in data["stops"]}
     assert all(stop["restaurant"]["areaId"] == area.id for stop in data["stops"])
@@ -342,3 +361,151 @@ def test_generate_endpoint_validation(client):
     assert response.status_code == 422
     response = client.post("/api/recommendations/generate", json={**START, "budget": "100000"})
     assert response.status_code == 422
+
+
+# --- real catalog data: unknown prices / ratings / hours, tourist places ---------------------------------------
+
+
+def real_restaurant(**overrides):
+    """Like the imported catalog: no price, no rating, no tags, no opening hours."""
+    return candidate(
+        **{
+            "hasPriceInfo": False,
+            "minPrice": 0,
+            "maxPrice": 0,
+            "ratingAverage": 0,
+            "ratingCount": 0,
+            "tags": [],
+            "openingHours": [],
+            "type": "RESTAURANT",
+            **overrides,
+        }
+    )
+
+
+def tourist_place(id_, latitude=16.47, longitude=107.60, **overrides):
+    return {
+        "id": id_,
+        "slug": id_,
+        "nameVi": f"Địa điểm {id_}",
+        "nameEn": None,
+        "areaId": "area-1",
+        "address": "",
+        "latitude": latitude,
+        "longitude": longitude,
+        "image": None,
+        **overrides,
+    }
+
+
+def test_unknown_price_restaurants_stay_eligible_and_are_not_budgeted():
+    result = generate_recommendation(
+        make_input(budget=20_000, preferences=[]),
+        [real_restaurant(id="a", type="CAFE"), real_restaurant(id="b", longitude=107.592)],
+    )
+    assert len(result["stops"]) == 2
+    for stop in result["stops"]:
+        assert stop["kind"] == "restaurant"
+        assert stop["isCostKnown"] is False
+        assert stop["estimatedCost"] == stop["estimatedCostPerPerson"] == 0
+        assert "Price not listed yet" in stop["reason"]
+        assert "Fits budget" not in stop["reason"]
+    assert result["summary"]["totalCost"] == 0
+    assert result["summary"]["unknownCostStops"] == 2
+    assert result["warningCodes"] == ["UNKNOWN_PRICES"]
+
+
+def test_missing_rating_scores_neutral_not_zero():
+    data = make_input(preferences=[])
+    unrated = score_candidate(real_restaurant(), data, "LUNCH")
+    badly_rated = score_candidate(real_restaurant(ratingAverage=1, ratingCount=3), data, "LUNCH")
+    well_rated = score_candidate(real_restaurant(ratingAverage=4.8, ratingCount=30), data, "LUNCH")
+    assert badly_rated.score < unrated.score < well_rated.score
+
+
+def test_untagged_restaurants_match_meals_by_type():
+    data = make_input(preferences=[])
+    cafe = score_candidate(real_restaurant(type="CAFE"), data, "BREAKFAST")
+    restaurant = score_candidate(real_restaurant(type="RESTAURANT"), data, "BREAKFAST")
+    assert cafe.score > restaurant.score
+    assert "Good fit for breakfast" in cafe.reasons
+
+
+def test_places_are_slotted_between_meals():
+    result = generate_recommendation(
+        make_input(preferences=[]),
+        [real_restaurant(id="breakfast", type="CAFE"), real_restaurant(id="lunch", longitude=107.595)],
+        [tourist_place("citadel"), tourist_place("far-away", latitude=17.5)],
+    )
+    assert [stop["kind"] for stop in result["stops"]] == ["restaurant", "place", "restaurant"]
+    assert [stop["order"] for stop in result["stops"]] == [1, 2, 3]
+    visit = result["stops"][1]
+    assert visit["place"]["id"] == "citadel"
+    assert visit["restaurant"] is None and visit["mealType"] is None
+    assert visit["estimatedCost"] == 0 and visit["recommendationScore"] is None
+    assert visit["reason"] == "Sightseeing between meals"
+    assert result["stops"][0]["plannedArrivalAt"] < visit["plannedArrivalAt"] < result["stops"][2]["plannedArrivalAt"]
+    assert visit["distanceFromPreviousKm"] > 0
+    assert result["summary"]["placeStops"] == 1 and result["summary"]["restaurantStops"] == 2
+    assert result["summary"]["totalTravelMinutes"] == sum(s["estimatedTravelMinutes"] for s in result["stops"])
+
+
+def test_a_place_only_day_when_the_area_has_no_restaurants():
+    result = generate_recommendation(make_input(desired_stops=4), [], [tourist_place("a"), tourist_place("b", 16.48)])
+    assert [stop["kind"] for stop in result["stops"]] == ["place", "place"]
+    assert result["stops"][0]["plannedArrivalAt"] == "2026-07-27T00:30:00.000Z"
+    assert result["stops"][1]["plannedArrivalAt"] > result["stops"][0]["plannedArrivalAt"]
+    assert result["warningCodes"] == ["NO_RESTAURANTS_IN_AREA"]
+
+
+def test_empty_area_warning():
+    result = generate_recommendation(make_input(), [], [tourist_place("too-far", latitude=18.0)])
+    assert result["stops"] == []
+    assert result["warningCodes"] == ["AREA_HAS_NO_STOPS"]
+    assert result["warnings"] == ["No restaurants or tourist places were found in or near this area yet."]
+
+
+def test_unknown_opening_hours_do_not_close_a_restaurant():
+    result = generate_recommendation(make_input(desired_stops=1, meal_types=["BREAKFAST"]), [real_restaurant()])
+    assert len(result["stops"]) == 1
+
+
+def make_place(db, area, **overrides):
+    from app.models import Place, PlaceImage
+
+    place = Place(
+        area_id=area.id,
+        slug=overrides.pop("slug", f"place-{area.slug}-{overrides.get('latitude', 0)}"),
+        name_vi=overrides.pop("name_vi", "Thành cổ"),
+        latitude=overrides.pop("latitude", 17.01),
+        longitude=overrides.pop("longitude", 106.81),
+        **overrides,
+    )
+    place.images = [PlaceImage(url="/media/places/a.jpg", alt="Ảnh", sort_order=0)]
+    db.add(place)
+    db.flush()
+    return place
+
+
+def test_generate_endpoint_mixes_unknown_price_restaurants_and_places(client, db):
+    area = make_area(db)
+    for index, kind in enumerate(("CAFE", "RESTAURANT", "STREET_FOOD", "RESTAURANT")):
+        make_restaurant(
+            db, area, type=kind, tags=[], has_price_info=False, rating_average=0, rating_count=0,
+            latitude=17.0 + index * 0.004,
+        )  # fmt: skip
+    place = make_place(db, area, slug="thanh-co", latitude=17.006)
+    make_place(db, area, slug="no-coords", latitude=None, longitude=None)
+    db.flush()
+
+    response = client.post("/api/food-tours/generate", json={**START, "areaSlug": area.slug, "budget": 20_000})
+    assert response.status_code == 200
+    data = response.json()["data"]
+    kinds = [stop["kind"] for stop in data["stops"]]
+    assert kinds.count("restaurant") == 4
+    assert kinds.count("place") == 1
+    visit = next(stop for stop in data["stops"] if stop["kind"] == "place")
+    assert visit["place"]["slug"] == place.slug
+    assert visit["place"]["image"] == {"url": "/media/places/a.jpg", "alt": "Ảnh"}
+    assert data["summary"]["totalCost"] == 0
+    assert "UNKNOWN_PRICES" in data["warningCodes"]

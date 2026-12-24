@@ -3,7 +3,7 @@
     "metaTitle": "Restaurants",
     "eyebrow": "Restaurant explorer",
     "title": "Explore food places",
-    "intro": "Search demo restaurants across the tourism areas of Quảng Trị and open details from cards or the map.",
+    "intro": "Search restaurants across the tourism areas of Quảng Trị and open details from cards or the map.",
     "dashboardLink": "Home",
     "summary": "Showing {shown} of {total} restaurants. Page {page} of {totalPages}.",
     "emptyTitle": "No restaurants found",
@@ -53,7 +53,7 @@
     "menuPhotosNote": "Photos of the menu provided by the venue. Prices may have changed."
   },
   "place": {
-    "back": "Back to home",
+    "back": "All places",
     "photos": "Photos",
     "about": "About",
     "address": "Address",
@@ -63,6 +63,27 @@
     "call": "Call",
     "notFound": "Place not found",
     "noDescription": "No description for this place yet.",
-    "rights": "Photos compiled by the project team; usage rights are being verified."
+    "rights": "Photos compiled by the project team; usage rights are being verified.",
+    "openingHours": "Opening hours",
+    "ticketPrice": "Tickets"
+  },
+  "places": {
+    "metaTitle": "Places to visit in Quảng Trị",
+    "eyebrow": "Explore",
+    "title": "Places to visit",
+    "intro": "Memorials, beaches and landscapes across Quảng Trị, from Cồn Cỏ island to Khe Sanh. Pick a point on the map or filter by area.",
+    "planTrip": "Plan a trip",
+    "home": "Back to home",
+    "search": "Search places",
+    "searchPlaceholder": "A place name, e.g. Hiền Lương",
+    "area": "Area",
+    "allAreas": "All areas",
+    "summary": "{count} places",
+    "emptyTitle": "No matching places",
+    "emptyBody": "Try fewer filters or another name.",
+    "clear": "Clear filters",
+    "showOnMap": "Show on map",
+    "open": "See details",
+    "mapLabel": "Map of places"
   }
 }

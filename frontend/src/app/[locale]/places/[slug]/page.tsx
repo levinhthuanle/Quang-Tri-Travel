@@ -31,11 +31,11 @@ export default async function PlaceDetailPage({ params }: Props) {
   return (
     <AppShell>
       <PageContainer size="6xl">
-        <Link className="text-sm font-bold text-brand-strong" href="/">
+        <Link className="text-sm font-bold text-brand-strong" href="/places">
           {t("back")}
         </Link>
 
-        <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.65] shadow-panel">
+        <header className="overflow-hidden rounded-[28px] bg-surface-elevated/[0.88] shadow-panel">
           {cover ? (
             <div className="relative aspect-[16/9] max-h-[520px] w-full">
               <Image alt={cover.alt} className="object-cover" fill priority quality={75} sizes="(min-width: 1280px) 1200px, 100vw" src={cover.url} />
@@ -50,6 +50,18 @@ export default async function PlaceDetailPage({ params }: Props) {
                 <dt className="text-content-muted">{t("address")}</dt>
                 <dd className="font-semibold">{place.address}</dd>
               </div>
+              {place.openingHoursVi ? (
+                <div>
+                  <dt className="text-content-muted">{t("openingHours")}</dt>
+                  <dd className="font-semibold">{place.openingHoursVi}</dd>
+                </div>
+              ) : null}
+              {place.ticketPriceVi ? (
+                <div>
+                  <dt className="text-content-muted">{t("ticketPrice")}</dt>
+                  <dd className="font-semibold">{place.ticketPriceVi}</dd>
+                </div>
+              ) : null}
               {mapHref ? (
                 <div>
                   <dt className="text-content-muted">{t("area")}</dt>
@@ -65,7 +77,7 @@ export default async function PlaceDetailPage({ params }: Props) {
         </header>
 
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
-          <article className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel md:p-8">
+          <article className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel md:p-8">
             <h2 className="text-section-title">{t("about")}</h2>
             {paragraphs.length > 0 ? (
               <div className="mt-4 max-w-[70ch] space-y-4 text-base leading-8 text-content">
@@ -93,7 +105,7 @@ export default async function PlaceDetailPage({ params }: Props) {
           </article>
 
           {place.nearbyStays.length > 0 ? (
-            <aside className="h-fit rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel">
+            <aside className="h-fit rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel">
               <h2 className="text-card-title">{t("stays")}</h2>
               <ul className="mt-4 space-y-4">
                 {place.nearbyStays.map((stay) => (

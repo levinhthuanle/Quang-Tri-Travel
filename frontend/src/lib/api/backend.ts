@@ -22,8 +22,13 @@ import type {
  * (display name, resolved image, normalized tour summary).
  */
 export type RestaurantListParams = Partial<
-  Record<"q" | "area" | "type" | "priceRange" | "vegetarian" | "spicy" | "minRating" | "page" | "limit", string | number>
+  Record<
+    "q" | "area" | "type" | "priceRange" | "vegetarian" | "spicy" | "minRating" | "page" | "limit",
+    string | number
+  >
 >;
+
+export type AdminContentListParams = { q?: string; areaId?: string; active?: string; page?: number; limit?: number };
 
 export const backend = {
   me: cache(async () => (await apiGet<{ user: SafeUser }>("/auth/me")).user),
@@ -60,10 +65,18 @@ export const backend = {
   },
   admin: {
     dashboard: () => apiGet<unknown>("/admin/dashboard"),
-    restaurants: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/restaurants", params),
+    restaurants: (params: { q?: string; page?: number; limit?: number }) =>
+      apiGet<unknown>("/admin/restaurants", params),
     users: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/users", params),
     reviews: (params: { q?: string; page?: number; limit?: number }) => apiGet<unknown>("/admin/reviews", params),
     areas: () => apiGet<unknown>("/admin/areas"),
-    enums: () => apiGet<unknown>("/admin/enums")
+    enums: () => apiGet<unknown>("/admin/enums"),
+    // Content admin (places, stays, restaurant detail, area text); shapes in components/admin/content/types.ts.
+    content: {
+      list: <T>(resource: "places" | "stays" | "restaurants", params: AdminContentListParams) =>
+        apiGet<T>(`/admin/${resource}`, params),
+      get: <T>(resource: "places" | "stays" | "restaurants" | "areas", id: string) =>
+        apiGetOrNull<T>(`/admin/${resource}/${encodeURIComponent(id)}`)
+    }
   }
 };

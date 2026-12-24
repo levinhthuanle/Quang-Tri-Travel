@@ -224,7 +224,7 @@ export function BackgroundMusicPlayer() {
       aria-label={t("playerLabel")}
       data-collapsed={isCollapsed}
       data-music-player
-      className={`fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-toast rounded-[22px] border border-white/65 bg-surface-elevated/[0.65] p-3 text-content shadow-overlay backdrop-blur-xl transition-[width] duration-normal ease-app lg:bottom-5 lg:left-5 ${
+      className={`fixed bottom-[calc(5.75rem+env(safe-area-inset-bottom))] left-3 z-toast rounded-[22px] border border-white/65 bg-surface-elevated/[0.88] p-3 text-content shadow-overlay backdrop-blur-xl transition-[width] duration-normal ease-app lg:bottom-5 lg:left-5 ${
         isCollapsed ? "w-[min(13.5rem,calc(100vw-1.5rem))]" : "w-[min(18.5rem,calc(100vw-1.5rem))]"
       }`}
     >

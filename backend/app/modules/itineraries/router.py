@@ -36,6 +36,8 @@ def create_tour(
 ) -> JSONResponse:
     saved = generate_and_save_food_tour(db, actor.id, body)
     if saved["tour"] is None:
+        if "AREA_HAS_NO_STOPS" in saved["result"]["warningCodes"]:
+            raise AppError("AREA_HAS_NO_STOPS", "No restaurants or tourist places in or near this area yet.", 422)
         raise AppError("NO_MATCHING_RESTAURANTS", "No eligible restaurants matched the constraints.", 422)
     return ok(saved, 201)
 

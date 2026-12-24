@@ -279,7 +279,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1fr_0.92fr]">
-      <section className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel backdrop-blur">
+      <section className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel backdrop-blur">
         <form className="space-y-5" onSubmit={submitProfile}>
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
             <button
@@ -347,7 +347,7 @@ export function ProfileForm({ user }: ProfileFormProps) {
         </form>
       </section>
 
-      <section className="rounded-[28px] bg-surface-elevated/[0.65] p-5 shadow-panel backdrop-blur">
+      <section className="rounded-[28px] bg-surface-elevated/[0.88] p-5 shadow-panel backdrop-blur">
         <form className="space-y-4" onSubmit={submitPassword}>
           <div>
             <p className="text-sm font-semibold uppercase text-brand-strong">{t("form.security")}</p>

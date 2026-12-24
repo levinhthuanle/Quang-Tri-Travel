@@ -17,6 +17,10 @@ export const routing = defineRouting({
     "/": "/",
     "/restaurants": { vi: "/quan-an", en: "/restaurants" },
     "/restaurants/[slug]": { vi: "/quan-an/[slug]", en: "/restaurants/[slug]" },
+    "/places": { vi: "/dia-diem", en: "/places" },
+    "/privacy": { vi: "/quyen-rieng-tu", en: "/privacy" },
+    "/terms": { vi: "/dieu-khoan-su-dung", en: "/terms" },
+    "/photo-credits": { vi: "/ghi-cong-anh", en: "/photo-credits" },
     "/places/[slug]": { vi: "/dia-diem/[slug]", en: "/places/[slug]" },
     "/map": { vi: "/ban-do", en: "/map" },
     "/login": { vi: "/dang-nhap", en: "/login" },
@@ -26,7 +30,15 @@ export const routing = defineRouting({
     "/tour-generator": { vi: "/tao-tour", en: "/tour-generator" },
     "/favorites": { vi: "/yeu-thich", en: "/favorites" },
     "/profile": { vi: "/ho-so", en: "/profile" },
-    "/admin": "/admin"
+    "/admin": "/admin",
+    "/admin/places": { vi: "/admin/dia-diem", en: "/admin/places" },
+    "/admin/places/[id]": { vi: "/admin/dia-diem/[id]", en: "/admin/places/[id]" },
+    "/admin/restaurants": { vi: "/admin/quan-an", en: "/admin/restaurants" },
+    "/admin/restaurants/[id]": { vi: "/admin/quan-an/[id]", en: "/admin/restaurants/[id]" },
+    "/admin/stays": { vi: "/admin/cho-nghi", en: "/admin/stays" },
+    "/admin/stays/[id]": { vi: "/admin/cho-nghi/[id]", en: "/admin/stays/[id]" },
+    "/admin/areas": { vi: "/admin/khu-vuc", en: "/admin/areas" },
+    "/admin/areas/[id]": { vi: "/admin/khu-vuc/[id]", en: "/admin/areas/[id]" }
   }
 });
 

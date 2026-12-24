@@ -86,6 +86,8 @@ def get_place(db: Session, slug: str) -> dict[str, Any] | None:
         **place_card(place),
         "code": place.code,
         "descriptionVi": place.description_vi,
+        "openingHoursVi": place.opening_hours_vi,
+        "ticketPriceVi": place.ticket_price_vi,
         "images": _images(place.images),
         "nearbyStays": [stay_card(s) for s in _nearby(db, Stay, place)],
     }

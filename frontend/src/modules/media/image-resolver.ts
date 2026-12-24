@@ -2,6 +2,7 @@
  * Picks a display image for places and dishes. Pure: safe for client components.
  *
  * Order for a restaurant: stored image URL (seed/admin) -> demo food photo matched from name + tags -> default dish.
+ * Real (non-demo) places without a photo should use `resolveRestaurantPhoto`, which returns `null` instead of a stock photo.
  * Alt text is the place or dish name itself (no English suffix), so it reads correctly in both languages.
  * Area cover images are handled by @/modules/areas (Area.coverImageUrl).
  */
@@ -61,7 +62,10 @@ export const DEFAULT_FOOD_IMAGE_SRC = assetSrc("food", "Pho Bo.jpg");
 
 const foodIndex = new Map(foodFiles.map((file) => [normalizeAssetKey(stripExtension(file)), assetSrc("food", file)]));
 
-export function resolveFoodImage(input?: { name?: string | null; tags?: readonly string[] | null }): ResolvedImageAsset {
+export function resolveFoodImage(input?: {
+  name?: string | null;
+  tags?: readonly string[] | null;
+}): ResolvedImageAsset {
   const name = input?.name?.trim() ?? "";
   const exact = name ? foodIndex.get(normalizeAssetKey(name)) : undefined;
   if (exact) return { src: exact, alt: name, kind: "food", source: "exact" };
@@ -91,6 +95,23 @@ export function resolveRestaurantImage(input: {
   }
   const foodFallback = resolveFoodImage({ name: input.name, tags: input.tags });
   return { src: foodFallback.src, alt, kind: "restaurant", source: "fallback" };
+}
+
+/**
+ * Like `resolveRestaurantImage`, but only demo data may borrow a stock dish photo: a real place without its own photo
+ * returns `null` so the UI shows an honest name tile instead of a misleading picture (e.g. phở for a bánh ép shop).
+ * `isDemo` must be explicitly `true` to allow the stock fallback; a missing flag counts as real data.
+ */
+export function resolveRestaurantPhoto(input: {
+  name: string;
+  isDemo?: boolean | null;
+  imageUrl?: string | null;
+  imageAlt?: string | null;
+  tags?: readonly string[] | null;
+}): ResolvedImageAsset | null {
+  const resolved = resolveRestaurantImage(input);
+  if (resolved.source === "provided-url" || input.isDemo === true) return resolved;
+  return null;
 }
 
 function assetSrc(kind: "food", fileName: string) {

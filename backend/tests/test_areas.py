@@ -26,6 +26,7 @@ PUBLIC_AREA_KEYS = {
     "longitude",
     "sortOrder",
     "isFeatured",
+    "catalogCounts",
 }
 
 
@@ -62,6 +63,26 @@ def test_areas_are_cached_until_invalidated(client, db):
 
     invalidate(AREAS_CACHE)
     assert len(client.get("/api/areas").json()["data"]) == 2
+
+
+def test_areas_count_what_the_trip_planner_can_use(client, db):
+    from app.models import Place
+    from tests.factories import make_restaurant
+
+    area, empty = make_area(db), make_area(db)
+    make_restaurant(db, area)
+    make_restaurant(db, area, is_active=False)
+    db.add_all(
+        [
+            Place(area_id=area.id, slug=f"p1-{area.slug}", name_vi="A", latitude=17.0, longitude=107.0),
+            Place(area_id=area.id, slug=f"p2-{area.slug}", name_vi="B"),  # no location: not routable
+        ]
+    )
+    db.flush()
+
+    counts = {item["id"]: item["catalogCounts"] for item in client.get("/api/areas").json()["data"]}
+    assert counts[area.id] == {"restaurants": 1, "places": 1}
+    assert counts[empty.id] == {"restaurants": 0, "places": 0}
 
 
 def test_empty_when_no_areas(client):

@@ -1,6 +1,6 @@
 "use client";
 
-import { CalendarDays, Heart, History, House, MapPinned, Shield, Store } from "lucide-react";
+import { CalendarDays, Heart, History, House, Landmark, MapPinned, Shield, Store } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { BrandLogo } from "@/components/common/brand-logo";
 import { brand } from "@/config/brand";
@@ -8,13 +8,14 @@ import { Link, usePathname } from "@/i18n/navigation";
 import type { StaticPathname } from "@/i18n/routing";
 import { cn } from "@/lib/utils";
 
-type NavKey = "home" | "planTour" | "restaurants" | "map" | "tours" | "favorites" | "adminPanel" | "moderation";
+type NavKey = "home" | "planTour" | "places" | "restaurants" | "map" | "tours" | "favorites" | "adminPanel" | "moderation";
 
 type NavItem = { key: NavKey; href: StaticPathname; icon: typeof Shield };
 
 const primaryNavItems: NavItem[] = [
   { key: "home", href: "/", icon: House },
   { key: "planTour", href: "/tour-generator", icon: CalendarDays },
+  { key: "places", href: "/places", icon: Landmark },
   { key: "restaurants", href: "/restaurants", icon: Store },
   { key: "map", href: "/map", icon: MapPinned },
   { key: "tours", href: "/tours", icon: History },
@@ -45,7 +46,7 @@ export function DesktopSidebar({
   const navItems = showAdmin ? [...primaryNavItems, adminItem(adminKey)] : primaryNavItems;
 
   return (
-    <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-white/55 bg-surface-elevated/[0.65] px-4 py-5 shadow-panel backdrop-blur-xl lg:flex lg:flex-col">
+    <aside className="sticky top-0 hidden h-screen w-[248px] shrink-0 border-r border-white/55 bg-surface-elevated/[0.88] px-4 py-5 shadow-panel backdrop-blur-xl lg:flex lg:flex-col">
       <Link className="flex items-center gap-3 rounded-app px-2 py-2" href={homeHref}>
         <BrandLogo className="size-12" priority />
         <span>
@@ -78,7 +79,7 @@ export function MobileNavigation({
   return (
     <nav
       aria-label={t("mobileNavigation")}
-      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-sticky grid grid-cols-5 rounded-app border border-white/65 bg-surface-elevated/[0.65] p-1 shadow-overlay backdrop-blur-xl lg:hidden"
+      className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-sticky grid grid-cols-5 rounded-app border border-white/65 bg-surface-elevated/[0.88] p-1 shadow-overlay backdrop-blur-xl lg:hidden"
     >
       {mobileNavItems.map((item) => (
         <MobileNavLink

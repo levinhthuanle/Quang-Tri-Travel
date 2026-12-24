@@ -1,12 +1,11 @@
-import { ArrowUpRight, Clock, MapPin, Star, Utensils } from "lucide-react";
+import { ArrowUpRight, Clock, MapPin, Phone, Star, Utensils } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
-import { AppImage } from "@/components/common/app-image";
 import { Badge } from "@/components/ui";
 import { Link } from "@/i18n/navigation";
-import { resolveRestaurantImage } from "@/modules/media/shared";
+import { RestaurantImage } from "@/components/restaurants/restaurant-image";
 import { formatPriceRange, formatRating } from "@/lib/format";
 import type { RestaurantUiMetadata } from "@/lib/api/ui-metadata";
-import type { RestaurantCard as RestaurantCardType } from "@/modules/catalog/shared";
+import { hasRating, usefulDescription, type RestaurantCard as RestaurantCardType } from "@/modules/catalog/shared";
 import { areaName } from "@/modules/areas/shared";
 import { tagLabel } from "@/i18n/tag-label";
 
@@ -20,24 +19,19 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
   const tEnums = useTranslations("enums");
   const locale = useLocale();
   const detailHref = { pathname: "/restaurants/[slug]" as const, params: { slug: restaurant.slug } };
-  const image = restaurant.images[0];
-  const resolvedImage =
-    restaurant.image ??
-    resolveRestaurantImage({
-      name: restaurant.name,
-      imageAlt: image?.alt,
-      imageUrl: image?.url,
-      tags: restaurant.tags.map((tag) => tag.name)
-    });
+  const typeLabel = tEnums(`restaurantType.${restaurant.type}`);
+  const description = usefulDescription(restaurant.description);
+  const price = formatPriceRange(restaurant, locale);
+  const phone = restaurant.phone?.split(",")[0]?.trim();
 
   return (
-    <article className="group grid gap-4 rounded-[28px] border border-line bg-surface-elevated/[0.65] p-4 shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 md:grid-cols-[172px_1fr]">
+    <article className="group grid gap-4 rounded-[28px] border border-line bg-surface-elevated/[0.88] p-4 shadow-panel transition duration-fast ease-app hover:shadow-lift motion-safe:hover:-translate-y-0.5 md:grid-cols-[172px_1fr]">
       <Link className="block" href={detailHref}>
-        <AppImage
-          alt={resolvedImage.alt}
+        <RestaurantImage
           className="aspect-[4/3] rounded-app"
+          restaurant={restaurant}
           sizes="(max-width: 768px) 100vw, 172px"
-          src={resolvedImage.src}
+          subtitle={typeLabel}
         />
       </Link>
 
@@ -49,44 +43,52 @@ export function RestaurantCard({ restaurant }: RestaurantCardProps) {
               href={detailHref}
             >
               {restaurant.name}
-              <ArrowUpRight aria-hidden="true" className="mt-1 shrink-0 opacity-0 transition group-hover:opacity-100" size={16} />
+              <ArrowUpRight
+                aria-hidden="true"
+                className="mt-1 shrink-0 opacity-0 transition group-hover:opacity-100"
+                size={16}
+              />
             </Link>
             <p className="mt-1 flex items-center gap-1 text-sm text-content-muted">
               <MapPin aria-hidden="true" size={15} />
               {areaName(restaurant.area, locale)}
             </p>
           </div>
-          <Badge variant="brand">
-            <Star aria-hidden="true" size={15} fill="currentColor" />
-            {formatRating(restaurant.ratingAverage, locale)}
-          </Badge>
+          {hasRating(restaurant) ? (
+            <Badge variant="brand">
+              <Star aria-hidden="true" size={15} fill="currentColor" />
+              {formatRating(restaurant.ratingAverage, locale)}
+            </Badge>
+          ) : null}
         </div>
 
-        <p className="mt-3 line-clamp-2 text-sm leading-6 text-content-muted">{restaurant.description}</p>
+        {description ? (
+          <p className="mt-3 line-clamp-2 text-sm leading-6 text-content-muted">{description}</p>
+        ) : (
+          <div className="mt-3 space-y-1 text-sm leading-6 text-content-muted">
+            {restaurant.address ? <p className="line-clamp-1">{restaurant.address}</p> : null}
+            {phone ? (
+              <p className="flex items-center gap-1">
+                <Phone aria-hidden="true" size={13} />
+                {phone}
+              </p>
+            ) : null}
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap gap-2">
-          <Badge>
-            {tEnums(`restaurantType.${restaurant.type}`)}
-          </Badge>
-          {formatPriceRange(restaurant, locale) ? (
+          <Badge>{typeLabel}</Badge>
+          {price ? (
             <>
-              <Badge variant="success">{formatPriceRange(restaurant, locale)}</Badge>
+              <Badge variant="success">{price}</Badge>
               <Badge>
                 <Clock aria-hidden="true" size={13} />
                 {tCommon("minutes", { count: restaurant.averageMealMinutes })}
               </Badge>
             </>
           ) : null}
-          {restaurant.isVegetarianFriendly ? (
-            <Badge variant="success">
-              {t("vegetarian")}
-            </Badge>
-          ) : null}
-          {restaurant.isSpicy ? (
-            <Badge variant="danger">
-              {t("spicy")}
-            </Badge>
-          ) : null}
+          {restaurant.isVegetarianFriendly ? <Badge variant="success">{t("vegetarian")}</Badge> : null}
+          {restaurant.isSpicy ? <Badge variant="danger">{t("spicy")}</Badge> : null}
         </div>
 
         <div className="mt-4 flex flex-wrap gap-2">

@@ -19,14 +19,21 @@ export default async function TourGeneratorPage({
 }) {
   const [locale, t, params] = await Promise.all([getLocale(), getTranslations("tours.generator"), searchParams]);
   const raw = Array.isArray(params.q) ? params.q[0] : params.q;
-  const question = raw?.trim().slice(0, 300) || null;
-  const areas = (await backend.areas()).map((area) => ({
+  const question = raw?.trim().slice(0, 1000) || null;
+  const activeAreas = await backend.areas();
+  const areas = activeAreas.map((area) => ({
     id: area.id,
     slug: area.slug,
     displayName: areaName(area, locale),
     latitude: area.latitude,
     longitude: area.longitude
   }));
+  // Pre-select the area with the most to plan with (restaurants first, then tourist places).
+  const busiest = [...activeAreas].sort(
+    (a, b) =>
+      (b.catalogCounts?.restaurants ?? 0) - (a.catalogCounts?.restaurants ?? 0) ||
+      (b.catalogCounts?.places ?? 0) - (a.catalogCounts?.places ?? 0)
+  )[0];
 
   return (
     <AppShell clientNamespaces={["tours"]}>
@@ -44,7 +51,7 @@ export default async function TourGeneratorPage({
 
         <TripAssistant question={question} />
 
-        <TourGeneratorForm areas={areas} />
+        <TourGeneratorForm areas={areas} defaultAreaId={busiest?.id} />
       </PageContainer>
     </AppShell>
   );

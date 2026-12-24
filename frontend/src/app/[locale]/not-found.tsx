@@ -10,7 +10,7 @@ export default async function NotFound() {
   return (
     <main className="relative isolate grid min-h-screen place-items-center bg-canvas p-6 text-content">
       <AppBackground />
-      <section className="relative z-10 w-full max-w-xl rounded-[24px] bg-surface-elevated/[0.65] p-6 text-center shadow-panel">
+      <section className="relative z-10 w-full max-w-xl rounded-[24px] bg-surface-elevated/[0.88] p-6 text-center shadow-panel">
         <div className="mx-auto flex size-14 items-center justify-center rounded-app bg-brand-soft text-brand-strong">
           <Search aria-hidden="true" size={26} />
         </div>

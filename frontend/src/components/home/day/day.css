@@ -31,7 +31,7 @@
 .day-sky > div { position: absolute; inset: 0; opacity: 0; }
 .day-sky > [data-sky="dawn"] { opacity: 1; }
 .day.has-sky .day-sky { display: block; }
-.day.has-sky [data-hour]:not(footer) { background: transparent; }
+.day.has-sky [data-hour]:not(.day-night) { background: transparent; }
 
 .d-display {
   font-family: var(--font-display);

@@ -1,0 +1,78 @@
+# Production overlay: nginx (80/443, Let's Encrypt) in front of the stack, nothing else reachable from outside.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.prod.yml --env-file .env up -d --build
+#
+# Needs Docker Compose >= 2.24 (`!reset`). Full walkthrough: deploy/README.md. Settings: .env (see .env.prod.example).
+
+name: vequangtri
+
+services:
+  # Internal services: reachable only from the compose network (the base file publishes 5432/8080/50051/8000/3000).
+  postgres:
+    ports: !reset []
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+  weaviate:
+    ports: !reset []
+
+  migrate:
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+
+  backend:
+    ports: !reset []
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+
+  frontend:
+    ports: !reset []
+    environment:
+      AUTH_SECRET: ${AUTH_SECRET:?Set AUTH_SECRET in .env}
+
+  nginx:
+    image: nginx:1.28-alpine
+    container_name: vequangtri-nginx
+    restart: unless-stopped
+    environment:
+      # Public host name, e.g. vequangtri.example.com. Empty/unset = answer on any host over plain HTTP (IP-only test).
+      DOMAIN: ${DOMAIN:-_}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+      - ./deploy/nginx/snippets:/etc/nginx/snippets:ro
+      - ./deploy/nginx/site-templates:/etc/nginx/site-templates:ro
+      - ./deploy/nginx/15-select-site.sh:/docker-entrypoint.d/15-select-site.sh:ro
+      - ./deploy/nginx/50-reload-loop.sh:/docker-entrypoint.d/50-reload-loop.sh:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - certbot-www:/var/www/certbot:ro
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+  # Renews the certificate (no-op until init-letsencrypt.sh has issued one); nginx reloads itself every 6 h.
+  certbot:
+    image: certbot/certbot:latest
+    restart: unless-stopped
+    entrypoint: /bin/sh
+    command:
+      - -c
+      - 'trap exit TERM; while :; do certbot renew --webroot -w /var/www/certbot --quiet; sleep 12h & wait $${!}; done'
+    volumes:
+      - letsencrypt:/etc/letsencrypt
+      - certbot-www:/var/www/certbot
+
+volumes:
+  letsencrypt:
+  certbot-www:

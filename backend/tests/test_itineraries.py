@@ -29,7 +29,14 @@ def test_adds_tour_summary():
     tour = with_tour_summary(
         {"id": "tour-1", "totalCost": 120000, "totalDistanceKm": 4.5, "totalTravelMinutes": 45, "stops": [{}]}
     )
-    assert tour["summary"] == {"totalCost": 120000, "totalDistanceKm": 4.5, "totalTravelMinutes": 45, "stopCount": 1}
+    assert tour["summary"] == {
+        "totalCost": 120000,
+        "totalDistanceKm": 4.5,
+        "totalTravelMinutes": 45,
+        "stopCount": 1,
+        "placeStops": 0,
+        "unknownCostStops": 0,
+    }
 
 
 def test_normalized_travel_minutes_keeps_larger_stored_total_and_maps_public_transit():
@@ -80,7 +87,7 @@ def test_guest_can_generate_and_save_a_tour(guest_client, db):
     data = create_tour(guest_client, area, title="  Ăn sáng Đông Hà  ", transportMode="PUBLIC_TRANSIT")
     tour, result = data["tour"], data["result"]
 
-    assert set(result) == {"stops", "summary", "warnings"}
+    assert set(result) == {"stops", "summary", "warnings", "warningCodes"}
     assert tour["title"] == "Ăn sáng Đông Hà"
     assert tour["transportMode"] == "PUBLIC_TRANSIT"
     assert tour["status"] == "SAVED"
@@ -111,6 +118,8 @@ def test_guest_can_generate_and_save_a_tour(guest_client, db):
         "totalDistanceKm": tour["totalDistanceKm"],
         "totalTravelMinutes": tour["totalTravelMinutes"],
         "stopCount": 4,
+        "placeStops": 0,
+        "unknownCostStops": 0,
     }
     stop = tour["stops"][0]
     assert stop["plannedArrivalAt"] == result["stops"][0]["plannedArrivalAt"]
@@ -145,10 +154,19 @@ def test_create_area_not_found(guest_client, db):
     assert response.json()["error"]["code"] == "AREA_NOT_FOUND"
 
 
-def test_create_no_matching_restaurants(guest_client, db):
+def test_create_in_an_empty_area(guest_client, db):
     area = make_area(db)
     before = tour_count(db)
     response = guest_client.post("/api/food-tours", json={**START, "areaSlug": area.slug})
+    assert response.status_code == 422
+    assert response.json()["error"]["code"] == "AREA_HAS_NO_STOPS"
+    assert tour_count(db) == before
+
+
+def test_create_no_matching_restaurants(guest_client, db):
+    area, _ = area_with_places(db, count=1)
+    before = tour_count(db)
+    response = guest_client.post("/api/food-tours", json={**START, "areaSlug": area.slug, "budget": 20_000})
     assert response.status_code == 422
     assert response.json()["error"]["code"] == "NO_MATCHING_RESTAURANTS"
     assert tour_count(db) == before
@@ -222,7 +240,15 @@ def test_list_own_tours(login_as, db):
     }
     assert item["_count"] == {"stops": 2}
     assert item["summary"]["stopCount"] == 2
-    assert set(item["stops"][0]) == {"id", "restaurant", "distanceFromPreviousKm", "estimatedTravelMinutes"}
+    assert set(item["stops"][0]) == {
+        "id",
+        "kind",
+        "restaurant",
+        "place",
+        "isCostKnown",
+        "distanceFromPreviousKm",
+        "estimatedTravelMinutes",
+    }
     assert set(item["stops"][0]["restaurant"]) == {"name", "slug"}
     assert item["area"]["slug"] == area.slug
     assert list_user_food_tours(db, owner.id) == items
@@ -368,3 +394,100 @@ def test_delete(login_as, db):
     assert owner_client.get(f"/api/food-tours/{tour['id']}").status_code == 404
     assert owner_client.get("/api/food-tours").json()["data"] == []
     assert owner_client.delete(f"/api/food-tours/{tour['id']}").status_code == 404
+
+
+# --- place stops + unknown prices (real catalog data) --------------------------------------------------------
+
+
+def add_place(db, area, slug, latitude=17.012, longitude=106.8, **overrides):
+    from app.models import Place
+
+    place = Place(area_id=area.id, slug=slug, name_vi=f"Di tích {slug}", latitude=latitude, longitude=longitude)
+    for key, value in overrides.items():
+        setattr(place, key, value)
+    db.add(place)
+    db.flush()
+    return place
+
+
+def test_save_view_list_clone_a_tour_with_place_stops(login_as, db):
+    area, restaurants = area_with_places(db)
+    for restaurant in restaurants:
+        restaurant.has_price_info = False
+    place = add_place(db, area, "thanh-co-test")
+    db.flush()
+    owner_client = login_as(make_user(db))
+
+    data = create_tour(owner_client, area)
+    tour = data["tour"]
+    kinds = [stop["kind"] for stop in tour["stops"]]
+    assert kinds.count("restaurant") == 4 and kinds.count("place") == 1
+    assert len(data["result"]["stops"]) == len(tour["stops"])
+    visit = next(stop for stop in tour["stops"] if stop["kind"] == "place")
+    assert visit["placeId"] == place.id and visit["restaurantId"] is None and visit["restaurant"] is None
+    assert visit["mealType"] is None
+    assert visit["place"]["slug"] == place.slug and visit["place"]["nameVi"] == place.name_vi
+    assert visit["estimatedCost"] == 0 and visit["isCostKnown"] is False
+    meal = next(stop for stop in tour["stops"] if stop["kind"] == "restaurant")
+    assert meal["isCostKnown"] is False and meal["restaurant"]["hasPriceInfo"] is False
+    assert tour["totalCost"] == 0
+    assert tour["summary"]["placeStops"] == 1 and tour["summary"]["unknownCostStops"] == 4
+
+    detail = owner_client.get(f"/api/food-tours/{tour['id']}").json()["data"]
+    assert detail["stops"] == tour["stops"]
+
+    item = owner_client.get("/api/food-tours").json()["data"][0]
+    listed = next(stop for stop in item["stops"] if stop["kind"] == "place")
+    assert listed["place"] == {"nameVi": place.name_vi, "nameEn": None, "slug": place.slug}
+    assert listed["restaurant"] is None
+    assert item["summary"]["stopCount"] == 5 and item["summary"]["unknownCostStops"] == 4
+
+    clone = owner_client.post(f"/api/food-tours/{tour['id']}/clone").json()["data"]
+    assert [s["placeId"] for s in clone["stops"]] == [s["placeId"] for s in tour["stops"]]
+
+
+def place_input(place_id, **extra):
+    return {
+        "placeId": place_id,
+        "plannedArrivalAt": "2026-07-27T09:30:00+07:00",
+        "estimatedMealMinutes": 60,
+        "estimatedCost": 50_000,
+        "reason": "Tham quan",
+        **extra,
+    }
+
+
+def test_update_plan_with_a_place_stop(login_as, db):
+    area, restaurants = area_with_places(db)
+    other_area = make_area(db)
+    nearby = add_place(db, other_area, "nearby-site")
+    owner_client = login_as(make_user(db))
+    tour = create_tour(owner_client, area)["tour"]
+
+    body = {"stops": [stop_input(restaurants[0].id), place_input(nearby.id, mealType="LUNCH")]}
+    response = owner_client.patch(f"/api/food-tours/{tour['id']}", json=body)
+    assert response.status_code == 200, response.text
+    data = response.json()["data"]
+    assert [s["kind"] for s in data["stops"]] == ["restaurant", "place"]
+    assert data["stops"][1]["mealType"] is None  # sightseeing is not a meal
+    assert data["stops"][1]["estimatedCost"] == 0  # and has no price
+    assert data["stops"][1]["distanceFromPreviousKm"] > 0
+    assert data["totalCost"] == 70_000
+
+
+def test_update_plan_rejects_bad_place_stops(login_as, db):
+    area, restaurants = area_with_places(db)
+    hidden = add_place(db, area, "hidden-site", is_active=False)
+    owner_client = login_as(make_user(db))
+    tour = create_tour(owner_client, area)["tour"]
+    url = f"/api/food-tours/{tour['id']}"
+
+    response = owner_client.patch(url, json={"stops": [place_input(hidden.id)]})
+    assert response.status_code == 400
+    assert response.json()["error"]["code"] == "INVALID_TOUR_PLACE"
+    both = {**stop_input(restaurants[0].id), "placeId": hidden.id}
+    assert owner_client.patch(url, json={"stops": [both]}).status_code == 422
+    neither = {key: value for key, value in stop_input(restaurants[0].id).items() if key != "restaurantId"}
+    assert owner_client.patch(url, json={"stops": [neither]}).status_code == 422
+    no_meal = {key: value for key, value in stop_input(restaurants[0].id).items() if key != "mealType"}
+    assert owner_client.patch(url, json={"stops": [no_meal]}).status_code == 422

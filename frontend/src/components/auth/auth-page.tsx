@@ -20,7 +20,7 @@ export async function AuthPage({ mode }: { mode: "login" | "register" }) {
           <LanguageSwitcher />
         </Suspense>
       </div>
-      <section className="relative z-10 w-full max-w-md rounded-[28px] bg-surface-elevated/[0.65] p-6 shadow-panel backdrop-blur">
+      <section className="relative z-10 w-full max-w-md rounded-[28px] bg-surface-elevated/[0.88] p-6 shadow-panel backdrop-blur">
         <Link className="flex items-center gap-3" href="/">
           <BrandLogo className="size-12" priority />
           <p className="text-sm font-semibold text-brand-strong">{brand.name}</p>

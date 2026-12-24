@@ -113,7 +113,9 @@
     "more": "Show more",
     "less": "Show less",
     "maps": "See on Google Maps",
-    "mapsLabel": "Open {name} on Google Maps (new tab)"
+    "mapsLabel": "Open {name} on Google Maps (new tab)",
+    "callShort": "Call",
+    "mapsShort": "Map"
   },
   "late": {
     "time": "20:30",

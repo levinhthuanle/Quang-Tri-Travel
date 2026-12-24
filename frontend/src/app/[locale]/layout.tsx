@@ -6,6 +6,7 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { ReactNode } from "react";
 import { BackgroundMusicPlayerLazy } from "@/components/music/background-music-player-lazy";
 import { brand } from "@/config/brand";
+import { getSiteUrl } from "@/config/site";
 import { ClientMessages } from "@/i18n/client-messages";
 import { routing } from "@/i18n/routing";
 import "leaflet/dist/leaflet.css";
@@ -20,17 +21,6 @@ const beVietnamPro = Be_Vietnam_Pro({
   variable: "--font-be-vietnam-pro"
 });
 
-function getMetadataBase() {
-  const rawUrl = process.env.NEXT_PUBLIC_APP_URL?.trim();
-  if (!rawUrl) return new URL("http://localhost:3000");
-  const normalizedUrl = /^https?:\/\//i.test(rawUrl) ? rawUrl : `https://${rawUrl.replace(/^\/+/, "")}`;
-  try {
-    return new URL(normalizedUrl);
-  } catch {
-    return new URL("http://localhost:3000");
-  }
-}
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -44,8 +34,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     title: { default: `${brand.name} · ${brand.slogan[locale]}`, template: `%s | ${brand.name}` },
     description: brand.description[locale],
     applicationName: brand.name,
-    keywords: t("keywords").split(",").map((keyword) => keyword.trim()),
-    metadataBase: getMetadataBase(),
+    keywords: t("keywords")
+      .split(",")
+      .map((keyword) => keyword.trim()),
+    metadataBase: getSiteUrl(),
     // Per-page hreflang alternates are also sent as an HTTP Link header by the next-intl middleware.
     alternates: { languages: { vi: "/", en: "/en", "x-default": "/" } },
     openGraph: {

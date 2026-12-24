@@ -9,7 +9,9 @@
     "travelTime": "Travel time",
     "distance": "Distance",
     "approxKm": "~ {value} km",
-    "stops": "Stops"
+    "stops": "Stops",
+    "priceUnknown": "Price unknown",
+    "unknownCostNote": "Excludes {count, plural, one {# restaurant} other {# restaurants}} with unknown prices"
   },
   "history": {
     "eyebrow": "Saved trips",
@@ -29,7 +31,7 @@
   },
   "detail": {
     "backToHistory": "Back to history",
-    "startsAt": "Starts at {address}. Route distance is an estimate for the demo.",
+    "startsAt": "Starts at {address}. Route distances are estimates.",
     "itinerary": "Itinerary",
     "timeline": "Timeline",
     "orderedByArrival": "Ordered by planned arrival",
@@ -50,8 +52,8 @@
       "defaultTitle": "{area} food trip",
       "area": "Area",
       "startAddress": "Start address",
-      "defaultStartAddress": "{area} demo start",
-      "fallbackStartAddress": "Demo start",
+      "defaultStartAddress": "{area} centre",
+      "fallbackStartAddress": "Area centre",
       "startTime": "Start time",
       "transport": "Transport",
       "budgetAndGroup": "Budget and group",
@@ -81,7 +83,13 @@
         "estimate": "Estimating route"
       },
       "emptyTitle": "Your generated trip appears here",
-      "emptyBody": "After generation, the saved route shows its stops, cost and distance."
+      "emptyBody": "After generation, the saved route shows its stops, cost and distance.",
+      "warnings": {
+        "AREA_HAS_NO_STOPS": "This area has no restaurants or tourist places yet.",
+        "NO_RESTAURANTS_IN_AREA": "This area has no restaurants yet, so the trip only visits tourist places.",
+        "NOT_ENOUGH_RESTAURANTS": "Not enough restaurants matched every meal you picked.",
+        "UNKNOWN_PRICES": "Some restaurants have no price yet, so they are not counted in the total cost."
+      }
     }
   },
   "editor": {
@@ -111,7 +119,10 @@
     "needsOneStop": "A trip needs at least one stop.",
     "noMoreRestaurants": "No more restaurants are available in this trip's area.",
     "saveFailed": "Could not save the edited trip.",
-    "saveNetwork": "Network error while saving the edited trip."
+    "saveNetwork": "Network error while saving the edited trip.",
+    "place": "Tourist place",
+    "visitMinutes": "Visit time (minutes)",
+    "placeHint": "Tourist places stay as they are; you can change the time or order, or remove them."
   },
   "actions": {
     "working": "Working",
@@ -125,14 +136,77 @@
   "assistant": {
     "label": "Trip assistant",
     "name": "Về Quảng Trị assistant",
-    "soon": "In development",
     "you": "You",
-    "greeting": "Hi! How many days will you spend in Quảng Trị, with whom, and do you prefer the sea, the mountains or history?",
-    "notReady": "The AI assistant is being built, so it cannot answer this yet. When it launches it will answer only from Về Quảng Trị's real data and always cite its sources.",
-    "useForm": "Meanwhile, pick an area and your preferences in the planner below, or",
-    "samples": "see 1–3 day sample trips",
-    "askLabel": "Ask the assistant",
-    "placeholder": "For example: 2 days in Vĩnh Linh with small kids",
-    "ask": "Send"
+    "assistant": "Assistant",
+    "greeting": "Hi! How many days do you have in Quảng Trị, who are you travelling with, and do you prefer beaches, mountains or historic sites? Tell me and I'll plan a trip from real places and restaurants.",
+    "examplesLabel": "Suggested questions",
+    "askLabel": "Type a question for the assistant",
+    "placeholder": "E.g. 2 days in Vĩnh Linh with small kids",
+    "send": "Send",
+    "stop": "Stop",
+    "newChat": "New conversation",
+    "messages": "Conversation with the assistant",
+    "remaining": "{count, plural, one {# question} other {# questions}} left today",
+    "stopped": "Answer stopped.",
+    "privacy": "Conversations are kept for 30 days so you can continue them (<link>privacy</link>). The assistant can be wrong: check opening hours and prices before you go.",
+    "disabled": {
+      "badge": "Under maintenance",
+      "title": "The AI assistant is taking a break",
+      "body": "The assistant is not switched on yet or is under maintenance. You can still plan a trip with the planner below."
+    },
+    "status": {
+      "thinking": "Thinking…",
+      "search_catalog": "Looking for places…",
+      "get_place": "Reading place details…",
+      "list_areas": "Checking the areas…",
+      "plan_trip": "Planning the itinerary…"
+    },
+    "errors": {
+      "RATE_LIMITED": "That's a lot of questions. Take a short break and ask again.",
+      "ASSISTANT_DISABLED": "The assistant is taking a break. Please use the planner below.",
+      "PROVIDER_ERROR": "The assistant ran into a problem and couldn't answer. Please try again in a few minutes.",
+      "BAD_REQUEST": "That question isn't valid (1000 characters at most). Please edit it and send again.",
+      "NETWORK": "The connection dropped. Check your network and try again."
+    },
+    "retry": "Send again",
+    "sources": "Sources",
+    "openMaps": "Open in Google Maps (new tab)",
+    "kind": {
+      "place": "Place",
+      "restaurant": "Restaurant",
+      "stay": "Stay"
+    },
+    "itinerary": {
+      "label": "Suggested itinerary",
+      "days": "{count, plural, one {# day} other {# days}}",
+      "day": "Day {day}",
+      "minutes": "{count} min",
+      "totalCost": "Total cost",
+      "distance": "Distance",
+      "km": "~ {value} km",
+      "unknownCostNote": "Excludes {count, plural, one {# stop} other {# stops}} with unknown prices",
+      "save": "Save as a trip",
+      "saving": "Saving…",
+      "saved": "Saved to your trips.",
+      "viewTour": "View trip",
+      "saveFailed": "Couldn't save this itinerary. Please try again."
+    }
+  },
+  "stop": {
+    "sightseeing": "Sightseeing",
+    "visitMinutes": "Visit {count} min",
+    "place": "Place",
+    "reasons": {
+      "preferences": "Matches your tastes: {tags}",
+      "vegetarian": "Vegetarian friendly",
+      "highlyRated": "Highly rated",
+      "withinKm": "Within {km} km",
+      "fitsBudget": "Fits your budget",
+      "priceUnknown": "Price not listed yet",
+      "mealFit": "Good for {meal}",
+      "spicy": "Spicy, as you like it",
+      "betweenMeals": "Sightseeing between meals",
+      "sightseeing": "Sightseeing stop"
+    }
   }
 }

@@ -47,3 +47,6 @@ specs
 data_clean
 # resized catalog images
 backend/.media-cache
+# photos uploaded from the admin panel (local dev)
+backend/uploads
+backend/.embedding-cache

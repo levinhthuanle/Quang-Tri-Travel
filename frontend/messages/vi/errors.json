@@ -25,10 +25,15 @@
     "PASSWORD_NOT_SET": "Tài khoản này chưa có mật khẩu.",
     "INVALID_FULL_NAME": "Họ tên chưa hợp lệ.",
     "NO_MATCHING_RESTAURANTS": "Không có quán nào phù hợp với các tiêu chí. Bạn thử nới ngân sách, khoảng cách hoặc bữa ăn nhé.",
+    "AREA_HAS_NO_STOPS": "Khu vực này chưa có quán ăn hay địa điểm tham quan nào để lập lịch trình. Bạn chọn khu vực khác nhé.",
     "INVALID_TOUR_RESTAURANT": "Có quán trong lịch trình không còn hoạt động hoặc không thuộc khu vực của tour.",
+    "INVALID_TOUR_PLACE": "Có địa điểm tham quan trong lịch trình không còn hoạt động.",
     "MIN_PRICE_GT_MAX_PRICE": "Giá thấp nhất không được lớn hơn giá cao nhất.",
     "CANNOT_LOCK_SELF": "Bạn không thể tự khoá tài khoản của mình.",
     "CANNOT_DEMOTE_SELF": "Bạn không thể tự hạ quyền quản trị của mình.",
-    "INTERNAL": "Máy chủ gặp sự cố. Bạn thử lại sau ít phút nhé."
+    "INTERNAL": "Máy chủ gặp sự cố. Bạn thử lại sau ít phút nhé.",
+    "INVALID_IMAGE": "Tệp không phải ảnh hợp lệ (chỉ nhận JPEG, PNG, WebP).",
+    "IMAGE_TOO_LARGE": "Ảnh lớn hơn 10 MB.",
+    "IMAGE_ORDER_MISMATCH": "Danh sách ảnh đã thay đổi. Bạn tải lại trang rồi thử lại nhé."
   }
 }

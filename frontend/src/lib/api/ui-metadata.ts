@@ -21,6 +21,7 @@ type FoodTourLike = {
   totalDistanceKm?: number;
   totalTravelMinutes?: number;
   transportMode?: "WALKING" | "BICYCLE" | "MOTORBIKE" | "CAR" | "PUBLIC_TRANSIT";
+  summary?: { placeStops?: number; unknownCostStops?: number };
   stops?: ReadonlyArray<{
     distanceFromPreviousKm?: number;
     estimatedTravelMinutes?: number;
@@ -39,12 +40,13 @@ export type FoodTourUiMetadata = {
     totalDistanceKm: number;
     totalTravelMinutes: number;
     stopCount: number;
+    /** Kept from the backend summary: sightseeing stops and restaurant stops without a known price. */
+    placeStops?: number;
+    unknownCostStops?: number;
   };
 };
 
-export function withRestaurantUiMetadata<T extends RestaurantLike>(
-  restaurant: T
-): T & RestaurantUiMetadata {
+export function withRestaurantUiMetadata<T extends RestaurantLike>(restaurant: T): T & RestaurantUiMetadata {
   const image = restaurant.images?.[0];
 
   return {
@@ -64,9 +66,7 @@ type WithAreaMetadata<T> = T extends { area?: infer A }
   ? Omit<T, "area"> & { area: A extends AreaLike ? A & AreaUiMetadata : A }
   : T;
 
-export function withFoodTourUiMetadata<T extends FoodTourLike>(
-  tour: T
-): WithAreaMetadata<T> & FoodTourUiMetadata {
+export function withFoodTourUiMetadata<T extends FoodTourLike>(tour: T): WithAreaMetadata<T> & FoodTourUiMetadata {
   const totalTravelMinutes = normalizedTravelMinutes(tour);
 
   const mapped = {
@@ -78,6 +78,8 @@ export function withFoodTourUiMetadata<T extends FoodTourLike>(
       restaurant: stop.restaurant ? withRestaurantUiMetadata(stop.restaurant) : stop.restaurant
     })),
     summary: {
+      ...(tour.summary?.placeStops === undefined ? {} : { placeStops: tour.summary.placeStops }),
+      ...(tour.summary?.unknownCostStops === undefined ? {} : { unknownCostStops: tour.summary.unknownCostStops }),
       totalCost: tour.totalCost ?? 0,
       totalDistanceKm: tour.totalDistanceKm ?? 0,
       totalTravelMinutes,

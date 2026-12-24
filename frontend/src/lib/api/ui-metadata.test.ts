@@ -1,8 +1,5 @@
 import { describe, expect, it } from "vitest";
-import {
-  withFoodTourUiMetadata,
-  withRestaurantUiMetadata
-} from "@/lib/api/ui-metadata";
+import { withFoodTourUiMetadata, withRestaurantUiMetadata } from "@/lib/api/ui-metadata";
 
 describe("ui metadata mappers", () => {
   it("adds restaurant display image without removing existing fields", () => {
@@ -26,10 +23,10 @@ describe("ui metadata mappers", () => {
     const tour = withFoodTourUiMetadata({
       id: "tour-1",
       area: {
-        nameVi: "Phong Nha – Kẻ Bàng",
-        nameEn: "Phong Nha – Ke Bang",
-        coverImageUrl: "/images/areas/phong-nha-ke-bang/cover.jpg",
-        coverImageAlt: "Động Phong Nha"
+        nameVi: "Khe Sanh – Đakrông",
+        nameEn: "Khe Sanh – Dakrong",
+        coverImageUrl: "/images/areas/khe-sanh-dakrong/cover.jpg",
+        coverImageAlt: "Cầu treo Đakrông"
       },
       totalCost: 120000,
       totalDistanceKm: 4.5,
@@ -51,12 +48,31 @@ describe("ui metadata mappers", () => {
       stopCount: 1
     });
     expect(tour.area).toMatchObject({
-      displayName: "Phong Nha – Kẻ Bàng",
-      backgroundImage: { src: "/images/areas/phong-nha-ke-bang/cover.jpg" }
+      displayName: "Khe Sanh – Đakrông",
+      backgroundImage: { src: "/images/areas/khe-sanh-dakrong/cover.jpg" }
     });
     expect(tour.stops?.[0].restaurant).toMatchObject({
       image: { kind: "restaurant" }
     });
+  });
+
+  it("keeps the backend's place and unknown-price counts and tolerates place stops", () => {
+    const tour = withFoodTourUiMetadata({
+      id: "tour-2",
+      totalCost: 0,
+      summary: { placeStops: 1, unknownCostStops: 1 },
+      stops: [{ restaurant: { name: "Quán A" } }, { restaurant: null }]
+    });
+
+    expect(tour.summary).toEqual({
+      totalCost: 0,
+      totalDistanceKm: 0,
+      totalTravelMinutes: 0,
+      stopCount: 2,
+      placeStops: 1,
+      unknownCostStops: 1
+    });
+    expect(tour.stops?.[1].restaurant).toBeNull();
   });
 
   it("normalizes stale tour travel totals from saved leg distances", () => {

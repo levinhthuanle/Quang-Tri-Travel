@@ -33,6 +33,8 @@ from app.models import (
 )
 from app.models.entities import utcnow
 
+from . import knowledge
+from .content import camel, image_dicts, mark_edited
 from .schemas import (
     AdminCreateRestaurantInput,
     AdminListQuery,
@@ -136,9 +138,11 @@ def _signature_category(items: list[AdminMenuItemInput]) -> MenuCategory:
     return MenuCategory(name="Signature dishes", sort_order=1, items=_menu_items(items))
 
 
-def _invalidate_catalog() -> None:
+def _invalidate_catalog(restaurant_id: str | None = None) -> None:
     # Restaurant writes change the public catalog and the per-area place counts.
     invalidate(CATALOG_CACHE, AREAS_CACHE)
+    if restaurant_id:
+        knowledge.record_changed("restaurants", restaurant_id)
 
 
 # ---------------------------------------------------------------- dashboard
@@ -249,11 +253,17 @@ def _restaurant_dicts(db: Session, restaurants: list[Restaurant]) -> list[dict[s
                 "isVegetarianFriendly": r.is_vegetarian_friendly,
                 "isSpicy": r.is_spicy,
                 "isActive": r.is_active,
+                "isDemo": r.is_demo,
+                "culturalStory": r.cultural_story,
+                "eatingTips": r.eating_tips,
+                "phone": r.phone,
+                "hasPriceInfo": r.has_price_info,
+                "stayId": r.stay_id,
+                "editedFields": list(r.edited_fields or []),
+                "editedAt": r.edited_at,
+                "updatedAt": r.updated_at,
                 "createdAt": r.created_at,
-                "images": [
-                    {"id": image.id, "url": image.url, "alt": image.alt, "sortOrder": image.sort_order}
-                    for image in sorted(r.images, key=lambda image: image.sort_order)
-                ],
+                "images": image_dicts(r.images),
                 "tags": [{"id": tag.id, "name": tag.name} for tag in sorted(r.tags, key=lambda tag: tag.name)],
                 "menuCategories": [
                     {
@@ -295,8 +305,16 @@ def _load_admin_restaurant(db: Session, restaurant_id: str) -> dict[str, Any]:
     return _restaurant_dicts(db, [restaurant])[0]
 
 
+def get_admin_restaurant(db: Session, restaurant_id: str) -> dict[str, Any]:
+    return _load_admin_restaurant(db, restaurant_id)
+
+
 def list_admin_restaurants(db: Session, query: AdminListQuery) -> dict[str, Any]:
     where: list[ColumnElement[bool]] = [Restaurant.deleted_at.is_(None)]
+    if query.area_id:
+        where.append(Restaurant.area_id == query.area_id)
+    if query.active is not None:
+        where.append(Restaurant.is_active.is_(query.active))
     if query.q:
         where.append(
             or_(
@@ -321,7 +339,9 @@ def _price_error() -> AppError:
     return AppError("MIN_PRICE_GT_MAX_PRICE", "Minimum price cannot be greater than maximum price.", 422)
 
 
-def create_admin_restaurant(db: Session, data: AdminCreateRestaurantInput) -> dict[str, Any]:
+def create_admin_restaurant(
+    db: Session, data: AdminCreateRestaurantInput, actor_id: str | None = None
+) -> dict[str, Any]:
     if data.min_price > data.max_price:
         raise _price_error()
     if db.get(Area, data.area_id) is None:
@@ -342,6 +362,8 @@ def create_admin_restaurant(db: Session, data: AdminCreateRestaurantInput) -> di
         is_vegetarian_friendly=data.is_vegetarian_friendly,
         is_spicy=data.is_spicy,
         is_active=data.is_active,
+        has_price_info=data.has_price_info,
+        phone=data.phone,
         slug=create_unique_slug(db, data.name),
         cultural_story=data.cultural_story,
         eating_tips=data.eating_tips,
@@ -354,10 +376,14 @@ def create_admin_restaurant(db: Session, data: AdminCreateRestaurantInput) -> di
     tag_names = data.tags if data.tags else _default_tags(data)
     restaurant.tags = [RestaurantTag(name=name) for name in _normalize_tag_names(tag_names)]
     restaurant.opening_hours = _default_opening_hours()
-    restaurant.menu_categories = [_signature_category(data.menu_items or _default_menu_items(data))]
+    if data.menu_items or data.has_price_info:
+        restaurant.menu_categories = [_signature_category(data.menu_items or _default_menu_items(data))]
+    # else: prices unknown (hasPriceInfo=false) -> no invented "signature dish"; the menu stays empty.
+    restaurant.edited_fields = []
+    mark_edited(restaurant, ["created"], actor_id)
     db.add(restaurant)
     db.commit()
-    _invalidate_catalog()
+    _invalidate_catalog(restaurant.id)
     return _load_admin_restaurant(db, restaurant.id)
 
 
@@ -377,22 +403,34 @@ _RESTAURANT_SCALARS = (
     "is_vegetarian_friendly",
     "is_spicy",
     "is_active",
+    "area_id",
+    "has_price_info",
 )
 
 
-def update_admin_restaurant(db: Session, restaurant_id: str, data: AdminUpdateRestaurantInput) -> dict[str, Any]:
+def update_admin_restaurant(
+    db: Session, restaurant_id: str, data: AdminUpdateRestaurantInput, actor_id: str | None = None
+) -> dict[str, Any]:
     restaurant = db.get(Restaurant, restaurant_id)
     if restaurant is None:
         raise AppError("NOT_FOUND", "Restaurant not found.", 404)
+    if data.area_id is not None and db.get(Area, data.area_id) is None:
+        raise AppError("AREA_NOT_FOUND", "Area not found.", 404, {"areaId": "Area not found."})
     next_min = data.min_price if data.min_price is not None else restaurant.min_price
     next_max = data.max_price if data.max_price is not None else restaurant.max_price
     if next_min > next_max:
         raise _price_error()
 
+    edited: list[str] = []
     for field in _RESTAURANT_SCALARS:
         value = getattr(data, field)
         if value is not None:  # undefined in the TS: Prisma leaves the column untouched
+            if getattr(restaurant, field) != value:
+                edited.append(camel(field))
             setattr(restaurant, field, value)
+    if "phone" in data.model_fields_set and (data.phone or None) != restaurant.phone:
+        restaurant.phone = data.phone or None
+        edited.append("phone")
     restaurant.updated_at = utcnow()
 
     if data.image_url is not None or data.image_alt is not None:
@@ -403,6 +441,7 @@ def update_admin_restaurant(db: Session, restaurant_id: str, data: AdminUpdateRe
             .limit(1)
         )
         next_url = data.image_url or current_url
+        edited.append("images")
         db.execute(delete(RestaurantImage).where(RestaurantImage.restaurant_id == restaurant_id))
         if next_url:
             db.add(
@@ -414,15 +453,19 @@ def update_admin_restaurant(db: Session, restaurant_id: str, data: AdminUpdateRe
     if data.tags is not None:
         db.execute(delete(RestaurantTag).where(RestaurantTag.restaurant_id == restaurant_id))
         db.add_all(RestaurantTag(restaurant_id=restaurant_id, name=name) for name in _normalize_tag_names(data.tags))
+        edited.append("tags")
 
     if data.menu_items is not None:
         db.execute(delete(MenuCategory).where(MenuCategory.restaurant_id == restaurant_id))
         category = _signature_category(data.menu_items)
         category.restaurant_id = restaurant_id
         db.add(category)
+        edited.append("menu")
 
+    if edited:
+        mark_edited(restaurant, edited, actor_id)
     db.commit()
-    _invalidate_catalog()
+    _invalidate_catalog(restaurant_id)
     return _load_admin_restaurant(db, restaurant_id)
 
 

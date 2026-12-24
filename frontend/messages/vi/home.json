@@ -113,7 +113,9 @@
     "more": "Xem thêm",
     "less": "Thu gọn",
     "maps": "Xem trên Google Maps",
-    "mapsLabel": "Mở {name} trên Google Maps (tab mới)"
+    "mapsLabel": "Mở {name} trên Google Maps (tab mới)",
+    "callShort": "Gọi",
+    "mapsShort": "Bản đồ"
   },
   "late": {
     "time": "20:30",

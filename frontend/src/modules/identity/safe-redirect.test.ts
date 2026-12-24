@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { sanitizeNextPath } from "./safe-redirect";
 
 describe("sanitizeNextPath", () => {
-  it.each(["/", "/quan-an?q=bun#top", "/en/areas/phong-nha"])("allows internal path %s", (path) => {
+  it.each(["/", "/quan-an?q=bun#top", "/en/areas/khe-sanh"])("allows internal path %s", (path) => {
     expect(sanitizeNextPath(path)).toBe(path);
   });
 

@@ -1,7 +1,7 @@
 "use client";
 
 import Image, { type ImageProps } from "next/image";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
 import { DEFAULT_FOOD_IMAGE_SRC } from "@/modules/media/shared";
 import { cn } from "@/lib/utils";
@@ -10,6 +10,8 @@ type AppImageProps = Omit<ImageProps, "alt" | "src"> & {
   alt: string;
   src?: string | null;
   fallbackSrc?: string;
+  /** Rendered instead of `fallbackSrc` when `src` is missing or fails to load (e.g. a name tile instead of a stock photo). */
+  fallback?: ReactNode;
   wrapperClassName?: string;
   imageClassName?: string;
 };
@@ -17,6 +19,7 @@ type AppImageProps = Omit<ImageProps, "alt" | "src"> & {
 export function AppImage({
   alt,
   className,
+  fallback,
   fallbackSrc = DEFAULT_FOOD_IMAGE_SRC,
   imageClassName,
   onError,
@@ -28,16 +31,11 @@ export function AppImage({
   const resolvedSrc = src || fallbackSrc;
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
   const activeSrc = failedSrc === resolvedSrc ? fallbackSrc : resolvedSrc;
+  if (fallback !== undefined && (!src || failedSrc === src)) return <>{fallback}</>;
   const isInlineImage = activeSrc.startsWith("data:image/") || activeSrc.startsWith("blob:");
 
   return (
-    <div
-      className={cn(
-        "relative overflow-hidden rounded-app bg-surface-muted",
-        wrapperClassName,
-        className
-      )}
-    >
+    <div className={cn("relative overflow-hidden rounded-app bg-surface-muted", wrapperClassName, className)}>
       {isInlineImage ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img

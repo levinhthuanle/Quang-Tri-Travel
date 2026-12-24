@@ -14,7 +14,14 @@ const emptyToUndefined = (value: unknown) => (value === "" ? undefined : value);
 
 export const restaurantListQuerySchema = z.object({
   q: z.string().trim().max(100).optional().default("").catch(""),
-  area: z.string().trim().max(80).regex(/^[a-z0-9-]*$/).optional().default("").catch(""),
+  area: z
+    .string()
+    .trim()
+    .max(80)
+    .regex(/^[a-z0-9-]*$/)
+    .optional()
+    .default("")
+    .catch(""),
   type: z.preprocess(emptyToUndefined, z.enum(RESTAURANT_TYPES).optional()).catch(undefined),
   priceRange: z.preprocess(emptyToUndefined, z.enum(PRICE_RANGES).optional()).catch(undefined),
   vegetarian: booleanParam.catch(undefined),
@@ -25,3 +32,5 @@ export const restaurantListQuerySchema = z.object({
 });
 
 export type RestaurantListQuery = z.infer<typeof restaurantListQuerySchema>;
+
+export { hasRating, usefulDescription } from "./display";
