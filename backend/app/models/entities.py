@@ -158,6 +158,9 @@ class Restaurant(Base):
     phone: Mapped[str | None] = mapped_column(Text)
     has_price_info: Mapped[bool] = mapped_column("hasPriceInfo", Boolean, default=True, server_default="true")
     stay_id: Mapped[str | None] = mapped_column("stayId", Text, ForeignKey("Stay.id", ondelete="SET NULL"))
+    # Provenance (migration 0008): source URLs / dataset ids, and flags such as "needs_review", "source:overture".
+    sources: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default=text("'[]'::jsonb"))
+    flags: Mapped[list[str]] = mapped_column(JSONB, default=list, server_default=text("'[]'::jsonb"))
     # Admin edits (migration 0005): camelCase names of fields an admin changed (+ "images"); the catalog importer
     # never overwrites them.
     edited_fields: Mapped[list[str]] = mapped_column(

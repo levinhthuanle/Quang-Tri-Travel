@@ -120,6 +120,24 @@ def cmd_import_wiki_images(dry_run: bool, per_place: int) -> int:
     return 0
 
 
+def cmd_import_overture(file: str | None, min_confidence: float, dry_run: bool) -> int:
+    """Add food places from Overture Maps (backend/scripts/fetch_overture.py) as hidden restaurants for review."""
+    from app.seed.overture_import import import_overture
+    from app.seed.seed import assert_local_database
+
+    assert_local_database()
+    with SessionLocal() as db:
+        summary = import_overture(db, file=file, min_confidence=min_confidence, dry_run=dry_run)
+    duplicates = summary.pop("duplicates")
+    for key, value in summary.items():
+        print(f"{key:14s} {value}")
+    print(f"duplicates     {len(duplicates)}")
+    for item in duplicates[:40]:
+        print(f"  - {item}")
+    print("Dry run, nothing written." if dry_run else "Overture import complete (new restaurants are hidden).")
+    return 0
+
+
 def cmd_prune_guests(days: int) -> int:
     """Delete guest rows older than `days` that never saved anything (spec 008: guest rows can pile up from bots)."""
     from datetime import timedelta
@@ -236,6 +254,7 @@ def main(argv: list[str] | None = None) -> int:
             "import-catalog",
             "import-wiki",
             "import-wiki-images",
+            "import-overture",
             "preflight",
             "prune-guests",
             "index-knowledge",
@@ -247,6 +266,8 @@ def main(argv: list[str] | None = None) -> int:
     )
     parser.add_argument("--dry-run", action="store_true", help="import-wiki: show what would change, write nothing")
     parser.add_argument("--per-place", type=int, default=4, help="import-wiki-images: photos per place (default 4)")
+    parser.add_argument("--file", default=None, help="import-overture: JSON from scripts/fetch_overture.py")
+    parser.add_argument("--min-confidence", type=float, default=0.7, help="import-overture: Overture confidence")
     parser.add_argument("--dir", default=None, help="import-catalog: data_clean directory (default CATALOG_DIR)")
     args = parser.parse_args(argv)
     if args.command == "prune-guests":
@@ -259,6 +280,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_import_catalog(args.dir)
     if args.command == "import-wiki":
         return cmd_import_wiki(args.dry_run)
+    if args.command == "import-overture":
+        return cmd_import_overture(args.file, args.min_confidence, args.dry_run)
     if args.command == "import-wiki-images":
         return cmd_import_wiki_images(args.dry_run, args.per_place)
     return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()
