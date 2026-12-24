@@ -1,4 +1,4 @@
-"""Backend command line: `uv run python -m app.cli migrate|seed|preflight|prune-guests|index-knowledge|...`."""
+"""Backend command line: `uv run python -m app.cli migrate|seed|import-catalog|import-wiki|preflight|...`."""
 
 import argparse
 import json
@@ -82,6 +82,23 @@ def cmd_import_catalog(directory: str | None) -> int:
     for item in skipped:
         print(f"skipped        {item['slug']} ({item['reason']})")
     print("Catalog import complete.")
+    return 0
+
+
+def cmd_import_wiki(dry_run: bool) -> int:
+    """Add tourist places from Wikidata + vi.wikipedia as hidden drafts (isActive=false) for admin review."""
+    from app.seed.seed import assert_local_database
+    from app.seed.wiki_import import import_wiki
+
+    assert_local_database()
+    with SessionLocal() as db:
+        summary = import_wiki(db, dry_run=dry_run)
+    print(f"candidates     {summary['candidates']}")
+    for key in ("created", "updated", "duplicates"):
+        print(f"{key:14s} {len(summary[key])}")
+        for item in summary[key]:
+            print(f"  - {item}")
+    print("Dry run, nothing written." if dry_run else "Wiki import complete (new places are hidden).")
     return 0
 
 
@@ -199,6 +216,7 @@ def main(argv: list[str] | None = None) -> int:
             "migrate",
             "seed",
             "import-catalog",
+            "import-wiki",
             "preflight",
             "prune-guests",
             "index-knowledge",
@@ -208,6 +226,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--days", type=int, default=None, help="prune-guests / prune-assistant: minimum age in days (default 30)"
     )
+    parser.add_argument("--dry-run", action="store_true", help="import-wiki: show what would change, write nothing")
     parser.add_argument("--dir", default=None, help="import-catalog: data_clean directory (default CATALOG_DIR)")
     args = parser.parse_args(argv)
     if args.command == "prune-guests":
@@ -218,6 +237,8 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_index_knowledge()
     if args.command == "import-catalog":
         return cmd_import_catalog(args.dir)
+    if args.command == "import-wiki":
+        return cmd_import_wiki(args.dry_run)
     return {"migrate": cmd_migrate, "seed": cmd_seed, "preflight": cmd_preflight}[args.command]()
 
 
