@@ -309,7 +309,47 @@
       "noCoordinates": "No coordinates",
       "demo": "Demo data",
       "menus": "{count, plural, one {# menu page} other {# menu pages}}",
-      "noPrice": "No prices"
+      "noPrice": "No prices",
+      "review": "Review",
+      "allReview": "Any review status",
+      "needsReview": "Needs review",
+      "source": "Source",
+      "allSources": "All sources"
+    },
+    "flags": {
+      "needsReview": "Needs review",
+      "source": "Source: {name}",
+      "coordsUnverified": "Coordinates unverified",
+      "noViArticle": "No Vietnamese article"
+    },
+    "bulk": {
+      "label": "Bulk actions",
+      "selectPage": "Select this page ({count})",
+      "selectRow": "Select {name}",
+      "selected": "{count, plural, one {# record selected} other {# records selected}}",
+      "clear": "Clear",
+      "publish": "Show",
+      "hide": "Hide",
+      "approve": "Reviewed (keep hidden)",
+      "publishAll": "Show all {count} filtered results",
+      "confirmTitle": "Show {count} records?",
+      "confirmBody": "Every record matching the current filters (not just this page) will be shown publicly and marked as reviewed. Places without coordinates are skipped.",
+      "confirm": "Show {count} records",
+      "cancel": "Cancel",
+      "done": "{count, plural, =0 {Nothing changed.} one {Updated # record.} other {Updated # records.}}",
+      "skipped": "{count, plural, one {# record skipped: no coordinates.} other {# records skipped: no coordinates.}}",
+      "failed": "The action could not be completed.",
+      "dismiss": "Close"
+    },
+    "review": {
+      "title": "Source and review",
+      "pendingHint": "This record was imported automatically: check its content, coordinates and sources before showing it.",
+      "flags": "Flags",
+      "sources": "Sources",
+      "noSources": "No sources recorded.",
+      "approve": "Reviewed",
+      "approveHint": "Removes the “Needs review” flag; visibility stays as it is.",
+      "approved": "Marked as reviewed."
     }
   }
 }

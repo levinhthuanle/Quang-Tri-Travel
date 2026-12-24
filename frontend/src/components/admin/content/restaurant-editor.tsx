@@ -18,6 +18,7 @@ import {
   type Status
 } from "./editor-kit";
 import { ImageManager } from "./image-manager";
+import { ReviewPanel } from "./review-panel";
 import type { AdminEnums, AdminRestaurant, AreaOption } from "./types";
 
 function toDraft(r: AdminRestaurant) {
@@ -151,6 +152,15 @@ export function RestaurantEditor({
         </Panel>
 
         <div className="grid content-start gap-5">
+          <ReviewPanel
+            flags={restaurant.flags}
+            onApproved={async () =>
+              setRestaurant(await request<AdminRestaurant>(`/api/admin/restaurants/${restaurant.id}`))
+            }
+            recordId={restaurant.id}
+            resource="restaurants"
+            sources={restaurant.sources}
+          />
           <Panel title={t("sections.details")}>
             <div className="grid gap-3 sm:grid-cols-2">
               <Field edited={edited.has("type")} label={t("fields.type")}>

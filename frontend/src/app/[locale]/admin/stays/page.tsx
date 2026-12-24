@@ -29,6 +29,7 @@ export default async function AdminStaysPage({ searchParams }: Props) {
     isActive: stay.isActive,
     edited: stay.edited,
     image: stay.image,
+    flags: stay.flags,
     badges: [
       t("list.photos", { count: stay.imageCount }),
       ...stay.services.map((service) => t(`stays.service.${service}`)),

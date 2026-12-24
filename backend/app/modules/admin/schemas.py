@@ -10,6 +10,8 @@ from pydantic import AfterValidator, Field, StringConstraints, field_validator, 
 from app.core.schema import ApiModel
 from app.models import PriceRange, RestaurantType, ReviewStatus, UserRole
 
+from .content_schemas import ReviewFilter, SourceFilter
+
 _DATA_URL = re.compile(r"^data:image/(jpeg|jpg|png|webp);base64,", re.IGNORECASE)
 # zod `.cuid()` is /^c[^\s-]{8,}$/i; widened to any leading letter so cuid2 ids made by this backend pass too.
 _CUID = re.compile(r"^[a-z][^\s-]{8,}$", re.IGNORECASE)
@@ -91,6 +93,9 @@ class AdminListQuery(ApiModel):
     # Restaurants only (content admin, 2026-12-23): filter by area id and by active status.
     area_id: str | None = None
     active: bool | None = None
+    # Restaurants only (2026-12-24): review queue and import source, see content_schemas.ListFilter.
+    review: ReviewFilter | None = None
+    source: SourceFilter | None = None
 
 
 class AdminReviewListQuery(AdminListQuery):

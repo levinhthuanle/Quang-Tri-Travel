@@ -309,7 +309,47 @@
       "noCoordinates": "Chưa có tọa độ",
       "demo": "Dữ liệu demo",
       "menus": "{count, plural, other {# ảnh thực đơn}}",
-      "noPrice": "Chưa có giá"
+      "noPrice": "Chưa có giá",
+      "review": "Duyệt",
+      "allReview": "Mọi trạng thái duyệt",
+      "needsReview": "Chờ duyệt",
+      "source": "Nguồn",
+      "allSources": "Mọi nguồn"
+    },
+    "flags": {
+      "needsReview": "Cần duyệt",
+      "source": "Nguồn {name}",
+      "coordsUnverified": "Tọa độ chưa chắc",
+      "noViArticle": "Chưa có bài tiếng Việt"
+    },
+    "bulk": {
+      "label": "Thao tác hàng loạt",
+      "selectPage": "Chọn cả trang ({count})",
+      "selectRow": "Chọn {name}",
+      "selected": "{count, plural, other {Đã chọn # bản ghi}}",
+      "clear": "Bỏ chọn",
+      "publish": "Hiển thị",
+      "hide": "Ẩn",
+      "approve": "Đã duyệt (giữ ẩn)",
+      "publishAll": "Hiển thị tất cả {count} kết quả đang lọc",
+      "confirmTitle": "Hiển thị {count} bản ghi?",
+      "confirmBody": "Mọi bản ghi khớp bộ lọc hiện tại (không chỉ trang này) sẽ được hiển thị công khai và đánh dấu đã duyệt. Địa điểm chưa có tọa độ sẽ được bỏ qua.",
+      "confirm": "Hiển thị {count} bản ghi",
+      "cancel": "Hủy",
+      "done": "{count, plural, =0 {Không có gì thay đổi.} other {Đã cập nhật # bản ghi.}}",
+      "skipped": "{count, plural, other {# bản ghi bị bỏ qua vì chưa có tọa độ.}}",
+      "failed": "Không thực hiện được thao tác.",
+      "dismiss": "Đóng"
+    },
+    "review": {
+      "title": "Nguồn và duyệt",
+      "pendingHint": "Bản ghi được nhập tự động: kiểm tra nội dung, tọa độ và nguồn trước khi hiển thị.",
+      "flags": "Nhãn",
+      "sources": "Nguồn",
+      "noSources": "Không ghi nguồn.",
+      "approve": "Đã duyệt",
+      "approveHint": "Bỏ nhãn “Cần duyệt”, không đổi trạng thái hiển thị.",
+      "approved": "Đã đánh dấu là đã duyệt."
     }
   }
 }

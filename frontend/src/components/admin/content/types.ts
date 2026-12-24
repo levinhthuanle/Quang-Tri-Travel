@@ -10,6 +10,9 @@ export type Pagination = { page: number; limit: number; total: number; totalPage
 
 export type Page<T> = { items: T[]; pagination: Pagination };
 
+/** Provenance of imported records: source URLs / dataset ids and flags ("needs_review", "source:wikipedia", ...). */
+type Provenance = { flags: string[]; sources: string[] };
+
 type Audit = {
   editedFields: string[];
   editedAt: string | null;
@@ -32,28 +35,29 @@ export type AdminPlaceSummary = {
   imageCount: number;
   edited: boolean;
   updatedAt: string;
-};
+} & Provenance;
 
-export type AdminPlace = Audit & {
-  id: string;
-  slug: string;
-  code: string | null;
-  nameVi: string;
-  nameEn: string | null;
-  subtitleVi: string | null;
-  descriptionVi: string;
-  address: string;
-  latitude: number | null;
-  longitude: number | null;
-  openingHoursVi: string | null;
-  ticketPriceVi: string | null;
-  sortOrder: number;
-  isActive: boolean;
-  isDemo: boolean;
-  area: AreaRef;
-  images: AdminImage[];
-  _count: { tourStops: number };
-};
+export type AdminPlace = Audit &
+  Provenance & {
+    id: string;
+    slug: string;
+    code: string | null;
+    nameVi: string;
+    nameEn: string | null;
+    subtitleVi: string | null;
+    descriptionVi: string;
+    address: string;
+    latitude: number | null;
+    longitude: number | null;
+    openingHoursVi: string | null;
+    ticketPriceVi: string | null;
+    sortOrder: number;
+    isActive: boolean;
+    isDemo: boolean;
+    area: AreaRef;
+    images: AdminImage[];
+    _count: { tourStops: number };
+  };
 
 export type StayService = "lodging" | "dining";
 
@@ -72,7 +76,7 @@ export type AdminStaySummary = {
   imageCount: number;
   edited: boolean;
   updatedAt: string;
-};
+} & Provenance;
 
 export type AdminStay = AdminStaySummary &
   Audit & {
@@ -82,7 +86,7 @@ export type AdminStay = AdminStaySummary &
     restaurant: { id: string; name: string } | null;
   };
 
-export type AdminRestaurant = {
+export type AdminRestaurant = Provenance & {
   id: string;
   name: string;
   slug: string;

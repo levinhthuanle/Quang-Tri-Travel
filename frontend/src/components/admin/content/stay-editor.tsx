@@ -17,6 +17,7 @@ import {
   type Status
 } from "./editor-kit";
 import { ImageManager } from "./image-manager";
+import { ReviewPanel } from "./review-panel";
 import type { AdminStay, AreaOption, StayService } from "./types";
 
 const SERVICES: StayService[] = ["lodging", "dining"];
@@ -166,6 +167,14 @@ export function StayEditor({ initial, areas }: { initial: AdminStay; areas: Area
           />
         </Panel>
       </div>
+
+      <ReviewPanel
+        flags={stay.flags}
+        onApproved={async () => setStay(await request<AdminStay>(`/api/admin/stays/${stay.id}`))}
+        recordId={stay.id}
+        resource="stays"
+        sources={stay.sources}
+      />
 
       <SaveBar dirty={dirty} onReset={reset} onSave={save} saving={saving} status={status} />
 

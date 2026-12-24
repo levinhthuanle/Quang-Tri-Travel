@@ -19,6 +19,7 @@ import {
   type Status
 } from "./editor-kit";
 import { ImageManager } from "./image-manager";
+import { ReviewPanel } from "./review-panel";
 import type { AdminPlace, AreaOption } from "./types";
 
 function toDraft(place: AdminPlace) {
@@ -150,6 +151,13 @@ export function PlaceEditor({ initial, areas }: { initial: AdminPlace; areas: Ar
         </Panel>
 
         <div className="grid content-start gap-5">
+          <ReviewPanel
+            flags={place.flags}
+            onApproved={async () => setPlace(await request<AdminPlace>(`/api/admin/places/${place.id}`))}
+            recordId={place.id}
+            resource="places"
+            sources={place.sources}
+          />
           <Panel title={t("sections.visit")}>
             <Field
               edited={edited.has("openingHoursVi")}

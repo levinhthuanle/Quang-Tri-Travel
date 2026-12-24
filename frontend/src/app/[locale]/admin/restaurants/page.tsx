@@ -35,6 +35,7 @@ export default async function AdminRestaurantsPage({ searchParams }: Props) {
       isActive: r.isActive,
       edited: r.editedFields.length > 0,
       image: photos[0] ?? r.images[0] ?? null,
+      flags: r.flags,
       badges: [
         tEnums(`restaurantType.${r.type as RestaurantType}`),
         t("list.photos", { count: photos.length }),

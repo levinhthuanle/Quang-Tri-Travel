@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from dataclasses import dataclass
 from typing import Any
 
-from sqlalchemy import func, select
+from sqlalchemy import ColumnElement, func, or_, select
 from sqlalchemy.orm import Session, selectinload
 
 from app.core.cache import AREAS_CACHE, CATALOG_CACHE, invalidate
@@ -26,6 +26,8 @@ from app.modules.places.service import PLACES_CACHE, STAYS_CACHE, _fold
 
 from . import knowledge
 from .content_schemas import (
+    BULK_MAX_MATCHING,
+    AdminBulkInput,
     AdminCreatePlaceInput,
     AdminCreateStayInput,
     AdminReorderImagesInput,
@@ -34,7 +36,10 @@ from .content_schemas import (
     AdminUpdatePlaceInput,
     AdminUpdateStayInput,
     ContentListQuery,
+    ListFilter,
 )
+
+NEEDS_REVIEW = "needs_review"
 
 # ---------------------------------------------------------------- shared helpers
 
@@ -142,9 +147,24 @@ def _apply(record: Any, data: Any, fields: set[str]) -> list[str]:
     return changed
 
 
-def _list(db: Session, model: Any, options: list[Any], query: ContentListQuery, haystack, order) -> list[Any]:
-    """Catalog tables are small (tens of rows): filter by area/status in SQL, search accent-insensitively in Python."""
-    stmt = select(model).options(*options)
+def flag_filters(model: Any, query: ListFilter) -> list[ColumnElement[bool]]:
+    """`review` / `source` list filters on the JSONB `flags` column (`flags @> '["needs_review"]'`)."""
+    where = []
+    if query.review:
+        where.append(model.flags.contains([query.review]))
+    if query.source:
+        where.append(model.flags.contains([f"source:{query.source}"]))
+    return where
+
+
+def _provenance(record: Any) -> dict[str, Any]:
+    return {"flags": list(record.flags or []), "sources": list(record.sources or [])}
+
+
+def _list(db: Session, model: Any, options: list[Any], query: ListFilter, haystack, order) -> list[Any]:
+    """Catalog tables are small (hundreds of rows): filter by area/status/flags in SQL, search accent-insensitively in
+    Python."""
+    stmt = select(model).options(*options).where(*flag_filters(model, query))
     if query.area_id:
         stmt = stmt.where(model.area_id == query.area_id)
     if query.active is not None:
@@ -182,6 +202,7 @@ def _place_summary(place: Place) -> dict[str, Any]:
         "image": _cover(place.images),
         "imageCount": len(place.images),
         "edited": bool(place.edited_fields),
+        **_provenance(place),
         "updatedAt": place.updated_at,
     }
 
@@ -207,14 +228,15 @@ def _place_detail(db: Session, place: Place) -> dict[str, Any]:
             "isDemo": place.is_demo,
             "area": _area_ref(place.area),
             "images": image_dicts(place.images),
+            **_provenance(place),
             "_count": {"tourStops": stops},
             **_audit(place, _editor_names(db, [place])),
         }
     )
 
 
-def list_admin_places(db: Session, query: ContentListQuery) -> dict[str, Any]:
-    rows = _list(
+def _place_rows(db: Session, query: ListFilter) -> list[Place]:
+    return _list(
         db,
         Place,
         _place_options(),
@@ -222,6 +244,10 @@ def list_admin_places(db: Session, query: ContentListQuery) -> dict[str, Any]:
         lambda p: (p.name_vi, p.address, p.subtitle_vi, p.slug),
         lambda p: (p.area.sort_order, p.sort_order, p.name_vi),
     )
+
+
+def list_admin_places(db: Session, query: ContentListQuery) -> dict[str, Any]:
+    rows = _place_rows(db, query)
     page, pagination = _paginate(rows, query)
     return {"items": [plain(_place_summary(p)) for p in page], "pagination": pagination}
 
@@ -289,6 +315,7 @@ def _stay_summary(stay: Stay) -> dict[str, Any]:
         "image": _cover(stay.images),
         "imageCount": len(stay.images),
         "edited": bool(stay.edited_fields),
+        **_provenance(stay),
         "updatedAt": stay.updated_at,
     }
 
@@ -307,8 +334,8 @@ def _stay_detail(db: Session, stay: Stay) -> dict[str, Any]:
     )
 
 
-def list_admin_stays(db: Session, query: ContentListQuery) -> dict[str, Any]:
-    rows = _list(
+def _stay_rows(db: Session, query: ListFilter) -> list[Stay]:
+    return _list(
         db,
         Stay,
         _stay_options(),
@@ -316,6 +343,10 @@ def list_admin_stays(db: Session, query: ContentListQuery) -> dict[str, Any]:
         lambda s: (s.name, s.address, s.slug, *(s.phones or [])),
         lambda s: (s.area.sort_order, _fold(s.name)),
     )
+
+
+def list_admin_stays(db: Session, query: ContentListQuery) -> dict[str, Any]:
+    rows = _stay_rows(db, query)
     page, pagination = _paginate(rows, query)
     return {"items": [plain(_stay_summary(s)) for s in page], "pagination": pagination}
 
@@ -359,6 +390,91 @@ def update_admin_stay(db: Session, stay_id: str, data: AdminUpdateStayInput, act
         db.commit()
         _changed("stays", stay_id)
     return get_admin_stay(db, stay_id)
+
+
+# ---------------------------------------------------------------- restaurants (list filters; fields in service.py)
+
+
+def restaurant_filters(query: ListFilter) -> list[ColumnElement[bool]]:
+    """WHERE clauses of the admin restaurant list (also used by bulk actions with `allMatching`)."""
+    where: list[ColumnElement[bool]] = [Restaurant.deleted_at.is_(None), *flag_filters(Restaurant, query)]
+    if query.area_id:
+        where.append(Restaurant.area_id == query.area_id)
+    if query.active is not None:
+        where.append(Restaurant.is_active.is_(query.active))
+    if query.q:
+        where.append(
+            or_(
+                Restaurant.name.icontains(query.q, autoescape=True),
+                Restaurant.address.icontains(query.q, autoescape=True),
+                Restaurant.area.has(Area.name_vi.icontains(query.q, autoescape=True)),
+            )
+        )
+    return where
+
+
+# ---------------------------------------------------------------- bulk review (publish / hide / approve)
+
+BULK_MODELS: dict[str, Any] = {"places": Place, "stays": Stay, "restaurants": Restaurant}
+
+
+def _bulk_targets(db: Session, resource: str, data: AdminBulkInput) -> list[Any]:
+    model = BULK_MODELS[resource]
+    if data.all_matching:
+        if resource == "places":
+            rows = _place_rows(db, data)
+        elif resource == "stays":
+            rows = _stay_rows(db, data)
+        else:
+            rows = list(db.scalars(select(Restaurant).where(*restaurant_filters(data)).order_by(Restaurant.id)))
+        if len(rows) > BULK_MAX_MATCHING:
+            raise AppError(
+                "BULK_TOO_MANY",
+                f"At most {BULK_MAX_MATCHING} records can be changed at once; narrow the filter.",
+                422,
+                {"total": len(rows), "max": BULK_MAX_MATCHING},
+            )
+        return rows
+    stmt = select(model).where(model.id.in_(list(dict.fromkeys(data.ids or []))))
+    if resource == "restaurants":
+        stmt = stmt.where(Restaurant.deleted_at.is_(None))
+    return list(db.scalars(stmt))
+
+
+def _record_name(record: Any) -> str:
+    return record.name_vi if isinstance(record, Place) else record.name
+
+
+def bulk_update(db: Session, resource: str, data: AdminBulkInput, actor_id: str) -> dict[str, Any]:
+    """publish: show + drop `needs_review`; hide: hide; approve: drop `needs_review`, visibility unchanged.
+
+    Changed fields are recorded in `editedFields` ("isActive", "flags") like the single-record editors, so importers
+    never undo a review decision. Places without coordinates are not published (reported in `skipped`)."""
+    records = _bulk_targets(db, resource, data)
+    updated: list[str] = []
+    skipped: list[dict[str, str]] = []
+    for record in records:
+        if data.action == "publish" and (record.latitude is None or record.longitude is None):
+            skipped.append({"id": record.id, "name": _record_name(record), "reason": "NO_COORDINATES"})
+            continue
+        changed: list[str] = []
+        flags = list(record.flags or [])
+        if data.action in ("publish", "approve") and NEEDS_REVIEW in flags:
+            record.flags = [flag for flag in flags if flag != NEEDS_REVIEW]
+            changed.append("flags")
+        visible = {"publish": True, "hide": False}.get(data.action)
+        if visible is not None and record.is_active is not visible:
+            record.is_active = visible
+            changed.append("isActive")
+        if changed:
+            mark_edited(record, changed, actor_id)
+            updated.append(record.id)
+    if updated:
+        db.commit()
+        invalidate_public(resource)
+        for record_id in updated:  # debounced in knowledge.py: one index rebuild for the whole batch
+            knowledge.record_changed(resource, record_id)
+    return {"updated": len(updated), "matched": len(records), "skipped": skipped}
 
 
 # ---------------------------------------------------------------- areas (text only)

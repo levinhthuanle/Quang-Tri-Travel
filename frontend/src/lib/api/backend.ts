@@ -28,7 +28,15 @@ export type RestaurantListParams = Partial<
   >
 >;
 
-export type AdminContentListParams = { q?: string; areaId?: string; active?: string; page?: number; limit?: number };
+export type AdminContentListParams = {
+  q?: string;
+  areaId?: string;
+  active?: string;
+  review?: string;
+  source?: string;
+  page?: number;
+  limit?: number;
+};
 
 export const backend = {
   me: cache(async () => (await apiGet<{ user: SafeUser }>("/auth/me")).user),

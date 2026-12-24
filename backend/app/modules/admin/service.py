@@ -34,7 +34,7 @@ from app.models import (
 from app.models.entities import utcnow
 
 from . import knowledge
-from .content import camel, image_dicts, mark_edited
+from .content import camel, image_dicts, mark_edited, restaurant_filters
 from .schemas import (
     AdminCreateRestaurantInput,
     AdminListQuery,
@@ -259,6 +259,8 @@ def _restaurant_dicts(db: Session, restaurants: list[Restaurant]) -> list[dict[s
                 "phone": r.phone,
                 "hasPriceInfo": r.has_price_info,
                 "stayId": r.stay_id,
+                "flags": list(r.flags or []),
+                "sources": list(r.sources or []),
                 "editedFields": list(r.edited_fields or []),
                 "editedAt": r.edited_at,
                 "updatedAt": r.updated_at,
@@ -310,19 +312,7 @@ def get_admin_restaurant(db: Session, restaurant_id: str) -> dict[str, Any]:
 
 
 def list_admin_restaurants(db: Session, query: AdminListQuery) -> dict[str, Any]:
-    where: list[ColumnElement[bool]] = [Restaurant.deleted_at.is_(None)]
-    if query.area_id:
-        where.append(Restaurant.area_id == query.area_id)
-    if query.active is not None:
-        where.append(Restaurant.is_active.is_(query.active))
-    if query.q:
-        where.append(
-            or_(
-                Restaurant.name.icontains(query.q, autoescape=True),
-                Restaurant.address.icontains(query.q, autoescape=True),
-                Restaurant.area.has(Area.name_vi.icontains(query.q, autoescape=True)),
-            )
-        )
+    where = restaurant_filters(query)
     items = db.scalars(
         select(Restaurant)
         .where(*where)

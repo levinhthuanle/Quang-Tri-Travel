@@ -29,6 +29,7 @@ export default async function AdminPlacesPage({ searchParams }: Props) {
     isActive: place.isActive,
     edited: place.edited,
     image: place.image,
+    flags: place.flags,
     badges: [
       t("list.photos", { count: place.imageCount }),
       ...(place.hasCoordinates ? [] : [t("list.noCoordinates")]),

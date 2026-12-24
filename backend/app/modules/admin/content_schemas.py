@@ -27,12 +27,46 @@ StayService = Literal["lodging", "dining"]
 ImageResource = Literal["places", "stays", "restaurants"]
 
 
-class ContentListQuery(ApiModel):
+# Review filters (2026-12-24): `review=needs_review` -> flags contain "needs_review"; `source=wikipedia` -> flags
+# contain "source:wikipedia" (importers tag every row with its source).
+ReviewFilter = Literal["needs_review"]
+SourceFilter = Annotated[str, StringConstraints(strip_whitespace=True, pattern=r"^[a-z0-9_.-]{1,40}$")]
+
+
+class ListFilter(ApiModel):
+    """The filters shared by the admin lists and by bulk actions with `allMatching`."""
+
     q: _text(100) = ""
     area_id: str | None = None
     active: bool | None = None
+    review: ReviewFilter | None = None
+    source: SourceFilter | None = None
+
+
+class ContentListQuery(ListFilter):
     page: Annotated[int, Field(ge=1)] = 1
     limit: Annotated[int, Field(ge=1, le=100)] = 20
+
+
+BULK_MAX_IDS = 500
+BULK_MAX_MATCHING = 2000
+BulkAction = Literal["publish", "hide", "approve"]
+RecordId = Annotated[str, StringConstraints(min_length=1, max_length=64)]
+
+
+class AdminBulkInput(ListFilter):
+    """`POST /api/admin/{places|restaurants|stays}/bulk`: either `ids` (at most 500) or `allMatching: true` together
+    with the list filters (q, areaId, active, review, source; at most 2000 matching records)."""
+
+    action: BulkAction
+    ids: Annotated[list[RecordId], Field(max_length=BULK_MAX_IDS)] | None = None
+    all_matching: bool = False
+
+    @model_validator(mode="after")
+    def _target(self):  # noqa: N804
+        if self.all_matching == bool(self.ids):
+            raise ValueError("Give either a non-empty `ids` list or `allMatching: true`.")
+        return self
 
 
 class _Partial(ApiModel):

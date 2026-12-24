@@ -34,6 +34,7 @@
     "INTERNAL": "The server ran into a problem. Please try again in a few minutes.",
     "INVALID_IMAGE": "The file is not a valid image (JPEG, PNG or WebP only).",
     "IMAGE_TOO_LARGE": "The image is larger than 10 MB.",
-    "IMAGE_ORDER_MISMATCH": "The photo list changed. Reload the page and try again."
+    "IMAGE_ORDER_MISMATCH": "The photo list changed. Reload the page and try again.",
+    "BULK_TOO_MANY": "At most 2000 records can be changed at once; narrow the filter."
   }
 }

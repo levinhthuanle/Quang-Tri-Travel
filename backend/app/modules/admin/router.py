@@ -1,6 +1,9 @@
 """/admin/* — port of src/app/api/admin/**/route.ts @ 33cca9a, plus the content admin (places, stays, areas, image
 galleries; 2026-12-23).
 
+Bulk review (2026-12-24): `POST /admin/{places|restaurants|stays}/bulk` publishes, hides or approves many records
+(`content.bulk_update`).
+
 Roles: dashboard, restaurants, users, areas and all content management are ADMIN only; reviews and enums are ADMIN or
 MODERATOR.
 """
@@ -20,6 +23,7 @@ from app.core.session import Actor, require_account
 
 from . import content, service
 from .content_schemas import (
+    AdminBulkInput,
     AdminCreatePlaceInput,
     AdminCreateStayInput,
     AdminReorderImagesInput,
@@ -63,6 +67,13 @@ def create_restaurant(
     body: AdminCreateRestaurantInput, actor: Actor = Depends(admin_only), db: Session = Depends(get_db)
 ) -> JSONResponse:
     return ok(service.create_admin_restaurant(db, body, actor.id), 201)
+
+
+@router.post("/restaurants/bulk")
+def bulk_restaurants(
+    body: AdminBulkInput, actor: Actor = Depends(admin_only), db: Session = Depends(get_db)
+) -> JSONResponse:
+    return ok(content.bulk_update(db, "restaurants", body, actor.id))
 
 
 @router.get("/restaurants/{restaurant_id}")
@@ -154,6 +165,13 @@ def create_place(
     return ok(content.create_admin_place(db, body, actor.id), 201)
 
 
+@router.post("/places/bulk")
+def bulk_places(
+    body: AdminBulkInput, actor: Actor = Depends(admin_only), db: Session = Depends(get_db)
+) -> JSONResponse:
+    return ok(content.bulk_update(db, "places", body, actor.id))
+
+
 @router.get("/places/{place_id}")
 def get_place(place_id: str, _: Actor = Depends(admin_only), db: Session = Depends(get_db)) -> JSONResponse:
     return ok(content.get_admin_place(db, place_id))
@@ -178,6 +196,11 @@ def create_stay(
     body: AdminCreateStayInput, actor: Actor = Depends(admin_only), db: Session = Depends(get_db)
 ) -> JSONResponse:
     return ok(content.create_admin_stay(db, body, actor.id), 201)
+
+
+@router.post("/stays/bulk")
+def bulk_stays(body: AdminBulkInput, actor: Actor = Depends(admin_only), db: Session = Depends(get_db)) -> JSONResponse:
+    return ok(content.bulk_update(db, "stays", body, actor.id))
 
 
 @router.get("/stays/{stay_id}")
