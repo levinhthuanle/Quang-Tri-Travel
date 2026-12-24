@@ -21,7 +21,7 @@
 /* Each hour has its own sky. Static by default (no JS, reduced motion); with motion the sections turn transparent
    and one fixed sky behind the page cross-fades between hours as you scroll. */
 .day-dawn { background: #f2ebe1; }
-.day-noon { background: #ffc93c; }
+.day-noon { background: #f4dc9b; }
 .day-dusk { background: #e4572e; color: #fff; }
 .day-evening { background: #24276b; color: #fff; }
 .day-late { background: #151842; color: #fff; }
