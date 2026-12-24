@@ -1,0 +1,8 @@
+# Used until a certificate exists (first start, or no DOMAIN set): serves the site over plain HTTP and the ACME challenge.
+server {
+    listen 80;
+    server_name ${DOMAIN};
+
+    include /etc/nginx/snippets/acme.conf;
+    include /etc/nginx/snippets/app.conf;
+}

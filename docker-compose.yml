@@ -6,6 +6,7 @@
 #   Load the real catalog from ./data_clean (idempotent):  docker compose --profile seed run --rm catalog
 #   Backend CLI (preflight, prune-guests):                docker compose run --rm backend python -m app.cli preflight
 #   Trip assistant search index (after catalog changes):   docker compose exec backend python -m app.cli index-knowledge
+#   Production (nginx + HTTPS, nothing but 80/443 exposed): see docker-compose.prod.yml and deploy/README.md
 #   Stop:                                                 docker compose down        (add -v to wipe the database)
 #
 # Values can be overridden in a `.env` file next to this file (AUTH_SECRET, APP_PORT, API_PORT, SHOW_DEMO_DATA, ...).
@@ -13,7 +14,7 @@
 
 name: vequangtri
 
-x-db-url: &db-url postgresql://postgres:postgres@postgres:5432/foodtour
+x-db-url: &db-url postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/foodtour
 x-auth-secret: &auth-secret ${AUTH_SECRET:-change-this-development-secret}
 
 x-backend: &backend
@@ -21,7 +22,7 @@ x-backend: &backend
     context: ./backend
     args:
       # Optional dependency groups baked into the image: "aicore" adds the SAP AI Core SDK (local assistant testing).
-      EXTRAS: ${BACKEND_EXTRAS:-aicore}
+      EXTRAS: ${BACKEND_EXTRAS-aicore}
   image: vequangtri-backend
   # Assistant settings and secrets (ASSISTANT_*, AICORE_*, ANTHROPIC_API_KEY) come from backend/.env (gitignored).
   # The `environment` block below wins for the keys it sets (DATABASE_URL, AUTH_SECRET, ...).
@@ -58,7 +59,7 @@ services:
     environment:
       POSTGRES_DB: foodtour
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     ports:
       - "5432:5432"
     volumes:
