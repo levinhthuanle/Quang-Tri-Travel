@@ -1,9 +1,12 @@
 name: CI
 
-# Runs on every push (any branch) and can be started by hand from the Actions tab.
+# Runs on every push (except `production`, whose publish workflow calls this one first), by hand from the Actions
+# tab, and as a reusable workflow (publish.yml).
 on:
   push:
+    branches-ignore: [production]
   workflow_dispatch:
+  workflow_call:
 
 # A newer push to the same branch cancels the run still in progress.
 concurrency:
