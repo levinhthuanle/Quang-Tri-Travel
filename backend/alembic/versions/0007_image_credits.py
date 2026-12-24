@@ -5,6 +5,7 @@ Revises: 0006_assistant
 """
 
 import sqlalchemy as sa
+
 from alembic import op
 
 revision: str = "0007_image_credits"
